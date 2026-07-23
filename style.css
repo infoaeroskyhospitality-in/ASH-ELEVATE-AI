@@ -123,7 +123,7 @@ body {
 
 /* Top Header */
 .app-header {
-  height: 80px; /* Clean header for the 52px logo badge */
+  height: 150px; /* Taller header to fit the 120px logo with padding */
   background-color: var(--bg-panel);
   border-bottom: 1px solid var(--border-color);
   display: flex;

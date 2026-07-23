@@ -3453,10 +3453,10 @@ function initPublicWebsite() {
     const logoImg = navbar ? navbar.querySelector('.web-logo-img') : null;
     if (window.scrollY > 50) {
       if (navbar) navbar.classList.add('scrolled');
-      if (logoImg) logoImg.style.height = '80px';
+      if (logoImg) logoImg.style.height = '120px';
     } else {
       if (navbar) navbar.classList.remove('scrolled');
-      if (logoImg) logoImg.style.height = '120px';
+      if (logoImg) logoImg.style.height = '180px';
     }
   });
 
