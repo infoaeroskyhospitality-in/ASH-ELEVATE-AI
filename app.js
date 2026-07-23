@@ -497,6 +497,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initChecklistTrigger();
   initLoginHandlers();
   initChatbot();
+  initPublicWebsite(); // Initialize public-facing luxury website components
   
   // Check auth session
   checkAuthSession();
@@ -930,7 +931,7 @@ function loginSuccess(user) {
 }
 
 function logoutSuccess() {
-  document.getElementById("login-screen").classList.add("active");
+  document.getElementById("login-screen").classList.remove("active");
   document.body.classList.add("logged-out");
 
   // Show chatbot widget when logged out
@@ -3392,5 +3393,331 @@ function resetChatbot() {
     `;
     renderServiceOptions();
   }
+}
+
+/* ==========================================================================
+   AEROSKY LUXURY WEBSITE CONTROLLER
+   ========================================================================== */
+
+const galleryItems = [
+  { id: 1, url: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80', category: 'weddings', caption: 'Royal Wedding Mandap Floral Canopy' },
+  { id: 2, url: 'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80', category: 'weddings', caption: 'Oberoi Grand Reception Hall' },
+  { id: 3, url: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?auto=format&fit=crop&w=800&q=80', category: 'weddings', caption: 'Elegant Outdoor Banquet Tables' },
+  { id: 4, url: 'https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=80', category: 'weddings', caption: 'Crystal Passage Wedding Entrance' },
+  
+  { id: 5, url: 'https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=800&q=80', category: 'corporate', caption: 'Annual Executive Awards Ceremony' },
+  { id: 6, url: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80', category: 'corporate', caption: 'Tech Summit Keynote Stage' },
+  { id: 7, url: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?auto=format&fit=crop&w=800&q=80', category: 'corporate', caption: 'Gala Seating & Immersive Lighting' },
+  
+  { id: 8, url: 'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=800&q=80', category: 'decor', caption: 'Crystal Glassware & Gold Candelabras' },
+  { id: 9, url: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=800&q=80', category: 'decor', caption: 'Luxury Table Setting & White Linens' },
+  { id: 10, url: 'https://images.unsplash.com/photo-1532712938310-34cb3982ef74?auto=format&fit=crop&w=800&q=80', category: 'decor', caption: 'Bespoke Menus & Gold Chargers' },
+  
+  { id: 11, url: 'https://images.unsplash.com/photo-1526047932273-341f2a7631f9?auto=format&fit=crop&w=800&q=80', category: 'floral', caption: 'Royal Orchid Entrance Archway' },
+  { id: 12, url: 'https://images.unsplash.com/photo-1545232979-8bf34eb9757b?auto=format&fit=crop&w=800&q=80', category: 'floral', caption: 'Cascading White Rose Buffet Centerpieces' },
+  { id: 13, url: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=800&q=80', category: 'floral', caption: 'Hanging Blossom Installations' },
+  
+  { id: 14, url: 'https://images.unsplash.com/photo-1555126634-323283e090fa?auto=format&fit=crop&w=800&q=80', category: 'counters', caption: 'Live Teppanyaki Chef Counter' },
+  { id: 15, url: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80', category: 'counters', caption: 'Artisanal Cold Cuts & Gourmet Cheese Spread' },
+  { id: 16, url: 'https://images.unsplash.com/photo-1490914327627-9fe8d52f4d90?auto=format&fit=crop&w=800&q=80', category: 'counters', caption: 'Wood-Fired Live Charcoal Grill' },
+  { id: 17, url: 'https://images.unsplash.com/photo-1536680465769-2365207b035e?auto=format&fit=crop&w=800&q=80', category: 'counters', caption: 'Opulent Pastry & Macaron Dessert Display' },
+  
+  { id: 18, url: 'https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=800&q=80', category: 'scenes', caption: 'Master Chef Starter Plating' },
+  { id: 19, url: 'https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=800&q=80', category: 'scenes', caption: 'Service Boys Roster Briefing' },
+  { id: 20, url: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80', category: 'scenes', caption: 'Fine Dining Buffet Server Roster' },
+  { id: 21, url: 'WhatsApp Video 2026-07-23 at 12.45.20 PM.mp4', isVideo: true, category: 'scenes', caption: 'AeroSky Brand Medallion Reveal' }
+];
+
+let currentWebFilter = 'all';
+let visibleWebGalleryCount = 8;
+let activeLightboxIndex = -1;
+
+function initPublicWebsite() {
+  const navbar = document.getElementById('web-navbar');
+  const mobileToggle = document.getElementById('mobile-nav-toggle');
+  const mobileMenu = document.getElementById('web-mobile-menu');
+  const openLoginBtn = document.getElementById('btn-open-login');
+  const openLoginMobileBtn = document.getElementById('btn-open-login-mobile');
+  const footerLoginBtn = document.getElementById('btn-footer-login');
+  const closeLoginBtn = document.getElementById('btn-close-login');
+  const loginScreen = document.getElementById('login-screen');
+  const bookingForm = document.getElementById('web-event-booking-form');
+  const loadMoreBtn = document.getElementById('btn-gallery-load-more');
+  const lightboxCloseBtn = document.getElementById('btn-lightbox-close');
+  const lightboxPrevBtn = document.getElementById('btn-lightbox-prev');
+  const lightboxNextBtn = document.getElementById('btn-lightbox-next');
+  const lightboxContainer = document.getElementById('gallery-lightbox');
+
+  // 1. Scroll effect on Navbar
+  window.addEventListener('scroll', () => {
+    const logoImg = navbar ? navbar.querySelector('.web-logo-img') : null;
+    if (window.scrollY > 50) {
+      if (navbar) navbar.classList.add('scrolled');
+      if (logoImg) logoImg.style.height = '180px';
+    } else {
+      if (navbar) navbar.classList.remove('scrolled');
+      if (logoImg) logoImg.style.height = '260px';
+    }
+  });
+
+  // 2. Mobile Menu Toggle
+  if (mobileToggle && mobileMenu) {
+    mobileToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('active');
+      const icon = mobileToggle.querySelector('i');
+      if (icon) {
+        icon.className = mobileMenu.classList.contains('active') ? 'ti ti-x' : 'ti ti-menu-2';
+      }
+    });
+
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('active');
+        const icon = mobileToggle.querySelector('i');
+        if (icon) icon.className = 'ti ti-menu-2';
+      });
+    });
+  }
+
+  // 3. Login Modal Open
+  const showLogin = () => {
+    loginScreen.classList.add('active');
+  };
+  if (openLoginBtn) openLoginBtn.addEventListener('click', showLogin);
+  if (openLoginMobileBtn) openLoginMobileBtn.addEventListener('click', showLogin);
+  if (footerLoginBtn) footerLoginBtn.addEventListener('click', showLogin);
+
+  // 4. Login Modal Close
+  if (closeLoginBtn) {
+    closeLoginBtn.addEventListener('click', () => {
+      loginScreen.classList.remove('active');
+    });
+  }
+
+  // 5. Gallery Filter Chip click binding
+  const chips = document.querySelectorAll('.gallery-filter-chips .chip');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentWebFilter = chip.dataset.filter;
+      visibleWebGalleryCount = 8;
+      renderWebGallery();
+    });
+  });
+
+  // 6. Gallery Load More
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener('click', () => {
+      visibleWebGalleryCount += 8;
+      renderWebGallery();
+    });
+  }
+
+  // 7. Lightbox Bindings
+  if (lightboxCloseBtn) lightboxCloseBtn.addEventListener('click', closeLightbox);
+  if (lightboxPrevBtn) lightboxPrevBtn.addEventListener('click', () => navigateLightbox(-1));
+  if (lightboxNextBtn) lightboxNextBtn.addEventListener('click', () => navigateLightbox(1));
+  if (lightboxContainer) {
+    lightboxContainer.addEventListener('click', (e) => {
+      if (e.target === lightboxContainer) closeLightbox();
+    });
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (lightboxContainer && lightboxContainer.classList.contains('active')) {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      if (e.key === 'ArrowRight') navigateLightbox(1);
+    }
+  });
+
+  // 8. Booking Form Submission
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      const name = document.getElementById('web-book-name').value.trim();
+      const phone = document.getElementById('web-book-phone').value.trim();
+      const email = document.getElementById('web-book-email').value.trim() || null;
+      const eventType = document.getElementById('web-book-event-type').value;
+      const date = document.getElementById('web-book-date').value;
+      const guestCount = document.getElementById('web-book-pax').value;
+      const venueAddress = document.getElementById('web-book-venue').value.trim();
+      const budgetCategory = document.querySelector('input[name="web-budget-tier"]:checked').value;
+      const additionalMsg = document.getElementById('web-book-message').value.trim();
+
+      const selectedServices = [];
+      document.querySelectorAll('input[name="web-services-selected"]:checked').forEach(cb => {
+        selectedServices.push(cb.value);
+      });
+
+      if (selectedServices.length === 0) {
+        alert("Please select at least one required service (Catering, Decor, or Entertainment).");
+        return;
+      }
+
+      const submitBtn = document.getElementById('btn-submit-web-booking');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<i class="ti ti-loader animate-spin" style="display:inline-block; animation: spin 1s linear infinite;"></i> Submitting Inquiry...`;
+      }
+
+      const inquiryId = 'inq-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+      const formattedType = `${eventType} (${selectedServices.join(', ')})`;
+      const finalVenue = `${venueAddress} [Guests: ${guestCount}, Budget: ${budgetCategory}, Msg: ${additionalMsg || 'None'}]`;
+      
+      let estimatedBudget = 100000;
+      if (budgetCategory === 'Premium') estimatedBudget = 250000;
+      if (budgetCategory === 'Luxury') estimatedBudget = 500000;
+      estimatedBudget = estimatedBudget * (parseInt(guestCount) / 100);
+
+      const payload = {
+        id: inquiryId,
+        name: name,
+        phone: phone,
+        email: email,
+        event_type: formattedType,
+        date: date,
+        venue: finalVenue,
+        budget: estimatedBudget,
+        status: 'pending',
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        if (supabaseClient) {
+          const { error } = await supabaseClient.from('inquiries').insert(payload);
+          if (error) throw error;
+        }
+
+        await logActivity("SUBMIT_INQUIRY", "inquiries", inquiryId, { name: payload.name, phone: payload.phone, type: payload.event_type });
+        
+        await loadDatabase();
+        renderAllViews();
+
+        alert(`🎉 Thank you, ${name}!\n\nYour event inquiry has been successfully logged. Our luxury consultants will review the details and reach out on +91 ${phone} shortly.`);
+        bookingForm.reset();
+
+      } catch (err) {
+        console.error("Failed to submit booking form:", err);
+        alert("⚠️ Sorry, there was an issue submitting your inquiry directly. Please check your network and try again.");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<i class="ti ti-send"></i> Submit Event Inquiry`;
+        }
+      }
+    });
+  }
+
+  // Render initial gallery
+  renderWebGallery();
+}
+
+window.preSelectService = function(serviceName) {
+  const checkboxes = document.querySelectorAll('input[name="web-services-selected"]');
+  checkboxes.forEach(cb => {
+    cb.checked = (cb.value === serviceName);
+  });
+};
+
+function renderWebGallery() {
+  const grid = document.getElementById('gallery-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const filtered = galleryItems.filter(item => currentWebFilter === 'all' || item.category === currentWebFilter);
+  const toShow = filtered.slice(0, visibleWebGalleryCount);
+
+  toShow.forEach(item => {
+    const div = document.createElement('div');
+    div.className = 'gallery-item';
+    
+    const indexInMain = galleryItems.indexOf(item);
+    
+    if (item.isVideo) {
+      div.innerHTML = `
+        <video src="${item.url}" muted style="width:100%; display:block; object-fit:cover; max-height:280px;"></video>
+        <div class="gallery-item-video-icon"><i class="ti ti-player-play"></i></div>
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <span class="gallery-item-tag">Video Reveal</span>
+            <h4>${item.caption}</h4>
+          </div>
+        </div>
+      `;
+    } else {
+      div.innerHTML = `
+        <img src="${item.url}" alt="${item.caption}">
+        <div class="gallery-item-overlay">
+          <div class="gallery-item-info">
+            <span class="gallery-item-tag">${item.category}</span>
+            <h4>${item.caption}</h4>
+          </div>
+        </div>
+      `;
+    }
+    
+    div.addEventListener('click', () => openLightbox(indexInMain));
+    grid.appendChild(div);
+  });
+
+  const loadMoreBtn = document.getElementById('btn-gallery-load-more');
+  if (loadMoreBtn) {
+    loadMoreBtn.style.display = (visibleWebGalleryCount >= filtered.length) ? 'none' : 'inline-block';
+  }
+}
+
+function openLightbox(index) {
+  activeLightboxIndex = index;
+  const lightbox = document.getElementById('gallery-lightbox');
+  const img = document.getElementById('lightbox-img');
+  const video = document.getElementById('lightbox-video');
+  const title = document.getElementById('lightbox-title');
+  const category = document.getElementById('lightbox-category');
+
+  if (!lightbox) return;
+
+  const item = galleryItems[index];
+  if (item.isVideo) {
+    img.style.display = 'none';
+    video.src = item.url;
+    video.style.display = 'block';
+  } else {
+    video.style.display = 'none';
+    video.src = '';
+    img.src = item.url;
+    img.style.display = 'block';
+  }
+
+  title.textContent = item.caption;
+  category.textContent = item.category;
+
+  lightbox.classList.add('active');
+  lightbox.setAttribute('aria-hidden', 'false');
+}
+
+function closeLightbox() {
+  const lightbox = document.getElementById('gallery-lightbox');
+  const video = document.getElementById('lightbox-video');
+  if (lightbox) {
+    lightbox.classList.remove('active');
+    lightbox.setAttribute('aria-hidden', 'true');
+    if (video) {
+      video.pause();
+      video.src = '';
+    }
+  }
+  activeLightboxIndex = -1;
+}
+
+function navigateLightbox(dir) {
+  if (activeLightboxIndex === -1) return;
+  let newIndex = activeLightboxIndex + dir;
+  if (newIndex < 0) newIndex = galleryItems.length - 1;
+  if (newIndex >= galleryItems.length) newIndex = 0;
+  openLightbox(newIndex);
 }
 

@@ -13,17 +13,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2.4">
 </head>
 <body class="dark-theme logged-out">
 
   <!-- ==========================================
        LOGIN PAGE OVERLAY
        ========================================== -->
-  <div class="login-overlay active" id="login-screen">
-    <div class="login-card">
+  <div class="login-overlay" id="login-screen">
+    <div class="login-card" style="position: relative;">
+      <button type="button" class="btn-close-login" id="btn-close-login" aria-label="Close Portal Login">&times;</button>
       <header class="login-header">
-        <img src="fash.jpeg" alt="Aerosky Hospitality Logo" class="login-logo" onerror="this.style.display='none'; document.getElementById('login-text-logo').style.display='block';">
+        <img src="logo.png" alt="Aerosky Hospitality Logo" class="login-logo" style="height: 260px; width: auto; max-width: 100%; display: block; margin: 0 auto 1.5rem;" onerror="this.style.display='none'; document.getElementById('login-text-logo').style.display='block';">
         <div id="login-text-logo" class="login-text-brand" style="display:none;">AEROSKY <span>HOSPITALITY</span></div>
         <p class="login-subtitle">Event Management Portal</p>
       </header>
@@ -45,7 +46,7 @@
             <i class="ti ti-message-dots"></i> Send OTP Code
           </button>
           <div class="new-customer-tip" style="margin-top: 1.25rem; text-align: center; font-size: 13px; color: var(--brand-gold); border-top: 1px dashed var(--border-color); padding-top: 0.85rem; font-weight: 500;">
-            <i class="ti ti-info-circle"></i> New Customer? Use the Chatbot in the bottom-right corner to enquire!
+            <i class="ti ti-info-circle"></i> New Customer? Scroll down to explore our services & book directly!
           </div>
         </div>
 
@@ -70,6 +71,532 @@
   </div>
 
   <!-- ==========================================
+       PUBLIC-FACING LUXURY WEBSITE
+       ========================================== -->
+  <div id="public-website">
+    
+    <!-- Sticky Glass Navbar -->
+    <header class="web-navbar" id="web-navbar">
+      <div class="web-nav-container">
+        <!-- SVG Logo: Medallion + Laurel Wreath + Airplane -->
+        <a href="#web-hero" class="web-nav-logo">
+          <img src="logo.png" alt="Aerosky Hospitality Logo" class="web-logo-img" style="height: 260px; width: auto; max-height: none; display: block; transition: height 0.3s ease;">
+        </a>
+
+        <!-- Desktop Menu Links -->
+        <nav class="web-nav-links">
+          <a href="#web-hero">Home</a>
+          <a href="#web-services">Services</a>
+          <a href="#web-gallery">Gallery</a>
+          <a href="#web-events">Events</a>
+          <a href="#web-about">About</a>
+          <a href="#web-booking">Contact</a>
+        </nav>
+
+        <!-- CTA Buttons -->
+        <div class="web-nav-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-open-login" style="font-weight: 500;">
+            <i class="ti ti-lock"></i> Staff Login
+          </button>
+          <a href="#web-booking" class="btn btn-primary btn-sm btn-gold-pill">
+            Book Your Event
+          </a>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
+          <i class="ti ti-menu-2"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Links Dropdown -->
+      <div class="web-mobile-menu" id="web-mobile-menu">
+        <a href="#web-hero">Home</a>
+        <a href="#web-services">Services</a>
+        <a href="#web-gallery">Gallery</a>
+        <a href="#web-events">Events</a>
+        <a href="#web-about">About</a>
+        <a href="#web-booking">Contact</a>
+        <div class="mobile-menu-actions">
+          <button type="button" class="btn btn-secondary btn-block" id="btn-open-login-mobile">
+            <i class="ti ti-lock"></i> Staff Login
+          </button>
+          <a href="#web-booking" class="btn btn-primary btn-block btn-gold-pill" style="margin-top: 10px;">
+            Book Your Event
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section with Looping Background Video -->
+    <section class="web-hero-section" id="web-hero">
+      <div class="video-background-container">
+        <!-- Looping background video with image fallback -->
+        <video class="hero-bg-video" autoplay muted loop playsinline poster="Catering Event Hero Motion Graphic.png" id="hero-video">
+          <source src="WhatsApp Video 2026-07-23 at 12.45.20 PM.mp4" type="video/mp4">
+        </video>
+        <div class="hero-video-overlay"></div>
+      </div>
+
+      <div class="hero-content">
+        <span class="hero-eyebrow animate-fade-in">ESTD 2001</span>
+        <h1 class="hero-brandname animate-slide-up">AeroSky Hospitality</h1>
+        <p class="hero-tagline animate-fade-in">A Luxury Catering & Decor Company</p>
+        <div class="hero-ctas animate-slide-up">
+          <a href="#web-booking" class="btn btn-primary btn-lg btn-gold-pill shadow-gold">
+            Book Your Event
+          </a>
+          <a href="#web-gallery" class="btn btn-outline-gold btn-lg btn-gold-pill">
+            Explore Our Events
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll Down Indicator -->
+      <a href="#web-services" class="hero-scroll-indicator">
+        <span>Discover More</span>
+        <i class="ti ti-chevron-down"></i>
+      </a>
+    </section>
+
+    <!-- Services Grid Section -->
+    <section class="web-services-section" id="web-services">
+      <div class="web-section-container">
+        <div class="web-section-header">
+          <span class="section-subtitle">Exquisite Offerings</span>
+          <h2 class="section-title">Our Event Services</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="services-grid">
+          <!-- Card 1: Luxury Catering -->
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80');">
+              <div class="card-image-overlay"></div>
+            </div>
+            <div class="service-card-icon">
+              <i class="ti ti-tools-kitchen-2"></i>
+            </div>
+            <h3>Luxury Catering</h3>
+            <p>Savor bespoke culinary journeys created by world-class chefs. From molecular gastronomy to traditional feasts and interactive live counters, we deliver unmatched taste and elegance.</p>
+            <a href="#web-booking" class="service-link" onclick="preSelectService('Catering')">Inquire Services <i class="ti ti-arrow-right"></i></a>
+          </div>
+
+          <!-- Card 2: Exquisite Decor -->
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80');">
+              <div class="card-image-overlay"></div>
+            </div>
+            <div class="service-card-icon">
+              <i class="ti ti-flower"></i>
+            </div>
+            <h3>Event Decor & Styling</h3>
+            <p>Step into breathtaking environments styled with opulent floral design, magnificent table layouts, fine crystal glassware, and mood-enhancing lights that evoke pure luxury.</p>
+            <a href="#web-booking" class="service-link" onclick="preSelectService('Decor')">Inquire Services <i class="ti ti-arrow-right"></i></a>
+          </div>
+
+          <!-- Card 3: Premium Entertainment -->
+          <div class="service-card animate-on-scroll">
+            <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80');">
+              <div class="card-image-overlay"></div>
+            </div>
+            <div class="service-card-icon">
+              <i class="ti ti-music"></i>
+            </div>
+            <h3>Entertainment & Sound</h3>
+            <p>Ignite the senses with stellar live bands, celebrity DJs, theatrical performances, and state-of-the-art concert-grade audio-visual systems tailored for grand galas.</p>
+            <a href="#web-booking" class="service-link" onclick="preSelectService('Entertainment')">Inquire Services <i class="ti ti-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section (Highest Priority ⭐) -->
+    <section class="web-gallery-section" id="web-gallery">
+      <div class="web-section-container">
+        <div class="web-section-header">
+          <span class="section-subtitle">Visual Journal</span>
+          <h2 class="section-title">Flagship Event Portfolio</h2>
+          <p class="section-description">A curated window into the luxury events, culinary artistry, and decor setups we have brought to life.</p>
+          <div class="section-divider"></div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="gallery-filter-chips">
+          <button class="chip active" data-filter="all">All Event Work</button>
+          <button class="chip" data-filter="weddings">Weddings</button>
+          <button class="chip" data-filter="corporate">Corporate</button>
+          <button class="chip" data-filter="decor">Table Settings & Decor</button>
+          <button class="chip" data-filter="floral">Floral Art</button>
+          <button class="chip" data-filter="counters">Live Counters</button>
+          <button class="chip" data-filter="scenes">Behind The Scenes</button>
+        </div>
+
+        <!-- Pinterest-style Masonry Grid -->
+        <div class="gallery-masonry-wrapper">
+          <div class="gallery-masonry-grid" id="gallery-grid">
+            <!-- Renders Dynamically via JS for filtering/loading optimization -->
+          </div>
+        </div>
+
+        <!-- Embedded Call to Action Banner inside Gallery -->
+        <div class="gallery-cta-banner animate-on-scroll">
+          <div class="banner-content">
+            <h3>Loved what you see? Let's design your signature event.</h3>
+            <p>Our consultants are ready to outline your bespoke catering, decor, and production requirements.</p>
+          </div>
+          <a href="#web-booking" class="btn btn-primary btn-lg btn-gold-pill shadow-gold">
+            Book Your Event
+          </a>
+        </div>
+
+        <!-- Gallery Action Buttons -->
+        <div class="gallery-load-more-row">
+          <button type="button" class="btn btn-outline-gold" id="btn-gallery-load-more">
+            <i class="ti ti-loader"></i> Load More Event Photos
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flagship Events Highlights -->
+    <section class="web-events-section" id="web-events">
+      <div class="web-section-container">
+        <div class="web-section-header">
+          <span class="section-subtitle">Flagship Showcases</span>
+          <h2 class="section-title">Marquee Milestones</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="events-showcase-list">
+          <!-- Event 1 -->
+          <div class="event-showcase-item animate-on-scroll">
+            <div class="event-showcase-photo" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80');">
+              <div class="event-year-tag">Delhi 2026</div>
+            </div>
+            <div class="event-showcase-info">
+              <span class="event-category">Luxury Wedding</span>
+              <h3>The Oberoi Grand Reception</h3>
+              <p>A royal celebration for 800 distinguished guests. AeroSky engineered a bespoke 7-course culinary pathway, designed an ethereal orchid floral canopy of 15,000 hanging flowers, and configured a full orchestral stage production.</p>
+              <div class="event-tags">
+                <span>Catering</span>
+                <span>Decor</span>
+                <span>800 Guests</span>
+                <span>Luxury Tier</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="event-showcase-item reverse animate-on-scroll">
+            <div class="event-showcase-photo" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80');">
+              <div class="event-year-tag">Gurugram 2025</div>
+            </div>
+            <div class="event-showcase-info">
+              <span class="event-category">Corporate Gala</span>
+              <h3>Tech Summit Milestone Dinner</h3>
+              <p>A glamorous evening for 1,200 delegates in a customized exhibition dome. Features included high-tech interactive live food stations, structural glass chandeliers, and fully synced audio-visual mapping.</p>
+              <div class="event-tags">
+                <span>Catering</span>
+                <span>AV & Lights</span>
+                <span>1200 Guests</span>
+                <span>Premium Tier</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section with Trust Markers & Numbers -->
+    <section class="web-about-section" id="web-about">
+      <div class="web-section-container">
+        <div class="about-grid">
+          <div class="about-brand-story animate-on-scroll">
+            <span class="section-subtitle">Since 2001</span>
+            <h2 class="section-title">24+ Years of Culinary & Decor Mastery</h2>
+            <div class="section-divider"></div>
+            <p>For more than two decades, AeroSky Hospitality has been the premier choice for crafting opulent, bespoke social and corporate celebrations across the region.</p>
+            <p>Our commitment to excellence combines culinary mastery from award-winning chefs with spatial designers who transform venues into works of art. Whether it is an intimate gathering at a private estate or a grand gala for thousands, we manage every detail with precision and grace.</p>
+            <div class="about-kpi-row">
+              <div class="kpi-box">
+                <span class="num">24+</span>
+                <span class="lbl">Years of Heritage</span>
+              </div>
+              <div class="kpi-box">
+                <span class="num">1,500+</span>
+                <span class="lbl">Successful Events</span>
+              </div>
+              <div class="kpi-box">
+                <span class="num">100K+</span>
+                <span class="lbl">Guests Catered</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-collage-container animate-on-scroll">
+            <div class="about-img-main" style="background-image: url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80');"></div>
+            <div class="about-img-sub" style="background-image: url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=500&q=80');"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Client Testimonials Section -->
+    <section class="web-testimonials-section">
+      <div class="web-section-container">
+        <div class="web-section-header">
+          <span class="section-subtitle">Kind Words</span>
+          <h2 class="section-title">Client Testimonials</h2>
+          <div class="section-divider"></div>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="rating"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+            <p>"The catering was spectacular. The live truffle grill station and customized mocktail bar were absolute hits! The staff was incredibly courteous and well-coordinated."</p>
+            <div class="client-details">
+              <strong>Ramesh Aggarwal</strong>
+              <span>Wedding Reception, Delhi</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="rating"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+            <p>"For our annual corporate awards, AeroSky provided both the grand floral arrangements and the catering. Their executive buffet service is unmatched in quality and logistics."</p>
+            <div class="client-details">
+              <strong>Dr. Ananya Sen</strong>
+              <span>Director, TechCorp India</span>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="rating"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
+            <p>"AeroSky turned our backyard into a dreamy fairy-tale forest for my daughter's anniversary. The decor, flowers, candles, and the food were purely magical!"</p>
+            <div class="client-details">
+              <strong>Meera Kapoor</strong>
+              <span>Anniversary Celebration</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Booking Section -->
+    <section class="web-booking-section" id="web-booking">
+      <div class="web-section-container">
+        <div class="booking-grid">
+          <!-- Contact info column -->
+          <div class="booking-info animate-on-scroll">
+            <span class="section-subtitle">Let's Connect</span>
+            <h2 class="section-title">Start Planning Your Bespoke Event</h2>
+            <div class="section-divider"></div>
+            <p>Get in touch today. Our expert coordinators will discuss your menu ideas, theme decor preferences, guest roster counts, and schedule.</p>
+            
+            <div class="contact-details-list">
+              <div class="contact-item">
+                <div class="icon"><i class="ti ti-phone"></i></div>
+                <div>
+                  <strong>Phone Coordination</strong>
+                  <p>+91 98113 39509</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon"><i class="ti ti-mail"></i></div>
+                <div>
+                  <strong>Email Inquiry</strong>
+                  <p>info@aeroskyhospitality.com</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon"><i class="ti ti-brand-whatsapp"></i></div>
+                <div>
+                  <strong>WhatsApp Direct</strong>
+                  <p><a href="https://wa.me/919811339509" target="_blank" style="color: var(--brand-gold);">Chat with Consultant</a></p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="icon"><i class="ti ti-map-pin"></i></div>
+                <div>
+                  <strong>Corporate Headquarters</strong>
+                  <p>Dwarka sector 9 New delhi 110045</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Booking form column -->
+          <div class="booking-form-card animate-on-scroll">
+            <div class="booking-form-header">
+              <h3>Inquire & Book Event</h3>
+              <p>Fill out details below to plan your event</p>
+            </div>
+            
+            <form id="web-event-booking-form" class="booking-form-body">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="web-book-name">Your Full Name *</label>
+                  <input type="text" id="web-book-name" class="form-control" placeholder="e.g. Ramesh Aggarwal" required>
+                </div>
+                <div class="form-group">
+                  <label for="web-book-phone">Mobile Number *</label>
+                  <input type="tel" id="web-book-phone" class="form-control" placeholder="e.g. 9811339509" required>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="web-book-email">Email Address</label>
+                  <input type="email" id="web-book-email" class="form-control" placeholder="e.g. ramesh@gmail.com">
+                </div>
+                <div class="form-group">
+                  <label for="web-book-event-type">Event Occasion *</label>
+                  <select id="web-book-event-type" class="form-control" required>
+                    <option value="" disabled selected>-- Select Occasion --</option>
+                    <option value="Wedding">Wedding</option>
+                    <option value="Birthday">Birthday</option>
+                    <option value="Corporate Event">Corporate Event</option>
+                    <option value="Anniversary">Anniversary</option>
+                    <option value="Housewarming">Housewarming</option>
+                    <option value="Other">Other Occasion</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Services Checkboxes -->
+              <div class="form-group">
+                <label>Services Required *</label>
+                <div class="services-checkbox-group">
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="web-services-selected" value="Catering" checked>
+                    <span class="checkmark"></span>
+                    Catering
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="web-services-selected" value="Decor" checked>
+                    <span class="checkmark"></span>
+                    Decor & Setup
+                  </label>
+                  <label class="checkbox-container">
+                    <input type="checkbox" name="web-services-selected" value="Entertainment">
+                    <span class="checkmark"></span>
+                    Entertainment / AV
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="web-book-date">Proposed Date *</label>
+                  <input type="date" id="web-book-date" class="form-control" required>
+                </div>
+                <div class="form-group">
+                  <label for="web-book-pax">Estimated Guests *</label>
+                  <input type="number" id="web-book-pax" class="form-control" placeholder="e.g. 250" min="10" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="web-book-venue">Event Venue / Location Address *</label>
+                <input type="text" id="web-book-venue" class="form-control" placeholder="e.g. Mor Bagh, Chhattarpur" required>
+              </div>
+
+              <!-- Budget Radios -->
+              <div class="form-group">
+                <label>Target Budget Category *</label>
+                <div class="budget-radio-group">
+                  <label class="radio-container">
+                    <input type="radio" name="web-budget-tier" value="Budget">
+                    <span class="radiomark"></span>
+                    Budget
+                  </label>
+                  <label class="radio-container">
+                    <input type="radio" name="web-budget-tier" value="Premium" checked>
+                    <span class="radiomark"></span>
+                    Premium
+                  </label>
+                  <label class="radio-container">
+                    <input type="radio" name="web-budget-tier" value="Luxury">
+                    <span class="radiomark"></span>
+                    Luxury Custom
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="web-book-message">Additional Requirements / Menu Prefs</label>
+                <textarea id="web-book-message" class="form-control" rows="3" placeholder="Describe menu requirements, specific flowers, style theme, etc."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg btn-gold-pill shadow-gold" id="btn-submit-web-booking">
+                <i class="ti ti-send"></i> Submit Event Inquiry
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="web-footer">
+      <div class="web-section-container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img src="logo.png" alt="Aerosky Hospitality Logo" class="web-logo-img" style="height: 320px; width: auto; display: block; margin-bottom: 1rem;">
+            <p>ESTD 2001. A premier luxury event coordinator catering to social galas, grand weddings, and executive corporate functions.</p>
+          </div>
+
+          <div class="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#web-hero">Home</a></li>
+              <li><a href="#web-services">Services</a></li>
+              <li><a href="#web-gallery">Gallery Portfolio</a></li>
+              <li><a href="#web-events">Flagship Showcases</a></li>
+              <li><a href="#web-about">Brand Heritage</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Contact Info</h4>
+            <ul>
+              <li><i class="ti ti-phone"></i> +91 98113 39509</li>
+              <li><i class="ti ti-mail"></i> info@aeroskyhospitality.com</li>
+              <li><i class="ti ti-map-pin"></i> Dwarka sector 9 New delhi 110045</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 AeroSky Hospitality. All Rights Reserved. Established 2001.</p>
+          <div>
+            <a href="#" style="margin-right: 15px;">Privacy Policy</a>
+            <a href="#" id="btn-footer-login" style="color: var(--brand-gold); font-weight: 600;"><i class="ti ti-lock"></i> Console Access</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Interactive Lightbox Container for Gallery -->
+    <div class="gallery-lightbox" id="gallery-lightbox" aria-hidden="true">
+      <button type="button" class="lightbox-close" id="btn-lightbox-close">&times;</button>
+      <button type="button" class="lightbox-nav prev" id="btn-lightbox-prev"><i class="ti ti-chevron-left"></i></button>
+      <button type="button" class="lightbox-nav next" id="btn-lightbox-next"><i class="ti ti-chevron-right"></i></button>
+      
+      <div class="lightbox-content-box">
+        <div class="lightbox-image-wrapper">
+          <img src="" alt="" id="lightbox-img">
+          <video src="" controls muted autoplay id="lightbox-video" style="display:none; max-width:100%; max-height:80vh;"></video>
+        </div>
+        <div class="lightbox-meta">
+          <span class="lightbox-category" id="lightbox-category">Category</span>
+          <h4 class="lightbox-title" id="lightbox-title">Event Title</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
        MAIN APP SHELL (Visible when logged in)
        ========================================== -->
   <div class="app-layout" id="main-app-layout">
@@ -77,7 +604,7 @@
     <!-- Top Navigation Bar -->
     <header class="app-header">
       <div class="header-brand">
-        <img src="fash.jpeg" alt="Aerosky Hospitality Logo" class="brand-logo" onerror="this.style.display='none'; document.getElementById('txt-logo-fallback').style.display='inline-block';">
+        <img src="logo.png" alt="Aerosky Hospitality Logo" class="brand-logo" style="height: 160px; width: auto; display: block;" onerror="this.style.display='none'; document.getElementById('txt-logo-fallback').style.display='inline-block';">
         <span id="txt-logo-fallback" class="text-logo" style="display:none;">AEROSKY <span>HOSPITALITY</span></span>
         <span class="app-badge">EMS Console</span>
       </div>
