@@ -1,7 +1,6 @@
 /* ==========================================================================
-   AEROSKY HOSPITALITY — OFFICIAL DESIGN SYSTEM
+   AEROSKY HOSPITALITY — OFFICIAL RESPONSIVE DESIGN SYSTEM
    Luxury Catering, Event Management, Bespoke Decor & Destination Weddings
-   Palette: Forest, Deep Forest, Gold, Light Gold, Ivory, Deep Ivory
    Display Font: Playfair Display | Body Font: Plus Jakarta Sans
    ========================================================================== */
 
@@ -46,7 +45,7 @@
 }
 
 /* ==========================================================================
-   RESET & GLOBAL BASE
+   RESET & GLOBAL BASE (OVERFLOW PROTECTION)
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -61,6 +60,9 @@ html {
   color: var(--color-text-dark);
   text-rendering: optimizeLegibility;
   -webkit-text-size-adjust: 100%;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
 }
 
 body {
@@ -70,6 +72,8 @@ body {
   line-height: 1.68;
   letter-spacing: -0.01em;
   overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
   padding-top: var(--header-height);
   padding-bottom: env(safe-area-inset-bottom);
 }
@@ -110,8 +114,8 @@ textarea:focus-visible {
   max-width: var(--container-max);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding-left: clamp(16px, 3vw, 24px);
+  padding-right: clamp(16px, 3vw, 24px);
 }
 
 /* Section Marker — 56px Gold Rule */
@@ -136,19 +140,21 @@ textarea:focus-visible {
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.6vw, 2.9rem);
+  font-size: clamp(1.95rem, 3.8vw, 2.9rem);
   color: var(--color-forest);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.22;
   margin-bottom: 16px;
   letter-spacing: -0.015em;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .section-desc {
-  font-size: 1.0625rem;
+  font-size: clamp(0.95rem, 1.5vw, 1.0625rem);
   color: var(--color-text-muted);
   max-width: 700px;
-  margin-bottom: 48px;
+  margin-bottom: clamp(32px, 5vw, 48px);
   line-height: 1.72;
 }
 
@@ -158,7 +164,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 14px 28px;
+  padding: 13px 26px;
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -167,6 +173,7 @@ textarea:focus-visible {
   cursor: pointer;
   transition: var(--transition-standard);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .btn-primary {
@@ -242,13 +249,14 @@ textarea:focus-visible {
 .brand-link {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   text-decoration: none;
+  flex-shrink: 0;
 }
 
 .brand-crest-mini {
-  width: 44px;
-  height: 44px;
+  width: 42px;
+  height: 42px;
   mix-blend-mode: multiply;
   object-fit: contain;
 }
@@ -260,7 +268,7 @@ textarea:focus-visible {
 
 .brand-name {
   font-family: var(--font-display);
-  font-size: 1.45rem;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
   font-weight: 600;
   letter-spacing: 0.05em;
   color: var(--color-forest);
@@ -268,8 +276,8 @@ textarea:focus-visible {
 }
 
 .brand-tagline {
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-gold);
   font-weight: 600;
@@ -279,7 +287,7 @@ textarea:focus-visible {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: clamp(18px, 2.2vw, 32px);
   list-style: none;
 }
 
@@ -291,6 +299,7 @@ textarea:focus-visible {
   color: var(--color-forest);
   position: relative;
   padding: 6px 0;
+  white-space: nowrap;
 }
 
 .nav-link::after {
@@ -310,8 +319,9 @@ textarea:focus-visible {
 }
 
 .nav-cta-btn {
-  padding: 10px 22px;
+  padding: 9px 20px;
   font-size: 0.875rem;
+  flex-shrink: 0;
 }
 
 /* Mobile Nav Toggle */
@@ -326,6 +336,7 @@ textarea:focus-visible {
   border: 1px solid var(--color-border-forest);
   border-radius: var(--radius-sm);
   transition: var(--transition-standard);
+  flex-shrink: 0;
 }
 
 .mobile-toggle:hover {
@@ -340,12 +351,11 @@ textarea:focus-visible {
 
 /* ==========================================================================
    HERO SECTION
-   Blended ivory logo, flight path load animation under 3.5s
    ========================================================================== */
 .hero-section {
   position: relative;
   background-color: var(--color-ivory);
-  padding: 60px 0 90px;
+  padding: clamp(40px, 6vw, 70px) 0 clamp(50px, 8vw, 90px);
   text-align: center;
   overflow: hidden;
 }
@@ -410,40 +420,45 @@ textarea:focus-visible {
 
 /* Full Brand Logo Blended */
 .hero-logo-wrap {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   display: inline-block;
   opacity: 0;
   transform: translateY(16px);
   animation: heroReveal 0.8s ease 0.6s forwards;
+  max-width: 100%;
 }
 
 .hero-logo-img {
-  width: clamp(280px, 46vw, 460px);
+  width: clamp(240px, 50vw, 440px);
   height: auto;
   mix-blend-mode: multiply;
   filter: contrast(1.05);
+  margin: 0 auto;
 }
 
 .hero-badge {
   display: inline-block;
-  font-size: 0.78125rem;
+  font-size: clamp(0.6875rem, 1.4vw, 0.78125rem);
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: clamp(0.08em, 1.5vw, 0.16em);
   text-transform: uppercase;
   color: var(--color-forest);
   background-color: var(--color-deep-ivory);
   border: 1px solid var(--color-border-light);
-  padding: 6px 18px;
+  padding: 6px clamp(12px, 2.5vw, 18px);
   border-radius: var(--radius-pill);
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   opacity: 0;
   transform: translateY(16px);
   animation: heroReveal 0.8s ease 1.0s forwards;
+  max-width: 100%;
+  line-height: 1.4;
+  word-break: break-word;
 }
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.3rem, 4.6vw, 3.85rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.65rem);
   font-weight: 600;
   color: var(--color-forest);
   line-height: 1.18;
@@ -452,6 +467,8 @@ textarea:focus-visible {
   opacity: 0;
   transform: translateY(16px);
   animation: heroReveal 0.8s ease 1.4s forwards;
+  word-break: break-word;
+  overflow-wrap: break-word;
 }
 
 .hero-title span {
@@ -461,10 +478,10 @@ textarea:focus-visible {
 }
 
 .hero-subline {
-  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   color: var(--color-text-muted);
   max-width: 740px;
-  margin: 0 auto 36px;
+  margin: 0 auto clamp(24px, 4vw, 36px);
   line-height: 1.72;
   opacity: 0;
   transform: translateY(16px);
@@ -475,7 +492,7 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 16px;
   flex-wrap: wrap;
   opacity: 0;
   transform: translateY(16px);
@@ -491,12 +508,11 @@ textarea:focus-visible {
 
 /* ==========================================================================
    CREDIBILITY BAND
-   Green ground #0E3B2E, four verified stats
    ========================================================================== */
 .credibility-band {
   background-color: var(--color-forest);
   color: var(--color-ivory);
-  padding: 64px 0;
+  padding: clamp(48px, 6vw, 64px) 0;
   position: relative;
   overflow: hidden;
 }
@@ -517,14 +533,14 @@ textarea:focus-visible {
 .credibility-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  gap: clamp(16px, 2.5vw, 32px);
   position: relative;
   z-index: 1;
 }
 
 .credibility-item {
   text-align: center;
-  padding: 12px 16px;
+  padding: 10px 12px;
   border-right: 1px solid rgba(233, 206, 121, 0.2);
 }
 
@@ -534,7 +550,7 @@ textarea:focus-visible {
 
 .credibility-number {
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 4vw, 3.4rem);
+  font-size: clamp(2.3rem, 3.8vw, 3.4rem);
   font-weight: 600;
   color: var(--color-light-gold);
   line-height: 1;
@@ -544,7 +560,7 @@ textarea:focus-visible {
 
 .credibility-label {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 1.4vw, 1.125rem);
   font-weight: 500;
   letter-spacing: 0.02em;
   color: var(--color-ivory);
@@ -559,10 +575,9 @@ textarea:focus-visible {
 
 /* ==========================================================================
    SERVICES SECTION
-   4 expandable accordions with grid-template-rows animation
    ========================================================================== */
 .services-section {
-  padding: 100px 0;
+  padding: clamp(60px, 8vw, 100px) 0;
   background-color: var(--color-ivory);
 }
 
@@ -570,7 +585,7 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-top: 40px;
+  margin-top: clamp(28px, 4vw, 40px);
 }
 
 .accordion-item {
@@ -591,11 +606,12 @@ textarea:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 24px 32px;
+  padding: clamp(16px, 2.5vw, 24px) clamp(18px, 3vw, 32px);
   cursor: pointer;
   text-align: left;
   background: transparent;
   transition: background-color 0.25s ease;
+  gap: 12px;
 }
 
 .accordion-header:hover {
@@ -605,7 +621,10 @@ textarea:focus-visible {
 .accordion-title-wrap {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: clamp(10px, 2vw, 20px);
+  flex: 1;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 .accordion-index {
@@ -613,26 +632,28 @@ textarea:focus-visible {
   font-size: 1.125rem;
   color: var(--color-gold);
   font-weight: 600;
-  width: 32px;
+  width: 28px;
+  flex-shrink: 0;
 }
 
 .accordion-title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
   color: var(--color-forest);
   font-weight: 600;
+  line-height: 1.25;
 }
 
 .accordion-tag {
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--color-text-muted);
   background-color: var(--color-deep-ivory);
-  padding: 4px 12px;
+  padding: 4px 10px;
   border-radius: var(--radius-pill);
-  margin-left: 12px;
+  white-space: nowrap;
 }
 
 .accordion-icon {
@@ -671,11 +692,11 @@ textarea:focus-visible {
 }
 
 .accordion-inner {
-  padding: 0 32px 32px 84px;
+  padding: 0 clamp(18px, 3vw, 32px) clamp(20px, 3vw, 32px) clamp(18px, 6vw, 80px);
 }
 
 .accordion-desc {
-  font-size: 1.0625rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.0625rem);
   color: var(--color-text-dark);
   line-height: 1.78;
   margin-bottom: 24px;
@@ -703,20 +724,21 @@ textarea:focus-visible {
   gap: 10px;
   font-size: 0.9375rem;
   color: var(--color-text-dark);
+  line-height: 1.55;
 }
 
 .inclusion-bullet {
   color: var(--color-gold);
   font-weight: bold;
   line-height: 1.4;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
    PROCESS SECTION
-   5 ordered stops on a flight-path line
    ========================================================================== */
 .process-section {
-  padding: 100px 0;
+  padding: clamp(60px, 8vw, 100px) 0;
   background-color: var(--color-deep-ivory);
   position: relative;
   overflow: hidden;
@@ -724,7 +746,7 @@ textarea:focus-visible {
 
 .flight-path-timeline {
   position: relative;
-  margin-top: 60px;
+  margin-top: clamp(36px, 5vw, 60px);
 }
 
 /* Flight Path Line Desktop */
@@ -764,6 +786,7 @@ textarea:focus-visible {
   margin: 0 auto 24px;
   box-shadow: var(--shadow-subtle);
   transition: transform 0.3s ease, background-color 0.3s ease;
+  flex-shrink: 0;
 }
 
 .timeline-stop:hover .stop-marker {
@@ -796,7 +819,7 @@ textarea:focus-visible {
 
 .stop-title {
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   font-weight: 600;
   color: var(--color-forest);
   margin-bottom: 8px;
@@ -810,10 +833,9 @@ textarea:focus-visible {
 
 /* ==========================================================================
    FOUNDER SECTION
-   MR DIWAKAR TIWARI portrait, hospitality commitment, vision narrative
    ========================================================================== */
 .founder-section {
-  padding: 110px 0;
+  padding: clamp(60px, 8vw, 110px) 0;
   background-color: var(--color-ivory);
 }
 
@@ -821,11 +843,11 @@ textarea:focus-visible {
   background-color: var(--color-white);
   border: 1px solid var(--color-border-forest);
   border-radius: var(--radius-lg);
-  padding: 56px;
+  padding: clamp(24px, 5vw, 56px);
   box-shadow: var(--shadow-card);
   display: grid;
-  grid-template-columns: 400px 1fr;
-  gap: 56px;
+  grid-template-columns: minmax(300px, 400px) 1fr;
+  gap: clamp(32px, 5vw, 56px);
   align-items: center;
   position: relative;
   overflow: hidden;
@@ -848,6 +870,9 @@ textarea:focus-visible {
   padding: 10px;
   background: linear-gradient(135deg, var(--color-light-gold), var(--color-gold), var(--color-forest));
   box-shadow: var(--shadow-deep);
+  max-width: 380px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .founder-img-box {
@@ -873,28 +898,28 @@ textarea:focus-visible {
 
 .founder-badge-overlay {
   position: absolute;
-  bottom: 20px;
-  left: 20px;
-  right: 20px;
+  bottom: clamp(10px, 2.5vw, 20px);
+  left: clamp(10px, 2.5vw, 20px);
+  right: clamp(10px, 2.5vw, 20px);
   background: rgba(7, 36, 28, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   color: var(--color-ivory);
-  padding: 14px 18px;
+  padding: clamp(10px, 2vw, 14px) clamp(12px, 2.5vw, 18px);
   border-radius: var(--radius-sm);
   border: 1px solid rgba(201, 162, 39, 0.3);
 }
 
 .founder-badge-title {
   font-family: var(--font-display);
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
   font-weight: 600;
   color: var(--color-light-gold);
   letter-spacing: 0.02em;
 }
 
 .founder-badge-sub {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: rgba(247, 243, 233, 0.8);
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -907,12 +932,12 @@ textarea:focus-visible {
 }
 
 .founder-title-group {
-  margin-bottom: 24px;
+  margin-bottom: 20px;
 }
 
 .founder-name {
   font-family: var(--font-display);
-  font-size: clamp(2.1rem, 3.4vw, 2.85rem);
+  font-size: clamp(1.9rem, 3.2vw, 2.85rem);
   color: var(--color-forest);
   font-weight: 600;
   line-height: 1.15;
@@ -936,24 +961,24 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  font-size: 1.03125rem;
+  font-size: clamp(0.95rem, 1.3vw, 1.03125rem);
   color: var(--color-text-dark);
   line-height: 1.78;
 }
 
 .founder-pullquote {
   font-family: var(--font-display);
-  font-size: 1.28rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.28rem);
   color: var(--color-forest);
   line-height: 1.55;
   border-left: 3px solid var(--color-gold);
-  padding-left: 20px;
-  margin: 16px 0;
+  padding-left: 18px;
+  margin: 14px 0;
   font-style: italic;
   font-weight: 500;
   background-color: rgba(247, 243, 233, 0.5);
-  padding-top: 14px;
-  padding-bottom: 14px;
+  padding-top: 12px;
+  padding-bottom: 12px;
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
@@ -963,12 +988,14 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid var(--color-border-forest);
-  padding-top: 20px;
+  padding-top: 18px;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .founder-sig-text {
   font-family: 'Playfair Display', Georgia, serif;
-  font-size: 2rem;
+  font-size: clamp(1.6rem, 2.5vw, 2rem);
   font-style: italic;
   font-weight: 600;
   color: var(--color-gold);
@@ -987,18 +1014,18 @@ textarea:focus-visible {
 .leadership-row {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 32px;
-  margin-top: 40px;
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(28px, 4vw, 40px);
 }
 
 .leader-card {
   background-color: var(--color-white);
   border: 1px solid var(--color-border-forest);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: clamp(18px, 2.5vw, 24px);
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 18px;
   transition: var(--transition-standard);
 }
 
@@ -1009,8 +1036,8 @@ textarea:focus-visible {
 }
 
 .leader-avatar {
-  width: 72px;
-  height: 72px;
+  width: clamp(56px, 6vw, 72px);
+  height: clamp(56px, 6vw, 72px);
   border-radius: 50%;
   border: 2px solid var(--color-gold);
   background-color: var(--color-deep-ivory);
@@ -1018,7 +1045,7 @@ textarea:focus-visible {
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-size: 1.3rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   color: var(--color-forest);
   font-weight: 600;
   flex-shrink: 0;
@@ -1026,7 +1053,7 @@ textarea:focus-visible {
 
 .leader-info h4 {
   font-family: var(--font-display);
-  font-size: 1.25rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.25rem);
   font-weight: 600;
   color: var(--color-forest);
   margin-bottom: 4px;
@@ -1049,25 +1076,24 @@ textarea:focus-visible {
 
 /* ==========================================================================
    SIGNATURE SETUPS
-   Mandap, Long Table, Live Kitchen with gold vector line illustrations
    ========================================================================== */
 .setups-section {
-  padding: 100px 0;
+  padding: clamp(60px, 8vw, 100px) 0;
   background-color: var(--color-deep-ivory);
 }
 
 .setups-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 48px;
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(32px, 4vw, 48px);
 }
 
 .setup-card {
   background-color: var(--color-white);
   border: 1px solid var(--color-border-forest);
   border-radius: var(--radius-md);
-  padding: 36px 28px;
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 2.5vw, 28px);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1082,19 +1108,19 @@ textarea:focus-visible {
 
 .setup-illustration {
   width: 100%;
-  height: 140px;
+  height: 130px;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 24px;
+  margin-bottom: 20px;
   background-color: rgba(247, 243, 233, 0.6);
   border-radius: var(--radius-sm);
   border: 1px dashed rgba(201, 162, 39, 0.4);
 }
 
 .setup-illustration svg {
-  width: 90px;
-  height: 90px;
+  width: 84px;
+  height: 84px;
   stroke: var(--color-gold);
 }
 
@@ -1109,7 +1135,7 @@ textarea:focus-visible {
 
 .setup-title {
   font-family: var(--font-display);
-  font-size: 1.55rem;
+  font-size: clamp(1.3rem, 1.8vw, 1.55rem);
   font-weight: 600;
   color: var(--color-forest);
   margin-bottom: 12px;
@@ -1123,46 +1149,47 @@ textarea:focus-visible {
 
 /* ==========================================================================
    TESTIMONIALS
-   Three authoritative client quotes
    ========================================================================== */
 .testimonials-section {
-  padding: 100px 0;
+  padding: clamp(60px, 8vw, 100px) 0;
   background-color: var(--color-ivory);
 }
 
 .testimonials-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 32px;
-  margin-top: 48px;
+  gap: clamp(20px, 3vw, 32px);
+  margin-top: clamp(32px, 4vw, 48px);
 }
 
 .testimonial-card {
   background-color: var(--color-white);
   border: 1px solid var(--color-border-forest);
   border-radius: var(--radius-md);
-  padding: 36px 30px;
+  padding: clamp(24px, 3vw, 36px) clamp(20px, 2.5vw, 30px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-shadow: var(--shadow-subtle);
   position: relative;
+  overflow: hidden;
 }
 
 .testimonial-card::before {
   content: '“';
   position: absolute;
-  top: 16px;
-  right: 24px;
+  top: 10px;
+  right: 18px;
   font-family: var(--font-display);
   font-size: 4.5rem;
-  color: rgba(201, 162, 39, 0.18);
+  color: rgba(201, 162, 39, 0.14);
   line-height: 1;
   pointer-events: none;
+  z-index: 0;
 }
 
 .testimonial-quote {
-  font-size: 1rem;
+  font-size: clamp(0.9375rem, 1.2vw, 1rem);
   color: var(--color-text-dark);
   line-height: 1.72;
   margin-bottom: 24px;
@@ -1173,6 +1200,8 @@ textarea:focus-visible {
 .testimonial-author {
   border-top: 1px solid var(--color-border-forest);
   padding-top: 16px;
+  position: relative;
+  z-index: 1;
 }
 
 .author-name {
@@ -1191,10 +1220,9 @@ textarea:focus-visible {
 
 /* ==========================================================================
    ENQUIRY SECTION
-   Qualified-lead capture, clean inputs, dual mailto/WhatsApp dispatch
    ========================================================================== */
 .enquiry-section {
-  padding: 110px 0;
+  padding: clamp(60px, 8vw, 110px) 0;
   background-color: var(--color-deep-forest);
   color: var(--color-ivory);
   position: relative;
@@ -1215,8 +1243,8 @@ textarea:focus-visible {
 
 .enquiry-layout {
   display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 56px;
+  grid-template-columns: 1fr minmax(320px, 420px);
+  gap: clamp(32px, 5vw, 56px);
   align-items: start;
 }
 
@@ -1225,14 +1253,14 @@ textarea:focus-visible {
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(201, 162, 39, 0.25);
   border-radius: var(--radius-lg);
-  padding: 44px;
+  padding: clamp(20px, 4vw, 44px);
   backdrop-filter: blur(8px);
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: clamp(14px, 2vw, 20px);
 }
 
 .form-group {
@@ -1267,6 +1295,7 @@ textarea:focus-visible {
   padding: 12px 16px;
   font-size: 0.9375rem;
   transition: var(--transition-standard);
+  width: 100%;
 }
 
 .form-select {
@@ -1299,7 +1328,7 @@ textarea:focus-visible {
   border-color: #E57373;
 }
 
-/* Inline guidance messaging — clean without metadata clutter */
+/* Inline guidance messaging */
 .form-hint {
   font-size: 0.75rem;
   color: rgba(247, 243, 233, 0.6);
@@ -1341,17 +1370,17 @@ textarea:focus-visible {
 .enquiry-channels {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: clamp(14px, 2vw, 20px);
 }
 
 .channel-card {
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(201, 162, 39, 0.2);
   border-radius: var(--radius-md);
-  padding: 24px;
+  padding: clamp(18px, 2.5vw, 24px);
   display: flex;
   align-items: flex-start;
-  gap: 18px;
+  gap: 16px;
   text-decoration: none;
   color: var(--color-ivory);
   transition: var(--transition-standard);
@@ -1376,6 +1405,11 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+.channel-info {
+  flex: 1;
+  min-width: 0;
+}
+
 .channel-info h4 {
   font-family: var(--font-display);
   font-size: 1.15rem;
@@ -1388,6 +1422,7 @@ textarea:focus-visible {
   font-size: 0.9375rem;
   color: var(--color-ivory);
   font-weight: 500;
+  word-break: break-word;
 }
 
 .channel-note {
@@ -1398,20 +1433,19 @@ textarea:focus-visible {
 
 /* ==========================================================================
    FOOTER
-   Wordmark, established year, contact info, copyright
    ========================================================================== */
 .site-footer {
   background-color: #04140F;
   color: rgba(247, 243, 233, 0.7);
-  padding: 80px 0 40px;
+  padding: clamp(50px, 8vw, 80px) 0 40px;
   border-top: 1px solid rgba(201, 162, 39, 0.15);
 }
 
 .footer-top {
   display: grid;
   grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  gap: 48px;
-  margin-bottom: 60px;
+  gap: clamp(28px, 4vw, 48px);
+  margin-bottom: clamp(36px, 5vw, 60px);
 }
 
 .footer-brand {
@@ -1440,7 +1474,7 @@ textarea:focus-visible {
 .footer-brand-desc {
   font-size: 0.875rem;
   line-height: 1.7;
-  max-width: 320px;
+  max-width: 340px;
 }
 
 .footer-col h5 {
@@ -1448,7 +1482,7 @@ textarea:focus-visible {
   font-size: 1.15rem;
   font-weight: 600;
   color: var(--color-ivory);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   letter-spacing: 0.02em;
 }
 
@@ -1463,6 +1497,7 @@ textarea:focus-visible {
   font-size: 0.875rem;
   color: rgba(247, 243, 233, 0.7);
   transition: var(--transition-standard);
+  word-break: break-word;
 }
 
 .footer-link:hover {
@@ -1475,79 +1510,45 @@ textarea:focus-visible {
   align-items: center;
   justify-content: space-between;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 32px;
+  padding-top: 28px;
   font-size: 0.8125rem;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 /* ==========================================================================
-   RESPONSIVE BREAKPOINTS (980px & 720px)
+   RESPONSIVE ARCHITECTURE (SMARTPHONES, TABLETS, LAPTOPS)
    ========================================================================== */
 
-/* Tablet (max-width: 980px) */
-@media (max-width: 980px) {
-  .credibility-grid {
-    grid-template-columns: repeat(2, 1fr);
+/* Laptop / Small Desktop (max-width: 1140px) */
+@media (max-width: 1140px) {
+  .nav-links {
+    gap: 16px;
   }
-  
-  .credibility-item:nth-child(2) {
-    border-right: none;
+  .nav-link {
+    font-size: 0.8125rem;
   }
-  
-  .credibility-item {
-    border-bottom: 1px solid rgba(233, 206, 121, 0.2);
-    padding-bottom: 24px;
-  }
-  
-  .credibility-item:nth-child(3),
-  .credibility-item:nth-child(4) {
-    border-bottom: none;
-    padding-top: 12px;
-  }
-  
-  .founder-card {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 40px;
-  }
-  
-  .founder-portrait-frame {
-    max-width: 360px;
-    margin: 0 auto;
-  }
-  
-  .setups-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .enquiry-layout {
-    grid-template-columns: 1fr;
-  }
-  
-  .footer-top {
-    grid-template-columns: repeat(2, 1fr);
+  .brand-tagline {
+    display: none;
   }
 }
 
-/* Mobile (max-width: 720px) */
-@media (max-width: 720px) {
+/* Tablet & iPad (max-width: 980px) */
+@media (max-width: 980px) {
   :root {
-    --header-height: 72px;
+    --header-height: 76px;
   }
-  
+
+  /* Header transitions to mobile toggle for all tablets */
   .nav-links,
   .nav-cta-btn {
     display: none;
   }
-  
+
   .mobile-toggle {
     display: flex;
   }
-  
-  /* Mobile Menu Drawer */
+
   .mobile-menu {
     display: flex;
     flex-direction: column;
@@ -1564,95 +1565,299 @@ textarea:focus-visible {
     transform: translateY(-120%);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  
+
   .mobile-menu.is-open {
     transform: translateY(0);
   }
-  
+
   .mobile-nav-link {
-    font-size: 1.125rem;
+    font-size: 1.15rem;
     font-family: var(--font-display);
+    font-weight: 600;
     color: var(--color-forest);
     padding: 10px 0;
     border-bottom: 1px solid rgba(14, 59, 46, 0.08);
   }
-  
+
   .mobile-cta {
     margin-top: 8px;
     width: 100%;
+    justify-content: center;
   }
-  
+
+  /* Credibility: 2x2 grid on tablets */
   .credibility-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
   }
-  
+
   .credibility-item {
     border-right: none;
-  }
-  
-  .credibility-item:nth-child(3) {
     border-bottom: 1px solid rgba(233, 206, 121, 0.2);
+    padding-bottom: 20px;
   }
-  
-  .inclusions-grid {
-    grid-template-columns: 1fr;
+
+  .credibility-item:nth-child(2) {
+    border-right: none;
   }
-  
+
+  .credibility-item:nth-child(3),
+  .credibility-item:nth-child(4) {
+    border-bottom: none;
+    padding-top: 6px;
+  }
+
+  /* Services: adjust accordion inner padding */
   .accordion-inner {
-    padding-left: 32px;
+    padding-left: clamp(20px, 4vw, 48px);
   }
-  
-  /* Process Timeline vertical stack on mobile */
+
+  /* Process Timeline: elegant vertical stacked flow on tablets */
   .timeline-track {
     display: none;
   }
-  
+
   .timeline-stops {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 28px;
     text-align: left;
+    position: relative;
+    padding-left: 8px;
   }
-  
+
+  .timeline-stops::before {
+    content: '';
+    position: absolute;
+    top: 36px;
+    bottom: 36px;
+    left: 40px;
+    width: 2px;
+    border-left: 2px dashed var(--color-gold);
+    z-index: 1;
+  }
+
   .timeline-stop {
     display: flex;
-    gap: 20px;
+    gap: 24px;
     align-items: flex-start;
     padding: 0;
     text-align: left;
+    position: relative;
+    z-index: 2;
   }
-  
+
   .stop-marker {
     margin: 0;
-    flex-shrink: 0;
     width: 64px;
     height: 64px;
+    background-color: var(--color-white);
   }
-  
-  .form-grid {
-    grid-template-columns: 1fr;
-  }
-  
-  .form-group.full-width {
-    grid-column: span 1;
-  }
-  
-  .leadership-row {
-    grid-template-columns: 1fr;
-  }
-  
-  .enquiry-form-card {
-    padding: 28px 20px;
-  }
-  
-  .footer-top {
+
+  /* Founder: 1 column card on tablet */
+  .founder-card {
     grid-template-columns: 1fr;
     gap: 36px;
   }
-  
+
+  .founder-portrait-frame {
+    max-width: 360px;
+  }
+
+  /* Setups & Testimonials: auto-fit grid */
+  .setups-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  }
+
+  /* Enquiry layout: stacked on tablet */
+  .enquiry-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  /* Footer: 2 columns on tablet */
+  .footer-top {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Smartphone & Phablet (max-width: 720px) */
+@media (max-width: 720px) {
+  :root {
+    --header-height: 70px;
+  }
+
+  /* Hero adjustments */
+  .hero-section {
+    padding: 36px 0 56px;
+  }
+
+  .hero-logo-img {
+    width: clamp(220px, 75vw, 320px);
+  }
+
+  .hero-badge {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    padding: 5px 12px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+  }
+
+  /* Services Inclusions: 1 column */
+  .inclusions-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .accordion-header {
+    padding: 16px 18px;
+  }
+
+  .accordion-inner {
+    padding: 0 18px 24px 18px;
+  }
+
+  .accordion-title-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .accordion-title {
+    font-size: 1.25rem;
+  }
+
+  .accordion-tag {
+    margin-left: 0;
+    font-size: 0.7rem;
+  }
+
+  /* Founder narrative & leadership */
+  .leadership-row {
+    grid-template-columns: 1fr;
+  }
+
+  .founder-signature-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  /* Setups & Testimonials: 1 column */
+  .setups-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Enquiry Form */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-group.full-width {
+    grid-column: span 1;
+  }
+
+  .form-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+  }
+
+  .footer-top {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .footer-bottom {
     flex-direction: column;
-    gap: 16px;
     text-align: center;
+    gap: 12px;
+  }
+}
+
+/* Small Smartphone (max-width: 480px) */
+@media (max-width: 480px) {
+  .brand-name {
+    font-size: 1.2rem;
+  }
+
+  .credibility-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .credibility-item {
+    border-bottom: 1px solid rgba(233, 206, 121, 0.2);
+    padding-bottom: 16px;
+  }
+
+  .credibility-item:last-child {
+    border-bottom: none;
+  }
+
+  .timeline-stops::before {
+    left: 28px;
+  }
+
+  .timeline-stop {
+    gap: 14px;
+  }
+
+  .stop-marker {
+    width: 56px;
+    height: 56px;
+  }
+
+  .stop-num {
+    font-size: 1rem;
+  }
+
+  .founder-card {
+    padding: 20px 16px;
+  }
+
+  .founder-portrait-frame {
+    max-width: 100%;
+  }
+
+  .founder-badge-overlay {
+    padding: 8px 12px;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+  }
+
+  .founder-badge-title {
+    font-size: 1rem;
+  }
+
+  .channel-card {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .channel-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .channel-value {
+    font-size: 0.875rem;
   }
 }
 
