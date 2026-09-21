@@ -1,0 +1,7 @@
+# Agent IDE internal configs
+.agents/
+
+# System / OS
+Thumbs.db
+.DS_Store
+*.log

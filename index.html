@@ -1,1706 +1,902 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aerosky Hospitality — Event Management System</title>
-  <meta name="description" content="Professional Event Management & Catering System for Aerosky Hospitality. Manage events, staff coordination, vendor logistics, payments, and client portals.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AeroSky Hospitality — Luxury Catering, Event Management, Decor & Destination Weddings Since 2001</title>
+  <meta name="description" content="AeroSky Hospitality provides luxury catering, grand event management, bespoke decor & scenography, and royal destination weddings across India since 2001. Founded by Mr. Diwakar Tiwari.">
   
-  <!-- Tabler Icons -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
-  <!-- Google Fonts -->
+  <!-- Human-Crafted Editorial Typography: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="style.css?v=2.4">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
 </head>
-<body class="dark-theme logged-out">
-
-  <!-- ==========================================
-       LOGIN PAGE OVERLAY
-       ========================================== -->
-  <div class="login-overlay" id="login-screen">
-    <div class="login-card" style="position: relative;">
-      <button type="button" class="btn-close-login" id="btn-close-login" aria-label="Close Portal Login">&times;</button>
-      <header class="login-header">
-        <img src="logo.png" alt="Aerosky Hospitality Logo" class="login-logo" style="height: 180px; width: auto; max-width: 100%; display: block; margin: 0 auto 1.5rem;" onerror="this.style.display='none'; document.getElementById('login-text-logo').style.display='block';">
-        <div id="login-text-logo" class="login-text-brand" style="display:none;">AEROSKY <span>HOSPITALITY</span></div>
-        <p class="login-subtitle">Event Management Portal</p>
-      </header>
-
-      <form id="form-login" class="login-form">
-        <!-- Credentials input fields -->
-        <div id="login-credentials-section">
-          <div class="form-group">
-            <label for="login-phone">Mobile Number</label>
-            <div style="display: flex; align-items: center; background-color: var(--bg-input); border: 1px solid var(--border-color); border-radius: var(--border-radius-sm); padding: 0 12px; gap: 8px;">
-              <span style="font-weight: bold; color: var(--text-muted); font-size: 14px; user-select: none;">+91</span>
-              <div style="width: 1px; height: 18px; background-color: var(--border-color);"></div>
-              <input type="tel" id="login-phone" class="form-control" placeholder="98113 39509" required autocomplete="tel" style="border: none; background: transparent; padding: 10px 0; outline: none; box-shadow: none; font-size: 14px; width: 100%;">
-            </div>
-            <small class="help-text" style="display: block; margin-top: 0.25rem; font-size: 11px; color: var(--text-muted);">Enter your 10-digit registered mobile number.</small>
-          </div>
-          
-          <button type="submit" class="btn btn-primary btn-block btn-login-submit" id="btn-login-submit">
-            <i class="ti ti-message-dots"></i> Send OTP Code
-          </button>
-          <div class="new-customer-tip" style="margin-top: 1.25rem; text-align: center; font-size: 13px; color: var(--brand-gold); border-top: 1px dashed var(--border-color); padding-top: 0.85rem; font-weight: 500;">
-            <i class="ti ti-info-circle"></i> New Customer? Scroll down to explore our services & book directly!
-          </div>
-        </div>
-
-        <!-- OTP verification fields (hidden by default) -->
-        <div id="login-otp-section" style="display: none;">
-          <div class="form-group">
-            <label for="login-otp">Enter 6-Digit OTP Code</label>
-            <input type="text" id="login-otp" class="form-control" placeholder="e.g. 123456" maxlength="6" autocomplete="one-time-code">
-            <small class="help-text" id="otp-phone-subtext">An SMS with the OTP has been sent to your registered mobile phone.</small>
-          </div>
-          
-          <button type="button" class="btn btn-primary btn-block" id="btn-verify-otp">
-            <i class="ti ti-circle-check"></i> Verify OTP & Log In
-          </button>
-          
-          <button type="button" class="btn btn-secondary btn-block" id="btn-cancel-otp" style="margin-top: 0.5rem;">
-            Cancel / Back
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       PUBLIC-FACING LUXURY WEBSITE
-       ========================================== -->
-  <div id="public-website">
-    
-    <!-- Sticky Glass Navbar -->
-    <header class="web-navbar" id="web-navbar">
-      <div class="web-nav-container">
-        <!-- SVG Logo: Medallion + Laurel Wreath + Airplane -->
-        <a href="#web-hero" class="web-nav-logo">
-          <img src="logo.png" alt="Aerosky Hospitality Logo" class="web-logo-img" style="height: 180px; width: auto; max-height: none; display: block; transition: height 0.3s ease;">
-        </a>
-
-        <!-- Desktop Menu Links -->
-        <nav class="web-nav-links">
-          <a href="#web-hero">Home</a>
-          <a href="#web-services">Services</a>
-          <a href="#web-gallery">Gallery</a>
-          <a href="#web-events">Events</a>
-          <a href="#web-about">About</a>
-          <a href="#web-booking">Contact</a>
-        </nav>
-
-        <!-- CTA Buttons -->
-        <div class="web-nav-actions">
-          <button type="button" class="btn btn-secondary btn-sm" id="btn-open-login" style="font-weight: 500;">
-            <i class="ti ti-lock"></i> Staff Login
-          </button>
-          <a href="#web-booking" class="btn btn-primary btn-sm btn-gold-pill">
-            Book Your Event
-          </a>
-        </div>
-
-        <!-- Mobile Menu Toggle -->
-        <button type="button" class="mobile-nav-toggle" id="mobile-nav-toggle" aria-label="Toggle Navigation">
-          <i class="ti ti-menu-2"></i>
-        </button>
-      </div>
-
-      <!-- Mobile Navigation Links Dropdown -->
-      <div class="web-mobile-menu" id="web-mobile-menu">
-        <a href="#web-hero">Home</a>
-        <a href="#web-services">Services</a>
-        <a href="#web-gallery">Gallery</a>
-        <a href="#web-events">Events</a>
-        <a href="#web-about">About</a>
-        <a href="#web-booking">Contact</a>
-        <div class="mobile-menu-actions">
-          <button type="button" class="btn btn-secondary btn-block" id="btn-open-login-mobile">
-            <i class="ti ti-lock"></i> Staff Login
-          </button>
-          <a href="#web-booking" class="btn btn-primary btn-block btn-gold-pill" style="margin-top: 10px;">
-            Book Your Event
-          </a>
-        </div>
-      </div>
-    </header>
-
-    <!-- Hero Section with Looping Background Video -->
-    <section class="web-hero-section" id="web-hero">
-      <div class="video-background-container">
-        <!-- Looping background video with image fallback -->
-        <video class="hero-bg-video" autoplay muted loop playsinline poster="Catering Event Hero Motion Graphic.png" id="hero-video">
-          <source src="WhatsApp Video 2026-07-23 at 12.45.20 PM.mp4" type="video/mp4">
-        </video>
-        <div class="hero-video-overlay"></div>
-      </div>
-
-      <div class="hero-content">
-        <span class="hero-eyebrow animate-fade-in">ESTD 2001</span>
-        <h1 class="hero-brandname animate-slide-up">AeroSky Hospitality</h1>
-        <p class="hero-tagline animate-fade-in">A Luxury Catering & Decor Company</p>
-        <div class="hero-ctas animate-slide-up">
-          <a href="#web-booking" class="btn btn-primary btn-lg btn-gold-pill shadow-gold">
-            Book Your Event
-          </a>
-          <a href="#web-gallery" class="btn btn-outline-gold btn-lg btn-gold-pill">
-            Explore Our Events
-          </a>
-        </div>
-      </div>
-
-      <!-- Scroll Down Indicator -->
-      <a href="#web-services" class="hero-scroll-indicator">
-        <span>Discover More</span>
-        <i class="ti ti-chevron-down"></i>
-      </a>
-    </section>
-
-    <!-- Services Grid Section -->
-    <section class="web-services-section" id="web-services">
-      <div class="web-section-container">
-        <div class="web-section-header">
-          <span class="section-subtitle">Exquisite Offerings</span>
-          <h2 class="section-title">Our Event Services</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="services-grid">
-          <!-- Card 1: Luxury Catering -->
-          <div class="service-card animate-on-scroll">
-            <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80');">
-              <div class="card-image-overlay"></div>
-            </div>
-            <div class="service-card-icon">
-              <i class="ti ti-tools-kitchen-2"></i>
-            </div>
-            <h3>Luxury Catering</h3>
-            <p>Savor bespoke culinary journeys created by world-class chefs. From molecular gastronomy to traditional feasts and interactive live counters, we deliver unmatched taste and elegance.</p>
-            <a href="#web-booking" class="service-link" onclick="preSelectService('Catering')">Inquire Services <i class="ti ti-arrow-right"></i></a>
-          </div>
-
-          <!-- Card 2: Exquisite Decor -->
-          <div class="service-card animate-on-scroll">
-            <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80');">
-              <div class="card-image-overlay"></div>
-            </div>
-            <div class="service-card-icon">
-              <i class="ti ti-flower"></i>
-            </div>
-            <h3>Event Decor & Styling</h3>
-            <p>Step into breathtaking environments styled with opulent floral design, magnificent table layouts, fine crystal glassware, and mood-enhancing lights that evoke pure luxury.</p>
-            <a href="#web-booking" class="service-link" onclick="preSelectService('Decor')">Inquire Services <i class="ti ti-arrow-right"></i></a>
-          </div>
-
-          <!-- Card 3: Premium Entertainment -->
-          <div class="service-card animate-on-scroll">
-            <div class="service-card-image" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=600&q=80');">
-              <div class="card-image-overlay"></div>
-            </div>
-            <div class="service-card-icon">
-              <i class="ti ti-music"></i>
-            </div>
-            <h3>Entertainment & Sound</h3>
-            <p>Ignite the senses with stellar live bands, celebrity DJs, theatrical performances, and state-of-the-art concert-grade audio-visual systems tailored for grand galas.</p>
-            <a href="#web-booking" class="service-link" onclick="preSelectService('Entertainment')">Inquire Services <i class="ti ti-arrow-right"></i></a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Gallery Section (Highest Priority ⭐) -->
-    <section class="web-gallery-section" id="web-gallery">
-      <div class="web-section-container">
-        <div class="web-section-header">
-          <span class="section-subtitle">Visual Journal</span>
-          <h2 class="section-title">Flagship Event Portfolio</h2>
-          <p class="section-description">A curated window into the luxury events, culinary artistry, and decor setups we have brought to life.</p>
-          <div class="section-divider"></div>
-        </div>
-
-        <!-- Filter Chips -->
-        <div class="gallery-filter-chips">
-          <button class="chip active" data-filter="all">All Event Work</button>
-          <button class="chip" data-filter="weddings">Weddings</button>
-          <button class="chip" data-filter="corporate">Corporate</button>
-          <button class="chip" data-filter="decor">Table Settings & Decor</button>
-          <button class="chip" data-filter="floral">Floral Art</button>
-          <button class="chip" data-filter="counters">Live Counters</button>
-          <button class="chip" data-filter="scenes">Behind The Scenes</button>
-        </div>
-
-        <!-- Pinterest-style Masonry Grid -->
-        <div class="gallery-masonry-wrapper">
-          <div class="gallery-masonry-grid" id="gallery-grid">
-            <!-- Renders Dynamically via JS for filtering/loading optimization -->
-          </div>
-        </div>
-
-        <!-- Embedded Call to Action Banner inside Gallery -->
-        <div class="gallery-cta-banner animate-on-scroll">
-          <div class="banner-content">
-            <h3>Loved what you see? Let's design your signature event.</h3>
-            <p>Our consultants are ready to outline your bespoke catering, decor, and production requirements.</p>
-          </div>
-          <a href="#web-booking" class="btn btn-primary btn-lg btn-gold-pill shadow-gold">
-            Book Your Event
-          </a>
-        </div>
-
-        <!-- Gallery Action Buttons -->
-        <div class="gallery-load-more-row">
-          <button type="button" class="btn btn-outline-gold" id="btn-gallery-load-more">
-            <i class="ti ti-loader"></i> Load More Event Photos
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- Flagship Events Highlights -->
-    <section class="web-events-section" id="web-events">
-      <div class="web-section-container">
-        <div class="web-section-header">
-          <span class="section-subtitle">Flagship Showcases</span>
-          <h2 class="section-title">Marquee Milestones</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="events-showcase-list">
-          <!-- Event 1 -->
-          <div class="event-showcase-item animate-on-scroll">
-            <div class="event-showcase-photo" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=800&q=80');">
-              <div class="event-year-tag">Delhi 2026</div>
-            </div>
-            <div class="event-showcase-info">
-              <span class="event-category">Luxury Wedding</span>
-              <h3>The Oberoi Grand Reception</h3>
-              <p>A royal celebration for 800 distinguished guests. AeroSky engineered a bespoke 7-course culinary pathway, designed an ethereal orchid floral canopy of 15,000 hanging flowers, and configured a full orchestral stage production.</p>
-              <div class="event-tags">
-                <span>Catering</span>
-                <span>Decor</span>
-                <span>800 Guests</span>
-                <span>Luxury Tier</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Event 2 -->
-          <div class="event-showcase-item reverse animate-on-scroll">
-            <div class="event-showcase-photo" style="background-image: url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80');">
-              <div class="event-year-tag">Gurugram 2025</div>
-            </div>
-            <div class="event-showcase-info">
-              <span class="event-category">Corporate Gala</span>
-              <h3>Tech Summit Milestone Dinner</h3>
-              <p>A glamorous evening for 1,200 delegates in a customized exhibition dome. Features included high-tech interactive live food stations, structural glass chandeliers, and fully synced audio-visual mapping.</p>
-              <div class="event-tags">
-                <span>Catering</span>
-                <span>AV & Lights</span>
-                <span>1200 Guests</span>
-                <span>Premium Tier</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- About Section with Trust Markers & Numbers -->
-    <section class="web-about-section" id="web-about">
-      <div class="web-section-container">
-        <div class="about-grid">
-          <div class="about-brand-story animate-on-scroll">
-            <span class="section-subtitle">Since 2001</span>
-            <h2 class="section-title">24+ Years of Culinary & Decor Mastery</h2>
-            <div class="section-divider"></div>
-            <p>For more than two decades, AeroSky Hospitality has been the premier choice for crafting opulent, bespoke social and corporate celebrations across the region.</p>
-            <p>Our commitment to excellence combines culinary mastery from award-winning chefs with spatial designers who transform venues into works of art. Whether it is an intimate gathering at a private estate or a grand gala for thousands, we manage every detail with precision and grace.</p>
-            <div class="about-kpi-row">
-              <div class="kpi-box">
-                <span class="num">24+</span>
-                <span class="lbl">Years of Heritage</span>
-              </div>
-              <div class="kpi-box">
-                <span class="num">1,500+</span>
-                <span class="lbl">Successful Events</span>
-              </div>
-              <div class="kpi-box">
-                <span class="num">100K+</span>
-                <span class="lbl">Guests Catered</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="about-collage-container animate-on-scroll">
-            <div class="about-img-main" style="background-image: url('https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?auto=format&fit=crop&w=600&q=80');"></div>
-            <div class="about-img-sub" style="background-image: url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=500&q=80');"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Client Testimonials Section -->
-    <section class="web-testimonials-section">
-      <div class="web-section-container">
-        <div class="web-section-header">
-          <span class="section-subtitle">Kind Words</span>
-          <h2 class="section-title">Client Testimonials</h2>
-          <div class="section-divider"></div>
-        </div>
-
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div class="rating"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
-            <p>"The catering was spectacular. The live truffle grill station and customized mocktail bar were absolute hits! The staff was incredibly courteous and well-coordinated."</p>
-            <div class="client-details">
-              <strong>Ramesh Aggarwal</strong>
-              <span>Wedding Reception, Delhi</span>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="rating"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
-            <p>"For our annual corporate awards, AeroSky provided both the grand floral arrangements and the catering. Their executive buffet service is unmatched in quality and logistics."</p>
-            <div class="client-details">
-              <strong>Dr. Ananya Sen</strong>
-              <span>Director, TechCorp India</span>
-            </div>
-          </div>
-
-          <div class="testimonial-card">
-            <div class="rating"><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i><i class="ti ti-star-filled"></i></div>
-            <p>"AeroSky turned our backyard into a dreamy fairy-tale forest for my daughter's anniversary. The decor, flowers, candles, and the food were purely magical!"</p>
-            <div class="client-details">
-              <strong>Meera Kapoor</strong>
-              <span>Anniversary Celebration</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact & Booking Section -->
-    <section class="web-booking-section" id="web-booking">
-      <div class="web-section-container">
-        <div class="booking-grid">
-          <!-- Contact info column -->
-          <div class="booking-info animate-on-scroll">
-            <span class="section-subtitle">Let's Connect</span>
-            <h2 class="section-title">Start Planning Your Bespoke Event</h2>
-            <div class="section-divider"></div>
-            <p>Get in touch today. Our expert coordinators will discuss your menu ideas, theme decor preferences, guest roster counts, and schedule.</p>
-            
-            <div class="contact-details-list">
-              <div class="contact-item">
-                <div class="icon"><i class="ti ti-phone"></i></div>
-                <div>
-                  <strong>Phone Coordination</strong>
-                  <p>+91 98113 39509</p>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="icon"><i class="ti ti-mail"></i></div>
-                <div>
-                  <strong>Email Inquiry</strong>
-                  <p>info@aeroskyhospitality.com</p>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="icon"><i class="ti ti-brand-whatsapp"></i></div>
-                <div>
-                  <strong>WhatsApp Direct</strong>
-                  <p><a href="https://wa.me/919811339509" target="_blank" style="color: var(--brand-gold);">Chat with Consultant</a></p>
-                </div>
-              </div>
-              <div class="contact-item">
-                <div class="icon"><i class="ti ti-map-pin"></i></div>
-                <div>
-                  <strong>Corporate Headquarters</strong>
-                  <p>Dwarka sector 9 New delhi 110045</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Booking form column -->
-          <div class="booking-form-card animate-on-scroll">
-            <div class="booking-form-header">
-              <h3>Inquire & Book Event</h3>
-              <p>Fill out details below to plan your event</p>
-            </div>
-            
-            <form id="web-event-booking-form" class="booking-form-body">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="web-book-name">Your Full Name *</label>
-                  <input type="text" id="web-book-name" class="form-control" placeholder="e.g. Ramesh Aggarwal" required>
-                </div>
-                <div class="form-group">
-                  <label for="web-book-phone">Mobile Number *</label>
-                  <input type="tel" id="web-book-phone" class="form-control" placeholder="e.g. 9811339509" required>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="web-book-email">Email Address</label>
-                  <input type="email" id="web-book-email" class="form-control" placeholder="e.g. ramesh@gmail.com">
-                </div>
-                <div class="form-group">
-                  <label for="web-book-event-type">Event Occasion *</label>
-                  <select id="web-book-event-type" class="form-control" required>
-                    <option value="" disabled selected>-- Select Occasion --</option>
-                    <option value="Wedding">Wedding</option>
-                    <option value="Birthday">Birthday</option>
-                    <option value="Corporate Event">Corporate Event</option>
-                    <option value="Anniversary">Anniversary</option>
-                    <option value="Housewarming">Housewarming</option>
-                    <option value="Other">Other Occasion</option>
-                  </select>
-                </div>
-              </div>
-
-              <!-- Services Checkboxes -->
-              <div class="form-group">
-                <label>Services Required *</label>
-                <div class="services-checkbox-group">
-                  <label class="checkbox-container">
-                    <input type="checkbox" name="web-services-selected" value="Catering" checked>
-                    <span class="checkmark"></span>
-                    Catering
-                  </label>
-                  <label class="checkbox-container">
-                    <input type="checkbox" name="web-services-selected" value="Decor" checked>
-                    <span class="checkmark"></span>
-                    Decor & Setup
-                  </label>
-                  <label class="checkbox-container">
-                    <input type="checkbox" name="web-services-selected" value="Entertainment">
-                    <span class="checkmark"></span>
-                    Entertainment / AV
-                  </label>
-                </div>
-              </div>
-
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="web-book-date">Proposed Date *</label>
-                  <input type="date" id="web-book-date" class="form-control" required>
-                </div>
-                <div class="form-group">
-                  <label for="web-book-pax">Estimated Guests *</label>
-                  <input type="number" id="web-book-pax" class="form-control" placeholder="e.g. 250" min="10" required>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="web-book-venue">Event Venue / Location Address *</label>
-                <input type="text" id="web-book-venue" class="form-control" placeholder="e.g. Mor Bagh, Chhattarpur" required>
-              </div>
-
-              <!-- Budget Radios -->
-              <div class="form-group">
-                <label>Target Budget Category *</label>
-                <div class="budget-radio-group">
-                  <label class="radio-container">
-                    <input type="radio" name="web-budget-tier" value="Budget">
-                    <span class="radiomark"></span>
-                    Budget
-                  </label>
-                  <label class="radio-container">
-                    <input type="radio" name="web-budget-tier" value="Premium" checked>
-                    <span class="radiomark"></span>
-                    Premium
-                  </label>
-                  <label class="radio-container">
-                    <input type="radio" name="web-budget-tier" value="Luxury">
-                    <span class="radiomark"></span>
-                    Luxury Custom
-                  </label>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="web-book-message">Additional Requirements / Menu Prefs</label>
-                <textarea id="web-book-message" class="form-control" rows="3" placeholder="Describe menu requirements, specific flowers, style theme, etc."></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block btn-lg btn-gold-pill shadow-gold" id="btn-submit-web-booking">
-                <i class="ti ti-send"></i> Submit Event Inquiry
-              </button>
-            </form>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="web-footer">
-      <div class="web-section-container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <img src="logo.png" alt="Aerosky Hospitality Logo" class="web-logo-img" style="height: 220px; width: auto; display: block; margin-bottom: 1rem;">
-            <p>ESTD 2001. A premier luxury event coordinator catering to social galas, grand weddings, and executive corporate functions.</p>
-          </div>
-
-          <div class="footer-links">
-            <h4>Quick Links</h4>
-            <ul>
-              <li><a href="#web-hero">Home</a></li>
-              <li><a href="#web-services">Services</a></li>
-              <li><a href="#web-gallery">Gallery Portfolio</a></li>
-              <li><a href="#web-events">Flagship Showcases</a></li>
-              <li><a href="#web-about">Brand Heritage</a></li>
-            </ul>
-          </div>
-
-          <div class="footer-links">
-            <h4>Contact Info</h4>
-            <ul>
-              <li><i class="ti ti-phone"></i> +91 98113 39509</li>
-              <li><i class="ti ti-mail"></i> info@aeroskyhospitality.com</li>
-              <li><i class="ti ti-map-pin"></i> Dwarka sector 9 New delhi 110045</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="footer-bottom">
-          <p>&copy; 2026 AeroSky Hospitality. All Rights Reserved. Established 2001.</p>
-          <div>
-            <a href="#" style="margin-right: 15px;">Privacy Policy</a>
-            <a href="#" id="btn-footer-login" style="color: var(--brand-gold); font-weight: 600;"><i class="ti ti-lock"></i> Console Access</a>
-          </div>
-        </div>
-      </div>
-    </footer>
-
-    <!-- Interactive Lightbox Container for Gallery -->
-    <div class="gallery-lightbox" id="gallery-lightbox" aria-hidden="true">
-      <button type="button" class="lightbox-close" id="btn-lightbox-close">&times;</button>
-      <button type="button" class="lightbox-nav prev" id="btn-lightbox-prev"><i class="ti ti-chevron-left"></i></button>
-      <button type="button" class="lightbox-nav next" id="btn-lightbox-next"><i class="ti ti-chevron-right"></i></button>
-      
-      <div class="lightbox-content-box">
-        <div class="lightbox-image-wrapper">
-          <img src="" alt="" id="lightbox-img">
-          <video src="" controls muted autoplay id="lightbox-video" style="display:none; max-width:100%; max-height:80vh;"></video>
-        </div>
-        <div class="lightbox-meta">
-          <span class="lightbox-category" id="lightbox-category">Category</span>
-          <h4 class="lightbox-title" id="lightbox-title">Event Title</h4>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==========================================
-       MAIN APP SHELL (Visible when logged in)
-       ========================================== -->
-  <div class="app-layout" id="main-app-layout">
-    
-    <!-- Top Navigation Bar -->
-    <header class="app-header">
-      <div class="header-brand">
-        <img src="logo.png" alt="Aerosky Hospitality Logo" class="brand-logo" style="height: 120px; width: auto; display: block;" onerror="this.style.display='none'; document.getElementById('txt-logo-fallback').style.display='inline-block';">
-        <span id="txt-logo-fallback" class="text-logo" style="display:none;">AEROSKY <span>HOSPITALITY</span></span>
-        <span class="app-badge">EMS Console</span>
-      </div>
-
-      <div class="header-actions">
-        <!-- Display logged in user context -->
-        <div class="user-profile-pill" id="user-profile-pill">
-          <div class="user-pill-avatar" id="user-pill-avatar">A</div>
-          <div class="user-pill-info">
-            <span class="user-pill-name" id="user-pill-name">Loading...</span>
-            <span class="user-pill-badge" id="user-pill-role">Role</span>
-          </div>
-        </div>
-        
-        <button type="button" class="btn btn-secondary" id="btn-logout" title="Sign Out of Portal">
-          <i class="ti ti-logout"></i> Logout
-        </button>
-        
-        <button type="button" class="btn btn-secondary btn-icon" id="theme-toggle" title="Toggle Dark/Light Mode">
-          <i class="ti ti-sun"></i>
-        </button>
-      </div>
-    </header>
-
-    <!-- App Body containing Sidebar + Dynamic Views -->
-    <div class="app-body">
-      
-      <!-- ==========================================
-           1. ADMIN SIDEBAR (Visible only to Admin)
-           ========================================== -->
-      <aside class="admin-sidebar" id="admin-sidebar">
-        <nav class="sidebar-nav">
-          <button class="nav-item active" data-tab="overview">
-            <i class="ti ti-dashboard"></i> Overview Dashboard
-          </button>
-          <button class="nav-item" data-tab="events">
-            <i class="ti ti-calendar-event"></i> Event Management
-          </button>
-          <button class="nav-item" data-tab="staff">
-            <i class="ti ti-users"></i> Service Boys (Staff)
-          </button>
-          <button class="nav-item" data-tab="vendors">
-            <i class="ti ti-truck-delivery"></i> Vendor Logistics
-          </button>
-          <button class="nav-item" data-tab="issues">
-            <i class="ti ti-ticket"></i> Issues Inbox
-            <span class="sidebar-badge" id="issues-badge">0</span>
-          </button>
-          <button class="nav-item" data-tab="leads">
-            <i class="ti ti-inbox"></i> Leads Inbox
-          </button>
-          <button class="nav-item" data-tab="activity-logs">
-            <i class="ti ti-history"></i> Activity Logs
-          </button>
-        </nav>
-        
-        <div class="sidebar-footer">
-          <button type="button" class="btn btn-primary btn-block" id="btn-quick-event">
-            <i class="ti ti-plus"></i> New Event
-          </button>
-        </div>
-      </aside>
-
-      <!-- ==========================================
-           2. MAIN WORKSPACE / VIEWS CONTAINER
-           ========================================== -->
-      <main class="workspace-viewport">
-        
-        <!-- ==========================================
-             A. SUPER ADMIN VIEW
-             ========================================== -->
-        <div class="portal-view" id="view-admin">
-          
-          <!-- OVERVIEW TAB -->
-          <section class="tab-panel active" id="panel-overview">
-            <div class="tab-header">
-              <h1>System Overview Dashboard</h1>
-              <p>Key metrics, financial status, and build progress summaries.</p>
-            </div>
-
-            <!-- KPI Cards Grid -->
-            <div class="kpi-grid">
-              <div class="kpi-card income">
-                <div class="kpi-header">
-                  <span class="kpi-label">Client Revenue</span>
-                  <i class="ti ti-arrow-up-right kpi-icon"></i>
-                </div>
-                <div class="kpi-value" id="kpi-revenue">₹0.00</div>
-                <div class="kpi-subtext" id="kpi-revenue-sub">₹0.00 outstanding</div>
-              </div>
-
-              <div class="kpi-card cost">
-                <div class="kpi-header">
-                  <span class="kpi-label">Vendor Expenses</span>
-                  <i class="ti ti-arrow-down-left kpi-icon"></i>
-                </div>
-                <div class="kpi-value" id="kpi-vendor-costs">₹0.00</div>
-                <div class="kpi-subtext" id="kpi-vendor-sub">₹0.00 unpaid invoices</div>
-              </div>
-
-              <div class="kpi-card payroll">
-                <div class="kpi-header">
-                  <span class="kpi-label">Staff Payroll (Service Boys)</span>
-                  <i class="ti ti-users-group kpi-icon"></i>
-                </div>
-                <div class="kpi-value" id="kpi-staff-costs">₹0.00</div>
-                <div class="kpi-subtext" id="kpi-staff-sub">₹0.00 pending payouts</div>
-              </div>
-
-              <div class="kpi-card margin">
-                <div class="kpi-header">
-                  <span class="kpi-label">Net Operating Margin</span>
-                  <i class="ti ti-coin kpi-icon"></i>
-                </div>
-                <div class="kpi-value" id="kpi-margin">₹0.00</div>
-                <div class="kpi-subtext" id="kpi-margin-pct">0% margin rate</div>
-              </div>
-            </div>
-
-            <!-- Dashboard Split Layout -->
-            <div class="dash-split">
-              <!-- Left side: Live build checklist progress -->
-              <div class="dash-card">
-                <div class="card-header">
-                  <h2>Build & Security Progress</h2>
-                  <span class="badge badge-gold" id="checklist-pct">0%</span>
-                </div>
-                <div class="prog-wrapper">
-                  <div class="prog-bar" id="checklist-bar" style="width: 0%;"></div>
-                </div>
-                <div class="checklist-summary-row">
-                  <div><strong>Total Tasks:</strong> <span id="chk-total">0</span></div>
-                  <div><strong>Done:</strong> <span id="chk-done">0</span></div>
-                  <div><strong>Remaining:</strong> <span id="chk-rem">0</span></div>
-                </div>
-                
-                <div class="checklist-mini-view" id="checklist-mini-list">
-                  <!-- Javascript updates with build items -->
-                </div>
-              </div>
-
-              <!-- Right side: Recent events and quick ledger -->
-              <div class="dash-card">
-                <div class="card-header">
-                  <h2>Active Events Summary</h2>
-                  <button class="btn btn-secondary btn-sm" id="btn-view-all-events">View All</button>
-                </div>
-                <div class="events-mini-list" id="events-mini-list">
-                  <!-- Javascript renders dynamic list of events -->
-                </div>
-              </div>
-            </div>
-          </section>
-
-          <!-- EVENTS TAB -->
-          <section class="tab-panel" id="panel-events">
-            <div class="tab-header-flex">
-              <div>
-                <h1>Event Management</h1>
-                <p>Register and configure event venues, assign staff, link vendors, and track status.</p>
-              </div>
-              <button class="btn btn-primary" id="btn-add-event"><i class="ti ti-plus"></i> Add Event</button>
-            </div>
-
-            <div class="filter-bar">
-              <input type="text" id="search-events" class="form-control inline" placeholder="Search events...">
-              <select id="filter-event-status" class="form-control inline">
-                <option value="all">All Statuses</option>
-                <option value="planning">Planning Phase</option>
-                <option value="confirmed">Confirmed</option>
-                <option value="completed">Completed</option>
-              </select>
-            </div>
-
-            <div class="data-table-wrapper">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Event Details</th>
-                    <th>Date & Venue</th>
-                    <th>Client info</th>
-                    <th>Budget Summary</th>
-                    <th>Staff Assigned</th>
-                    <th>Status</th>
-                    <th class="text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="table-events-body">
-                  <!-- Dynamically populated -->
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- STAFF (SERVICE BOYS) TAB -->
-          <section class="tab-panel" id="panel-staff">
-            <div class="tab-header-flex">
-              <div>
-                <h1>Service Boys (Staff Directory)</h1>
-                <p>Manage on-field catering crew, waiters, helpers, daily wages, and track event assignments.</p>
-              </div>
-              <button class="btn btn-primary" id="btn-add-staff"><i class="ti ti-plus"></i> Add Service Boy</button>
-            </div>
-
-            <div class="data-table-wrapper">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Staff Name & ID</th>
-                    <th>Phone</th>
-                    <th>Default Role</th>
-                    <th>Daily Rate</th>
-                    <th>Active Assignments</th>
-                    <th>Total Earnings</th>
-                    <th class="text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="table-staff-body">
-                  <!-- Dynamic -->
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- VENDORS TAB -->
-          <section class="tab-panel" id="panel-vendors">
-            <div class="tab-header-flex">
-              <div>
-                <h1>Vendor Logistics</h1>
-                <p>Manage third-party decorators, tent vendors, sound technicians, and supplier ledgers.</p>
-              </div>
-              <button class="btn btn-primary" id="btn-add-vendor"><i class="ti ti-plus"></i> Add Vendor</button>
-            </div>
-
-            <div class="data-table-wrapper">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Vendor Name</th>
-                    <th>Category</th>
-                    <th>Contact Info</th>
-                    <th>Assigned Projects</th>
-                    <th>Total Invoiced</th>
-                    <th>Paid Balance</th>
-                    <th>Pending Due</th>
-                    <th class="text-right">Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="table-vendors-body">
-                  <!-- Dynamic -->
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- ISSUES TAB -->
-          <section class="tab-panel" id="panel-issues">
-            <div class="tab-header">
-              <h1>Client Issues Inbox</h1>
-              <p>Resolve tickets raised by clients in real-time. Uploaded issue media and comments logged here.</p>
-            </div>
-
-            <div class="issues-inbox-grid" id="issues-inbox-list">
-              <!-- Dynamically populated -->
-            </div>
-          </section>
-
-          <!-- LEADS INBOX TAB -->
-          <section class="tab-panel" id="panel-leads">
-            <div class="tab-header">
-              <h1>Leads & Booking Inquiries</h1>
-              <p>Review and qualify inquiries submitted by potential clients via the Event Assistant chatbot.</p>
-            </div>
-
-            <div class="data-table-wrapper">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>Lead Name</th>
-                    <th>Contact Info</th>
-                    <th>Event Category & Budget</th>
-                    <th>Scheduled Date & Venue</th>
-                    <th>Inquiry Status</th>
-                  </tr>
-                </thead>
-                <tbody id="table-leads-body">
-                  <!-- Dynamically populated -->
-                  <tr><td colspan="6" class="empty-msg" style="text-align:center;">Loading lead entries...</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- ACTIVITY LOGS TAB -->
-          <section class="tab-panel" id="panel-activity-logs">
-            <div class="tab-header">
-              <h1>Enterprise Activity Logs</h1>
-              <p>Secure audit trails of all administrative actions and service staff activities.</p>
-            </div>
-
-            <div class="data-table-wrapper">
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Timestamp</th>
-                    <th>User Profile</th>
-                    <th>Role</th>
-                    <th>Action Executed</th>
-                    <th>Target Record</th>
-                    <th>Details / Log Payload</th>
-                  </tr>
-                </thead>
-                <tbody id="table-activity-logs-body">
-                  <!-- Dynamically populated -->
-                  <tr><td colspan="6" class="empty-msg" style="text-align:center;">Loading audit trails...</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </section>
-
-        </div>
-
-
-        <!-- ==========================================
-             B. CLIENT PORTAL VIEW
-             ========================================== -->
-        <div class="portal-view" id="view-client">
-          <div class="client-portal-header">
-            <div class="welcome-text">
-              <h1>Client Command Portal</h1>
-              <p>Monitor your events, review assigned staff crew, and track payments.</p>
-            </div>
-          </div>
-
-          <div class="client-dashboard-grid">
-            <!-- Left Side: Event Details & Staff Directory -->
-            <div class="client-left-col">
-              <div class="dash-card">
-                <div class="card-header">
-                  <h2>My Events Status</h2>
-                </div>
-                <div class="client-events-list" id="client-events-list">
-                  <!-- Renders current client's events -->
-                </div>
-              </div>
-
-              <div class="dash-card">
-                <div class="card-header">
-                  <h2>Assigned Service Boy Team</h2>
-                  <span class="subtitle">On-site coordination staff details</span>
-                </div>
-                <div class="client-staff-grid" id="client-staff-team">
-                  <!-- Client assigned staff roster (Names & Phones only for compliance) -->
-                </div>
-              </div>
-            </div>
-
-            <!-- Right Side: Financial Invoices & Issue Reporting -->
-            <div class="client-right-col">
-              <div class="dash-card">
-                <div class="card-header">
-                  <h2>Payment & Invoicing Summary</h2>
-                </div>
-                <div class="client-invoice-block" id="client-finance-summary">
-                  <!-- Client budget, paid, outstanding balance list -->
-                </div>
-              </div>
-
-              <div class="dash-card">
-                <div class="card-header">
-                  <h2>Report an Issue / Request Support</h2>
-                </div>
-                <form id="form-report-issue" class="issue-report-form">
-                  <div class="form-group">
-                    <label for="issue-event-id">Select Event</label>
-                    <select id="issue-event-id" class="form-control" required>
-                      <!-- Client's events -->
-                    </select>
-                  </div>
-                  <div class="form-group">
-                    <label for="issue-description">Description of Issue</label>
-                    <textarea id="issue-description" class="form-control" rows="3" placeholder="Describe the issue on-site (e.g. Catering short staff, broken decor item...)" required></textarea>
-                  </div>
-                  <div class="form-group">
-                    <label>Upload Live Photos</label>
-                    <div class="file-uploader-box" onclick="document.getElementById('issue-file-upload').click()">
-                      <i class="ti ti-camera"></i>
-                      <span>Select or Capture Images (JPG/PNG)</span>
-                      <input type="file" id="issue-file-upload" style="display:none;" accept="image/*" multiple>
-                    </div>
-                    <div class="preview-upload-thumbnails" id="upload-thumbnails"></div>
-                  </div>
-                  <button type="submit" class="btn btn-primary btn-block"><i class="ti ti-send"></i> Submit Ticket</button>
-                </form>
-
-                <hr class="card-divider">
-                <h3>Support Tickets History</h3>
-                <div class="client-issues-list" id="client-issues-list">
-                  <!-- Client's issues -->
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- ==========================================
-             C. VENDOR PORTAL VIEW
-             ========================================== -->
-        <div class="portal-view" id="view-vendor">
-          <div class="portal-top-bar">
-            <div>
-              <h1>Vendor Portal</h1>
-              <p>Operational ledger, invoice tracking, and assigned delivery timelines.</p>
-            </div>
-          </div>
-
-          <div class="vendor-grid">
-            <div class="vendor-kpis">
-              <div class="vkpi-card">
-                <span class="vkpi-label">Total Jobs Contracted</span>
-                <span class="vkpi-value" id="vendor-stat-jobs">0</span>
-              </div>
-              <div class="vkpi-card">
-                <span class="vkpi-label">Total Invoiced Billing</span>
-                <span class="vkpi-value" id="vendor-stat-invoiced">₹0.00</span>
-              </div>
-              <div class="vkpi-card success">
-                <span class="vkpi-label">Payments Received</span>
-                <span class="vkpi-value" id="vendor-stat-paid">₹0.00</span>
-              </div>
-              <div class="vkpi-card warning">
-                <span class="vkpi-label">Outstanding Balance Due</span>
-                <span class="vkpi-value" id="vendor-stat-due">₹0.00</span>
-              </div>
-            </div>
-
-            <div class="dash-card">
-              <div class="card-header">
-                <h2>Assigned Deliveries & Scope Log</h2>
-              </div>
-              <div class="data-table-wrapper">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Event Reference</th>
-                      <th>Supply Description</th>
-                      <th>Contract Price</th>
-                      <th>Payment Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="table-vendor-orders-body">
-                    <!-- Dynamic -->
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-
-        <!-- ==========================================
-             D. SERVICE BOY PORTAL VIEW
-             ========================================== -->
-        <!-- ==========================================
-             D. SERVICE BOY PORTAL VIEW
-             ========================================== -->
-        <div class="portal-view" id="view-service-boy">
-          <div class="portal-top-bar">
-            <div>
-              <h1 id="sb-portal-title">Crew Portal</h1>
-              <p>Verify attendance check-in, review assignment schedules, and inspect payout ledger logs.</p>
-            </div>
-          </div>
-
-          <!-- Tabs for Crew Navigation -->
-          <div class="tab-nav-wrapper" style="margin-bottom: 1.5rem; display: flex; gap: 10px; flex-wrap: wrap;">
-            <button class="tab-item active" id="tab-sb-home" data-sb-tab="home" style="padding: 8px 16px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-              <i class="ti ti-home"></i> Home
-            </button>
-            <button class="tab-item" id="tab-sb-attendance" data-sb-tab="attendance" style="padding: 8px 16px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-              <i class="ti ti-checkbox"></i> Mark Attendance
-            </button>
-            <button class="tab-item" id="tab-sb-schedule" data-sb-tab="schedule" style="padding: 8px 16px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-              <i class="ti ti-calendar"></i> My Duty Schedule
-            </button>
-            <button class="tab-item" id="tab-sb-payouts" data-sb-tab="payouts" style="padding: 8px 16px; border-radius: 4px; border: 1px solid var(--border-color); background: var(--bg-card); color: var(--text-primary); font-weight: bold; cursor: pointer; display: flex; align-items: center; gap: 6px;">
-              <i class="ti ti-wallet"></i> Payouts Ledger
-            </button>
-          </div>
-
-          <!-- Panel 1: HOME (Earnings Summary) -->
-          <div class="sb-panel active" id="sb-panel-home">
-            <div class="metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 1.5rem;">
-              <div class="metric-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px; border-top: 3px solid var(--brand-gold);">
-                <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display:block; margin-bottom:4px;">Daily Wage Rate</span>
-                <h3 id="sb-rate-val" style="margin: 5px 0; font-size: 28px; color: var(--brand-gold);">₹0</h3>
-              </div>
-              <div class="metric-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px; border-top: 3px solid #22c55e;">
-                <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display:block; margin-bottom:4px;">Events Attended</span>
-                <h3 id="sb-days-val" style="margin: 5px 0; font-size: 28px; color: #22c55e;">0</h3>
-              </div>
-              <div class="metric-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px; border-top: 3px solid var(--brand-green);">
-                <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display:block; margin-bottom:4px;">Total Wages Earned</span>
-                <h3 id="sb-total-val" style="margin: 5px 0; font-size: 28px; color: var(--brand-green);">₹0</h3>
-              </div>
-              <div class="metric-card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.25rem; border-radius: 6px; border-top: 3px solid #f59e0b;">
-                <span style="font-size: 11px; color: var(--text-muted); text-transform: uppercase; display:block; margin-bottom:4px;">Pending Duties</span>
-                <h3 id="sb-pending-val" style="margin: 5px 0; font-size: 28px; color: #f59e0b;">0</h3>
-              </div>
-            </div>
-
-            <!-- Quick-action CTA card -->
-            <div style="background: linear-gradient(135deg, rgba(13,107,62,0.12) 0%, rgba(197,155,39,0.08) 100%); border: 1px solid rgba(197,155,39,0.35); padding: 2.5rem 2rem; border-radius: 10px; text-align: center;">
-              <i class="ti ti-map-pin-check" style="font-size: 56px; color: var(--brand-gold); display: block; margin-bottom: 1rem;"></i>
-              <h3 style="margin: 0 0 0.5rem; font-size: 20px;">Ready to mark today's attendance?</h3>
-              <p style="color: var(--text-muted); margin: 0 0 1.75rem; font-size: 14px;">Pick your assigned event, let the system verify your GPS location, and your attendance is logged instantly.</p>
-              <button class="btn btn-primary" onclick="document.getElementById('tab-sb-attendance').click()" style="padding: 12px 32px; font-size: 15px;">
-                <i class="ti ti-checkbox"></i>&nbsp; Go to Mark Attendance
-              </button>
-            </div>
-          </div>
-
-          <!-- Panel 2: MARK ATTENDANCE -->
-          <div class="sb-panel" id="sb-panel-attendance" style="display: none;">
-            <div style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 2rem; border-radius: 10px; max-width: 640px; margin: 0 auto;">
-
-              <!-- Panel header -->
-              <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 1.75rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border-color);">
-                <div style="width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--brand-green), var(--brand-green-hover)); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-                  <i class="ti ti-map-pin" style="font-size: 24px; color: #fff;"></i>
-                </div>
-                <div>
-                  <h2 style="margin: 0; font-size: 18px;">Mark Attendance</h2>
-                  <p style="margin: 4px 0 0; font-size: 13px; color: var(--text-muted);">Select your assigned event below. The system will verify your GPS coordinates against the venue location.</p>
-                </div>
-              </div>
-
-              <!-- Step 1: Select event -->
-              <div style="margin-bottom: 1.25rem;">
-                <label style="font-size: 12px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.6px; display: block; margin-bottom: 8px;">
-                  <i class="ti ti-calendar-event"></i>&nbsp; Select Your Assigned Event
-                </label>
-                <select id="sb-attend-event-select" class="form-control" style="font-size: 14px;">
-                  <option value="">-- Choose an event --</option>
-                </select>
-              </div>
-
-              <!-- Event info preview card (shown on selection) -->
-              <div id="sb-attend-event-preview" style="display:none; background: var(--bg-app); border: 1px solid var(--border-color); border-radius: 8px; padding: 1.2rem; margin-bottom: 1.25rem;">
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; font-size: 13px;">
-                  <div>
-                    <span style="color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Event Name</span>
-                    <strong id="sb-preview-name">—</strong>
-                  </div>
-                  <div>
-                    <span style="color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Event Date</span>
-                    <strong id="sb-preview-date">—</strong>
-                  </div>
-                  <div>
-                    <span style="color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Venue</span>
-                    <strong id="sb-preview-venue">—</strong>
-                  </div>
-                  <div>
-                    <span style="color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Your Role</span>
-                    <strong id="sb-preview-role">—</strong>
-                  </div>
-                  <div>
-                    <span style="color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; display: block;">GPS Verification</span>
-                    <span id="sb-preview-gps" style="font-weight: 600;">—</span>
-                  </div>
-                  <div>
-                    <span style="color: var(--text-muted); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.5px; display: block;">Current Status</span>
-                    <span id="sb-preview-status">—</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Already marked notice -->
-              <div id="sb-attend-already-marked" style="display:none; background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.3); border-radius: 8px; padding: 1.25rem; margin-bottom: 1.25rem; text-align: center;">
-                <i class="ti ti-circle-check" style="font-size: 36px; color: #22c55e; display: block; margin-bottom: 8px;"></i>
-                <strong style="color: #22c55e; font-size: 15px;">Attendance already marked as PRESENT for this event.</strong>
-                <p style="color: var(--text-muted); font-size: 13px; margin: 6px 0 0;">Your wages have been logged in the Payouts Ledger.</p>
-              </div>
-
-              <!-- Mark Attendance CTA Button -->
-              <button class="btn btn-primary" id="btn-sb-mark-attend" style="width: 100%; padding: 13px; font-size: 15px; display: none; border-radius: 8px;">
-                <i class="ti ti-map-pin-check"></i>&nbsp; Verify Location &amp; Mark Present
-              </button>
-
-              <!-- GPS feedback bar -->
-              <div id="sb-gps-feedback" style="display:none; margin-top: 1.25rem; padding: 1rem 1.25rem; border-radius: 8px; text-align: center; font-size: 14px; font-weight: 600;"></div>
-
-            </div>
-          </div>
-
-          <!-- Panel 3: SCHEDULE -->
-          <div class="sb-panel" id="sb-panel-schedule" style="display: none;">
-            <div class="card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 6px;">
-              <h2 style="margin-top: 0; font-size: 16px; margin-bottom: 1rem;">Assigned Duty List</h2>
-              <div class="data-table-wrapper">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Event Name</th>
-                      <th>Date</th>
-                      <th>Venue</th>
-                      <th>Role</th>
-                      <th>Duration</th>
-                      <th>Duty Status</th>
-                    </tr>
-                  </thead>
-                  <tbody id="sb-table-schedule-body">
-                    <!-- Populated dynamically -->
-                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No duties assigned.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <!-- Panel 4: PAYOUTS -->
-          <div class="sb-panel" id="sb-panel-payouts" style="display: none;">
-            <div class="card" style="background: var(--bg-card); border: 1px solid var(--border-color); padding: 1.5rem; border-radius: 6px;">
-              <h2 style="margin-top: 0; font-size: 16px; margin-bottom: 1rem;">Wage Earnings & Payout Logs</h2>
-              <div class="data-table-wrapper">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>Event Name</th>
-                      <th>Date</th>
-                      <th>Role</th>
-                      <th>Daily Rate</th>
-                      <th>Days Worked</th>
-                      <th>Total Wage Earned</th>
-                    </tr>
-                  </thead>
-                  <tbody id="sb-table-payouts-body">
-                    <!-- Populated dynamically -->
-                    <tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No earnings logged yet.</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </main>
-    </div>
-  </div>
+<body>
 
   <!-- ==========================================================================
-       MODAL WINDOWS & FORMS
+       4.1 NAVIGATION — STICKY HEADER
        ========================================================================== -->
+  <header class="site-header" id="site-header" role="banner">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-link" aria-label="AeroSky Hospitality Homepage">
+        <img src="logo.png" alt="AeroSky Crest" class="brand-crest-mini">
+        <div class="brand-text">
+          <span class="brand-name">AEROSKY</span>
+          <span class="brand-tagline">HOSPITALITY • ESTD 2001</span>
+        </div>
+      </a>
 
-  <!-- 1. Add Event Modal -->
-  <div class="modal-overlay" id="modal-event">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Add New Event</h2>
-        <button class="btn-close-modal" onclick="closeModal('modal-event')">&times;</button>
-      </div>
-      <form id="form-add-event" class="modal-form">
-        <div class="form-group">
-          <label for="event-name">Event Name / Occasion</label>
-          <input type="text" id="event-name" class="form-control" placeholder="e.g. Wedding Reception - Aggarwal Family" required>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="event-date">Event Date</label>
-            <input type="date" id="event-date" class="form-control" required>
-          </div>
-          <div class="form-group">
-            <label for="event-venue">Venue / Address</label>
-            <input type="text" id="event-venue" class="form-control" placeholder="e.g. Mor Bagh, Chhattarpur" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="event-latitude">Venue Latitude (for GPS Check-in)</label>
-            <input type="number" id="event-latitude" class="form-control" step="any" placeholder="e.g. 28.4985" required>
-          </div>
-          <div class="form-group">
-            <label for="event-longitude">Venue Longitude (for GPS Check-in)</label>
-            <input type="number" id="event-longitude" class="form-control" step="any" placeholder="e.g. 77.1632" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="event-client-name">Client Name</label>
-            <input type="text" id="event-client-name" class="form-control" placeholder="e.g. Ramesh Aggarwal" required>
-          </div>
-          <div class="form-group">
-            <label for="event-client-phone">Client Phone</label>
-            <input type="text" id="event-client-phone" class="form-control" placeholder="e.g. +91 99998 88887" required>
-          </div>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="event-client-email">Client Email</label>
-            <input type="email" id="event-client-email" class="form-control" placeholder="e.g. ramesh@gmail.com">
-          </div>
-          <div class="form-group">
-            <label for="event-budget">Client Contract Budget (₹)</label>
-            <input type="number" id="event-budget" class="form-control" min="0" placeholder="e.g. 500000" required>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-event')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Create Event</button>
-        </div>
-      </form>
+      <!-- Desktop Navigation -->
+      <nav class="nav-links" role="navigation" aria-label="Main Navigation">
+        <a href="#services" class="nav-link">Services</a>
+        <a href="#process" class="nav-link">Process</a>
+        <a href="#founder" class="nav-link">Founder</a>
+        <a href="#setups" class="nav-link">Signature Setups</a>
+        <a href="#testimonials" class="nav-link">Client Voices</a>
+      </nav>
+
+      <!-- Header Action -->
+      <a href="#enquiry" class="btn btn-gold nav-cta-btn">Plan Your Event</a>
+
+      <!-- Mobile Toggle -->
+      <button type="button" class="mobile-toggle" id="mobile-toggle" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
     </div>
-  </div>
 
-  <!-- MENU MANAGEMENT MODAL -->
-  <div class="modal-overlay" id="modal-menu">
-    <div class="modal-card" style="max-width:640px;">
-      <div class="modal-header">
-        <h2><i class="ti ti-tools-kitchen-2"></i> Event Menu</h2>
-        <button class="btn-close-modal" onclick="closeModal('modal-menu')">&times;</button>
-      </div>
-      <div class="modal-form" style="padding:24px;">
-        <p id="menu-event-title" style="font-size:14px; color:var(--text-secondary); margin-bottom:16px;"></p>
-        
-        <!-- Current Menu Display -->
-        <div id="menu-current-display" style="display:none; margin-bottom:20px;">
-          <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-            <span class="badge badge-green"><i class="ti ti-check"></i> Menu Saved</span>
-            <button class="btn btn-secondary btn-sm" id="btn-menu-clear" title="Remove Menu"><i class="ti ti-trash"></i> Clear</button>
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobile-menu" role="dialog" aria-label="Mobile Navigation Drawer">
+      <a href="#services" class="mobile-nav-link">Services</a>
+      <a href="#process" class="mobile-nav-link">Process</a>
+      <a href="#founder" class="mobile-nav-link">Founder</a>
+      <a href="#setups" class="mobile-nav-link">Signature Setups</a>
+      <a href="#testimonials" class="mobile-nav-link">Client Voices</a>
+      <a href="#enquiry" class="btn btn-gold mobile-cta">Plan Your Event</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ==========================================================================
+         4.2 HERO SECTION
+         Blended ivory logo, flight-path animated sequence under 3.5s
+         ========================================================================== -->
+    <section class="hero-section" id="hero" aria-label="Introduction">
+      <!-- Flight Path SVG Animation Container -->
+      <svg class="hero-flight-canvas" viewBox="0 0 1400 450" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M -50 380 Q 300 280, 650 160 T 1350 40" 
+              fill="none" 
+              stroke="rgba(233, 206, 121, 0.4)" 
+              stroke-width="4" 
+              class="flight-path-glow" />
+        <path d="M -50 380 Q 300 280, 650 160 T 1350 40" 
+              fill="none" 
+              stroke="#C9A227" 
+              stroke-width="2" 
+              stroke-dasharray="6, 6" 
+              class="flight-path-line" />
+        <g class="hero-plane-icon">
+          <path d="M 0,-6 L 14,0 L 0,6 L 3,1 L -10,9 L -7,1 L -12,0 L -7,-1 L -10,-9 L 3,-1 Z" 
+                fill="#C9A227" />
+        </g>
+      </svg>
+
+      <div class="container">
+        <div class="hero-content">
+          <!-- Full Brand Logo Blended (Multiplied into ivory background) -->
+          <div class="hero-logo-wrap">
+            <img src="logo.png" 
+                 alt="AeroSky Hospitality — A Luxury Catering & Decor Company Estd 2001" 
+                 class="hero-logo-img" 
+                 width="460" 
+                 height="276">
           </div>
-          <!-- Uploaded file preview -->
-          <div id="menu-file-preview" style="display:none; background:var(--bg-input); border-radius:var(--border-radius-sm); padding:12px; margin-bottom:12px;">
-            <div style="display:flex; align-items:center; gap:10px;">
-              <i class="ti ti-file-description" style="font-size:24px; color:var(--brand-gold);"></i>
-              <div style="flex:1; min-width:0;">
-                <div id="menu-file-name" style="font-size:13px; font-weight:600; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;"></div>
-                <div id="menu-file-size" style="font-size:11px; color:var(--text-muted);"></div>
+
+          <span class="hero-badge">Royal Banquets • Bespoke Scenography • Destination Weddings • Estd. 2001</span>
+
+          <h1 class="hero-title">
+            Curating Grand Indian Weddings, <span>Palatial Banquets</span> &amp; Bespoke Scenography
+          </h1>
+
+          <p class="hero-subline">
+            Orchestrating bespoke luxury catering, architectural decor &amp; design, prestigious venues, and seamless event management for destination weddings and milestone celebrations across India since 2001.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#enquiry" class="btn btn-gold">
+              Plan Your Event
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4.3 CREDIBILITY BAND
+         Forest #0E3B2E Ground, 4 Verified Figures
+         ========================================================================== -->
+    <section class="credibility-band" id="credibility" aria-label="Key Milestones and Capacity">
+      <div class="container">
+        <div class="credibility-grid">
+          <div class="credibility-item">
+            <span class="credibility-number">2001</span>
+            <h3 class="credibility-label">Year Established</h3>
+            <p class="credibility-detail">Over two decades of luxury hospitality and grand wedding mastery</p>
+          </div>
+
+          <div class="credibility-item">
+            <span class="credibility-number">3,500+</span>
+            <h3 class="credibility-label">Events Delivered</h3>
+            <p class="credibility-detail">Weddings, royal banquets, and high-profile corporate celebrations</p>
+          </div>
+
+          <div class="credibility-item">
+            <span class="credibility-number">5,000+</span>
+            <h3 class="credibility-label">Peak Guest Capacity</h3>
+            <p class="credibility-detail">Grand single-day banqueting served with warm, white-glove hospitality</p>
+          </div>
+
+          <div class="credibility-item">
+            <span class="credibility-number">180+</span>
+            <h3 class="credibility-label">Permanent Crew</h3>
+            <p class="credibility-detail">Master chefs, floral scenographers, and seasoned production directors</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4.4 SERVICES SECTION
+         Four expandable accordions: Catering, Decor, Venues, Full Management
+         ========================================================================== -->
+    <section class="services-section" id="services" aria-labelledby="services-title">
+      <div class="container">
+        <div class="section-marker" aria-hidden="true"></div>
+        <span class="section-eyebrow">Our Four Disciplines</span>
+        <h2 class="section-title" id="services-title">Complete Event Transformation</h2>
+        <p class="section-desc">
+          Four interconnected pillars of luxury hospitality. Choose standalone royal catering, bespoke decor scenography, or engage our complete destination wedding management team.
+        </p>
+
+        <div class="accordion-container" role="region" aria-label="Services Accordion">
+          <!-- Service 1: Catering (Open by default) -->
+          <div class="accordion-item is-active" id="service-catering">
+            <button type="button" class="accordion-header" aria-expanded="true" aria-controls="content-catering">
+              <div class="accordion-title-wrap">
+                <span class="accordion-index">01</span>
+                <h3 class="accordion-title">Luxury Catering &amp; Banqueting</h3>
+                <span class="accordion-tag">Royal Culinary Artistry</span>
               </div>
-              <button class="btn btn-primary btn-sm" id="btn-menu-download"><i class="ti ti-download"></i> Download</button>
-            </div>
-          </div>
-          <!-- Text menu preview -->
-          <div id="menu-text-preview" style="display:none;">
-            <div style="background:var(--bg-input); border-radius:var(--border-radius-sm); padding:14px; max-height:200px; overflow-y:auto; white-space:pre-wrap; font-size:13px; color:var(--text-primary); line-height:1.6; border:1px solid var(--border-color);"></div>
-          </div>
-        </div>
-
-        <!-- Menu Input Area -->
-        <div id="menu-input-area">
-          <label style="display:block; font-size:13px; font-weight:600; color:var(--text-primary); margin-bottom:8px;">
-            <i class="ti ti-upload"></i> Upload Menu File
-          </label>
-          <div id="menu-dropzone" style="border:2px dashed var(--border-color); border-radius:var(--border-radius-md); padding:28px; text-align:center; cursor:pointer; transition: all 0.2s ease; background:var(--bg-input); margin-bottom:16px;">
-            <i class="ti ti-cloud-upload" style="font-size:32px; color:var(--brand-gold); display:block; margin-bottom:8px;"></i>
-            <p style="font-size:13px; color:var(--text-secondary); margin:0;">Drag & drop or click to upload</p>
-            <p style="font-size:11px; color:var(--text-muted); margin:4px 0 0;">PDF, Word, Excel, Images (max 5MB)</p>
-            <input type="file" id="menu-file-input" accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.webp" style="display:none;">
-          </div>
-          <div id="menu-file-selected" style="display:none; background:var(--bg-card); border:1px solid var(--brand-gold); border-radius:var(--border-radius-sm); padding:10px 14px; margin-bottom:16px; display:none;">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <i class="ti ti-file-check" style="color:var(--brand-gold);"></i>
-              <span id="menu-selected-name" style="font-size:13px; color:var(--text-primary); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></span>
-              <button type="button" class="btn btn-danger btn-sm" id="btn-menu-remove-file" style="padding:2px 8px; font-size:11px;">&times;</button>
-            </div>
-          </div>
-
-          <div style="text-align:center; color:var(--text-muted); font-size:12px; margin:12px 0; text-transform:uppercase; letter-spacing:1px;">— or type / paste menu —</div>
-
-          <label for="menu-text-input" style="display:block; font-size:13px; font-weight:600; color:var(--text-primary); margin-bottom:8px;">
-            <i class="ti ti-writing"></i> Menu Text
-          </label>
-          <textarea id="menu-text-input" class="form-control" rows="8" placeholder="Paste or type the menu here...&#10;&#10;Example:&#10;Starters: Paneer Tikka, Veg Spring Roll&#10;Main Course: Dal Makhani, Butter Naan&#10;Desserts: Gulab Jamun, Ice Cream" style="resize:vertical; min-height:120px; font-size:13px; line-height:1.6;"></textarea>
-        </div>
-
-        <div class="modal-footer" style="margin-top:20px;">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-menu')">Cancel</button>
-          <button type="button" class="btn btn-primary" id="btn-save-menu"><i class="ti ti-device-floppy"></i> Save Menu</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Add Service Boy Modal -->
-  <div class="modal-overlay" id="modal-staff">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Add Service Boy (Crew Member)</h2>
-        <button class="btn-close-modal" onclick="closeModal('modal-staff')">&times;</button>
-      </div>
-      <form id="form-add-staff" class="modal-form">
-        <div class="form-group">
-          <label for="staff-name">Full Name</label>
-          <input type="text" id="staff-name" class="form-control" placeholder="e.g. Rahul Sharma" required>
-        </div>
-        <div class="form-group">
-          <label for="staff-phone">Phone Number</label>
-          <input type="text" id="staff-phone" class="form-control" placeholder="e.g. +91 98112 23344" required>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="staff-role">Default Assignment Role</label>
-            <select id="staff-role" class="form-control">
-              <option value="Chef">Chef</option>
-              <option value="Helper">Kitchen Helper</option>
-              <option value="Dishwasher">Dishwasher</option>
-              <option value="Tandoor">Tandoor Specialist</option>
-              <option value="Waiter">Waiter / Buffet Server</option>
-              <option value="Site Manager">Site Assistant Manager</option>
-              <option value="Service Boy">General Service Boy</option>
-              <option value="custom">Custom (Type below)...</option>
-            </select>
-            <div id="staff-role-custom-group" style="display: none; margin-top: 10px;">
-              <label for="staff-role-custom">Enter Custom Role Name</label>
-              <input type="text" id="staff-role-custom" class="form-control" placeholder="e.g. Hostess">
-            </div>
-          </div>
-          <div class="form-group">
-            <label for="staff-rate">Daily Rate (₹)</label>
-            <input type="number" id="staff-rate" class="form-control" min="0" placeholder="e.g. 800" required>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-staff')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Staff Member</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 3. Add Vendor Modal -->
-  <div class="modal-overlay" id="modal-vendor">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Add Vendor Supplier</h2>
-        <button class="btn-close-modal" onclick="closeModal('modal-vendor')">&times;</button>
-      </div>
-      <form id="form-add-vendor" class="modal-form">
-        <div class="form-group">
-          <label for="vendor-name">Company / Vendor Name</label>
-          <input type="text" id="vendor-name" class="form-control" placeholder="e.g. Pioneer Audio & AV Rentals" required>
-        </div>
-        <div class="form-group">
-          <label for="vendor-category">Service Category</label>
-          <select id="vendor-category" class="form-control">
-            <option value="Tent & Fabrication">Tent & Fabrication</option>
-            <option value="Decor & Flowers">Floral & Decor Design</option>
-            <option value="Catering Supplies">Catering Supplies / Crockery</option>
-            <option value="Sound & AV">Audio, Visual & LED Walls</option>
-            <option value="Power Generator">Power Backup / Genset</option>
-            <option value="Valet Parking">Valet Parking Crew</option>
-          </select>
-        </div>
-        <div class="form-row">
-          <div class="form-group">
-            <label for="vendor-phone">Contact Phone</label>
-            <input type="text" id="vendor-phone" class="form-control" placeholder="e.g. +91 99100 22000" required>
-          </div>
-          <div class="form-group">
-            <label for="vendor-email">Contact Email</label>
-            <input type="email" id="vendor-email" class="form-control" placeholder="e.g. info@pioneerav.com">
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" onclick="closeModal('modal-vendor')">Cancel</button>
-          <button type="submit" class="btn btn-primary">Save Vendor</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 4. Assign Staff/Vendor Modal (Dynamic details) -->
-  <div class="modal-overlay" id="modal-assign-detail">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Manage Event Operations: <span id="assign-event-title">Event</span></h2>
-        <button class="btn-close-modal" onclick="closeModal('modal-assign-detail')">&times;</button>
-      </div>
-      
-      <div class="assign-tabs">
-        <button class="assign-tab active" data-tab="tab-staff-assign">Staff Roster (Wages)</button>
-        <button class="assign-tab" data-tab="tab-vendor-assign">Vendor Logistics</button>
-        <button class="assign-tab" data-tab="tab-payments-assign">Payments Tracker</button>
-      </div>
-
-      <!-- TAB: ASSIGN STAFF -->
-      <div class="assign-tab-content active" id="tab-staff-assign">
-        <form id="form-assign-staff" class="modal-form-inline">
-          <div class="form-row-three">
-            <select id="assign-staff-id" class="form-control" required>
-              <!-- Populated dynamically -->
-            </select>
-            <div>
-              <select id="assign-staff-role" class="form-control" required>
-                <option value="Chef">Chef</option>
-                <option value="Helper">Kitchen Helper</option>
-                <option value="Waiter">Waiter</option>
-                <option value="Tandoor">Tandoor Specialist</option>
-                <option value="Dishwasher">Dishwasher</option>
-                <option value="Site Manager">Site Assistant Manager</option>
-                <option value="custom">Custom...</option>
-              </select>
-              <div id="assign-staff-role-custom-group" style="display: none; margin-top: 10px;">
-                <input type="text" id="assign-staff-role-custom" class="form-control" placeholder="Enter Custom Role">
+              <div class="accordion-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content-wrapper" id="content-catering">
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="accordion-desc">
+                    Drawing upon 25+ years of culinary excellence, our master chefs curate bespoke royal banquets. From slow-simmered Awadhi dum pukht and royal Rajasthani thals to live theatrical wok counters, artisanal chaat ateliers, and signature European dessert bars, every dish is prepared fresh on-site with fine-dining warmth for up to 5,000 guests.
+                  </p>
+                  <h4 class="inclusions-title">Service Inclusions</h4>
+                  <div class="inclusions-grid">
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Master Chef Curated Private Tastings &amp; Bespoke Menus</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Theatrical Live Cooking Stations &amp; Traditional Copper Tandoors</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Five-Star Hygiene, Temperature Control &amp; Freshness Standards</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Dedicated Artisanal Mithai &amp; Banarasi Chaat Ateliers</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Global Cuisines (Pan-Asian, Mediterranean, Authentic Regional Indian)</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Uniformed White-Glove Butler &amp; Trained Banquet Service</span>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-            <input type="number" id="assign-staff-days" class="form-control" placeholder="Days Worked" min="1" value="1" required>
-            <button type="submit" class="btn btn-primary">Add Staff</button>
           </div>
-        </form>
 
-        <div class="assigned-table-list">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Staff Name</th>
-                <th>Assigned Role</th>
-                <th>Days</th>
-                <th>Attendance</th>
-                <th>Wages Paid</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="assigned-staff-table-body">
-              <!-- Dynamically rendered -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB: LINK VENDORS -->
-      <div class="assign-tab-content" id="tab-vendor-assign">
-        <form id="form-assign-vendor" class="modal-form-inline">
-          <div class="form-row-three">
-            <select id="assign-vendor-id" class="form-control" required>
-              <!-- Populated dynamically -->
-            </select>
-            <input type="text" id="assign-vendor-desc" class="form-control" placeholder="Delivery Description (e.g. LED screen 30x10)" required>
-            <input type="number" id="assign-vendor-price" class="form-control" placeholder="Agreed Cost (₹)" min="0" required>
-            <button type="submit" class="btn btn-primary">Link Vendor</button>
+          <!-- Service 2: Decor & Design -->
+          <div class="accordion-item" id="service-decor">
+            <button type="button" class="accordion-header" aria-expanded="false" aria-controls="content-decor">
+              <div class="accordion-title-wrap">
+                <span class="accordion-index">02</span>
+                <h3 class="accordion-title">Decor &amp; Scenography</h3>
+                <span class="accordion-tag">Bespoke Visual Worlds</span>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content-wrapper" id="content-decor">
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="accordion-desc">
+                    We conceive and fabricate immersive spatial environments—from sacred Vedic mandaps suspended over water bodies to grand crystal-illuminated banquet pavilions. Every truss, floral drape, and lighting cue is drafted in 3D blueprints and handcrafted in our owned production studios.
+                  </p>
+                  <h4 class="inclusions-title">Service Inclusions</h4>
+                  <div class="inclusions-grid">
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Architectural Mandap &amp; Grand Stage Fabrication</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Exotic Fresh Floral Scenography &amp; Installations</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Dynamic Kinetic &amp; Warm Architectural Ambient Lighting</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Bespoke Entrance Portals, Tunnels &amp; Luxury Lounges</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Complete 3D Spatial Pre-visualizations &amp; Material Moodboards</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Artisanal Furniture, Custom Linen &amp; Cut-Glass Table Styling</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </form>
 
-        <div class="assigned-table-list">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Vendor</th>
-                <th>Scope Description</th>
-                <th>Contract Price</th>
-                <th>Payment Status</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="assigned-vendor-table-body">
-              <!-- Dynamic -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- TAB: PAYMENTS TRACKER -->
-      <div class="assign-tab-content" id="tab-payments-assign">
-        <form id="form-log-payment" class="modal-form-inline">
-          <div class="form-row-three">
-            <select id="payment-target-type" class="form-control" required>
-              <option value="client">Client Payment Received (Income)</option>
-              <option value="vendor">Vendor Invoice Payment (Expense)</option>
-              <option value="staff">Staff Wage Payout (Expense)</option>
-            </select>
-            <select id="payment-recipient-select" class="form-control" required>
-              <!-- Contextually loaded -->
-            </select>
-            <input type="number" id="payment-amount" class="form-control" placeholder="Transaction Amount (₹)" min="1" required>
-            <button type="submit" class="btn btn-primary">Log Payment</button>
+          <!-- Service 3: Venues & Destinations -->
+          <div class="accordion-item" id="service-venues">
+            <button type="button" class="accordion-header" aria-expanded="false" aria-controls="content-venues">
+              <div class="accordion-title-wrap">
+                <span class="accordion-index">03</span>
+                <h3 class="accordion-title">Venues &amp; Destination Grounds</h3>
+                <span class="accordion-tag">Palaces, Estates &amp; Farmhouses</span>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content-wrapper" id="content-venues">
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="accordion-desc">
+                    Privileged access and full infrastructure transformation across India's finest private estates, sprawling farmhouses, heritage palaces, and luxury resort lawns across Delhi NCR, Rajasthan, Goa, and prime destination hubs. We manage heavy power distribution, guest circulation zoning, weatherproofing, and ground styling.
+                  </p>
+                  <h4 class="inclusions-title">Service Inclusions</h4>
+                  <div class="inclusions-grid">
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Delhi NCR Farmhouses &amp; Rajasthan Palatial Estate Partnerships</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Full Site Zoning, Heavy Genset &amp; Redundant Power Arrays</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>VIP Valet Operations, Traffic Circulation &amp; Security Logistics</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Climate-Controlled Canopies, Hangar Domes &amp; Lawn Prep</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Local Sound Permitting, Fire Safety &amp; Municipal Approvals</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Destination Wedding Management across Jaipur, Udaipur, Goa &amp; UAE</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-        </form>
 
-        <div class="assigned-table-list">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Date</th>
-                <th>Transaction Category</th>
-                <th>Entity / Recipient</th>
-                <th class="text-right">Amount (₹)</th>
-              </tr>
-            </thead>
-            <tbody id="assigned-payments-table-body">
-              <!-- Dynamic -->
-            </tbody>
-          </table>
+          <!-- Service 4: Event Management & Destination Weddings -->
+          <div class="accordion-item" id="service-management">
+            <button type="button" class="accordion-header" aria-expanded="false" aria-controls="content-management">
+              <div class="accordion-title-wrap">
+                <span class="accordion-index">04</span>
+                <h3 class="accordion-title">Event Management &amp; Destination Weddings</h3>
+                <span class="accordion-tag">End-to-End Orchestration</span>
+              </div>
+              <div class="accordion-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+              </div>
+            </button>
+            <div class="accordion-content-wrapper" id="content-management">
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  <p class="accordion-desc">
+                    A single, dedicated command center orchestrating every variable of your celebration. From airport transfers and shadow concierges to celebrity artist riders, sound engineering, and minute-by-minute run sheets—we absorb every pressure so the host family celebrates with total peace of mind.
+                  </p>
+                  <h4 class="inclusions-title">Service Inclusions</h4>
+                  <div class="inclusions-grid">
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Dedicated Senior Event Director &amp; Master Run-Sheet Master</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Artist, Celebrity &amp; Headline Entertainment Technical Management</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Guest Hospitality Desk, Fleet Transfers &amp; Custom Room Hampers</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Vetted Multi-Vendor Sourcing, Auditing &amp; Quality Supervision</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Live 24/7 On-Ground Production &amp; Hospitality Command Post</span>
+                    </div>
+                    <div class="inclusion-item">
+                      <span class="inclusion-bullet">✦</span>
+                      <span>Sustainable Clean Strike &amp; Same-Night Surplus Meal Donations</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </section>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-assign-detail')">Close</button>
-      </div>
-    </div>
-  </div>
+    <!-- ==========================================================================
+         4.5 PROCESS SECTION
+         5 ordered stops on a flight-path line
+         ========================================================================== -->
+    <section class="process-section" id="process" aria-labelledby="process-title">
+      <div class="container">
+        <div class="section-marker" aria-hidden="true"></div>
+        <span class="section-eyebrow">How We Deliver</span>
+        <h2 class="section-title" id="process-title">The Journey to a Flawless Celebration</h2>
+        <p class="section-desc">
+          Every royal wedding, milestone celebration, and gala is crafted through five deliberate milestones, ensuring absolute calm on your big day.
+        </p>
 
-  <!-- 5. Staff History Modal -->
-  <div class="modal-overlay" id="modal-staff-history">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Work History: <span id="staff-history-name">Staff Name</span></h2>
-        <button class="btn-close-modal" onclick="closeModal('modal-staff-history')">&times;</button>
-      </div>
-      <div class="modal-body" style="padding: 1.5rem; max-height: 400px; overflow-y: auto;">
-        <table class="data-table">
-          <thead>
-            <tr>
-              <th>Event Reference</th>
-              <th>Date</th>
-              <th>Assigned Role</th>
-              <th>Days Worked</th>
-              <th>Status</th>
-              <th>Wages Earned</th>
-            </tr>
-          </thead>
-          <tbody id="staff-history-table-body">
-            <!-- Dynamically populated -->
-          </tbody>
-        </table>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-staff-history')">Close</button>
-      </div>
-    </div>
-  </div>
+        <div class="flight-path-timeline">
+          <div class="timeline-track" aria-hidden="true"></div>
+          
+          <div class="timeline-stops">
+            <!-- Stop 1 -->
+            <div class="timeline-stop">
+              <div class="stop-marker">
+                <span class="stop-num">01</span>
+                <span class="stop-plane-icon">✦</span>
+              </div>
+              <h3 class="stop-title">Briefing</h3>
+              <p class="stop-desc">Deep discovery of family traditions, culinary palate, expected guest scale, and desired aesthetic mood.</p>
+            </div>
 
-  <!-- Real-Time Toast Notification Overlay -->
-  <div id="toast-container" class="toast-container"></div>
+            <!-- Stop 2 -->
+            <div class="timeline-stop">
+              <div class="stop-marker">
+                <span class="stop-num">02</span>
+                <span class="stop-plane-icon">✦</span>
+              </div>
+              <h3 class="stop-title">Design</h3>
+              <p class="stop-desc">Architectural spatial drafting, 3D scenography renders, menu customization, and structural engineering.</p>
+            </div>
 
-  <!-- Floating Chatbot Widget (Visible to potential clients when logged out) -->
-  <div class="chatbot-widget" id="chatbot-widget">
-    <!-- Chat Toggle Button -->
-    <button type="button" class="chatbot-toggle-btn" id="btn-chatbot-toggle" title="Chat with Event Assistant">
-      <i class="ti ti-brand-messenger chatbot-open-icon"></i>
-      <i class="ti ti-x chatbot-close-icon" style="display: none;"></i>
-      <span class="chatbot-badge">For new customer use chatbot</span>
-    </button>
-    
-    <!-- Chat Window Box -->
-    <div class="chatbot-window" id="chatbot-window" style="display: none;">
-      <!-- Chat Header -->
-      <header class="chat-header">
-        <div class="chat-owner-avatar">
-          <img src="owner.jpg" alt="Aerosky Assistant Profile" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/bottts/svg?seed=Aerosky';">
-          <span class="chat-status-dot"></span>
+            <!-- Stop 3 -->
+            <div class="timeline-stop">
+              <div class="stop-marker">
+                <span class="stop-num">03</span>
+                <span class="stop-plane-icon">✦</span>
+              </div>
+              <h3 class="stop-title">Tasting</h3>
+              <p class="stop-desc">Private chef's table tasting where marinades, spice balances, plating presentation, and live counters are perfected.</p>
+            </div>
+
+            <!-- Stop 4 -->
+            <div class="timeline-stop">
+              <div class="stop-marker">
+                <span class="stop-num">04</span>
+                <span class="stop-plane-icon">✦</span>
+              </div>
+              <h3 class="stop-title">Build</h3>
+              <p class="stop-desc">On-site structural fabrication, commissary prep, power redundancy checks, and floral styling 24h prior.</p>
+            </div>
+
+            <!-- Stop 5 -->
+            <div class="timeline-stop">
+              <div class="stop-marker">
+                <span class="stop-num">05</span>
+                <span class="stop-plane-icon">✦</span>
+              </div>
+              <h3 class="stop-title">Service</h3>
+              <p class="stop-desc">Flawless, second-by-second execution by our permanent uniform team while hosts celebrate stress-free.</p>
+            </div>
+          </div>
         </div>
-        <div class="chat-header-info">
-          <h4>Aerosky Assistant</h4>
-          <p><i class="ti ti-circle-check" style="color: var(--brand-gold);"></i> Verified Event Consultant</p>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4.6 FOUNDER SECTION
+         Featuring MR DIWAKAR TIWARI (owner.jpg), hospitality commitment, vision narrative
+         ========================================================================== -->
+    <section class="founder-section" id="founder" aria-labelledby="founder-title">
+      <div class="container">
+        <div class="section-marker" aria-hidden="true"></div>
+        <span class="section-eyebrow">Heritage &amp; Standard</span>
+        <h2 class="section-title" id="founder-title">The Founder's Commitment</h2>
+        <p class="section-desc">
+          A lifetime dedicated to royal hospitality, culinary artistry, and making families feel like honored guests at their own celebrations.
+        </p>
+
+        <!-- Main Founder Showcase Card -->
+        <div class="founder-card">
+          <!-- Portrait with Gold Frame & Recognition -->
+          <div class="founder-portrait-frame">
+            <div class="founder-img-box">
+              <img src="owner.jpg" 
+                   alt="MR DIWAKAR TIWARI — Founder & Managing Director, AeroSky Hospitality" 
+                   class="founder-photo" 
+                   loading="lazy">
+              <div class="founder-badge-overlay">
+                <h3 class="founder-badge-title">MR DIWAKAR TIWARI</h3>
+                <p class="founder-badge-sub">Founder &amp; Managing Director • Estd. 2001</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Founder's Voice Narrative -->
+          <div class="founder-content">
+            <div class="founder-title-group">
+              <h3 class="founder-name">MR DIWAKAR TIWARI</h3>
+              <div class="founder-role">Founder &amp; Managing Director</div>
+              <div class="founder-tenure">Guiding AeroSky Hospitality Since 2001</div>
+            </div>
+
+            <div class="founder-narrative">
+              <p>
+                <strong>The Soul of True Hospitality:</strong> "When a family plans a daughter's wedding, a grand sangeet, or a milestone celebration, they entrust us with their family honor, their traditions, and their memories. In 2001, I established AeroSky Hospitality with a singular, non-negotiable principle: every event must be delivered with royal warmth, culinary perfection, and meticulous grace."
+              </p>
+
+              <blockquote class="founder-pullquote">
+                "The bride’s and groom’s parents must celebrate their child’s wedding as honored guests—immersed in the joy of the rituals, while our team silently commands every detail behind the scenes."
+              </blockquote>
+
+              <p>
+                <strong>In-House Mastery &amp; Destination Reach:</strong> "We refuse to operate as transient middlemen who hire casual laborers off the street. AeroSky invests in owned commercial central kitchens, permanent decor fabrication studios, and a dedicated family of salaried master chefs and artisans. Whether we are orchestrating a palace wedding in Jaipur, an Udaipur lakefront soirée, or a sprawling farmhouse gala in Delhi NCR, our standard remains consistently world-class."
+              </p>
+
+              <p>
+                <strong>Social Responsibility:</strong> "True grandeur honors our community. Every AeroSky event is planned with predictive culinary science to avoid excess. Safe and untouched gourmet delicacies are packed and shared the very same night with local community food programs."
+              </p>
+            </div>
+
+            <div class="founder-signature-wrap">
+              <div class="founder-sig-text">Diwakar Tiwari</div>
+              <div class="founder-sig-title">Founder's Personal Guarantee • Estd. 2001</div>
+            </div>
+          </div>
         </div>
-      </header>
-      
-      <!-- Chat Body -->
-      <div class="chat-body" id="chatbot-messages">
-        <!-- Welcoming Message -->
-        <div class="chat-bubble assistant">
-          Hi! Greetings of the day. <br><br>
-          We are a one-stop solution for your social and corporate event requirements, including:
-          <ul>
-            <li>Catering</li>
-            <li>Decor</li>
-            <li>Entertainment</li>
+
+        <!-- Two Leadership Slots Beneath -->
+        <div class="leadership-row">
+          <div class="leader-card">
+            <div class="leader-avatar" aria-label="Culinary Director Monogram">CD</div>
+            <div class="leader-info">
+              <h4>Master Chef &amp; Culinary Director</h4>
+              <p>Banquet Gastronomy Head</p>
+              <div class="leader-bio">22+ years directing royal Awadhi, Mughlai, and modern fusion kitchens for landmark destination weddings and high-profile state galas.</div>
+            </div>
+          </div>
+
+          <div class="leader-card">
+            <div class="leader-avatar" aria-label="Head of Scenography Monogram">SP</div>
+            <div class="leader-info">
+              <h4>Head of Scenography &amp; Production</h4>
+              <p>Chief Spatial Architect</p>
+              <div class="leader-bio">18+ years leading architectural floral engineering, tensile pavilion construction, and bespoke stage lighting designs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4.7 SIGNATURE SETUPS
+         Mandap, Long Table, Live Kitchen with gold vector line illustrations
+         ========================================================================== -->
+    <section class="setups-section" id="setups" aria-labelledby="setups-title">
+      <div class="container">
+        <div class="section-marker" aria-hidden="true"></div>
+        <span class="section-eyebrow">Spatial Distinction</span>
+        <h2 class="section-title" id="setups-title">Signature Setup Formats</h2>
+        <p class="section-desc">
+          Three timeless spatial and culinary expressions refined across thousands of grand celebrations.
+        </p>
+
+        <div class="setups-grid">
+          <!-- Setup 1: The Mandap -->
+          <div class="setup-card">
+            <div class="setup-illustration" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 50 12 L 18 34 L 82 34 Z" stroke="#C9A227" fill="rgba(201, 162, 39, 0.08)"/>
+                <line x1="50" y1="6" x2="50" y2="12" stroke="#C9A227"/>
+                <circle cx="50" cy="5" r="2" fill="#C9A227" stroke="none"/>
+                <line x1="26" y1="34" x2="26" y2="78" stroke="#C9A227" stroke-width="2.2"/>
+                <line x1="38" y1="34" x2="38" y2="78" stroke="#C9A227"/>
+                <line x1="62" y1="34" x2="62" y2="78" stroke="#C9A227"/>
+                <line x1="74" y1="34" x2="74" y2="78" stroke="#C9A227" stroke-width="2.2"/>
+                <rect x="14" y="78" width="72" height="6" stroke="#C9A227" fill="rgba(201, 162, 39, 0.15)"/>
+                <rect x="8" y="84" width="84" height="6" stroke="#C9A227" fill="none"/>
+                <path d="M 26 42 Q 50 50, 74 42" stroke="#C9A227" stroke-dasharray="2 3"/>
+              </svg>
+            </div>
+            <span class="setup-num">Format 01</span>
+            <h3 class="setup-title">The Sacred Mandap</h3>
+            <p class="setup-desc">
+              Engineered with sacred geometry and unobstructed ritual sightlines. Built with hand-woven tuberose swags, acoustic water surrounds, and amphitheater seating so every guest shares in the sacred vows.
+            </p>
+          </div>
+
+          <!-- Setup 2: The Long Table -->
+          <div class="setup-card">
+            <div class="setup-illustration" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="50" cy="54" rx="42" ry="12" stroke="#C9A227" fill="rgba(201, 162, 39, 0.08)"/>
+                <line x1="16" y1="56" x2="16" y2="82" stroke="#C9A227"/>
+                <line x1="84" y1="56" x2="84" y2="82" stroke="#C9A227"/>
+                <line x1="50" y1="66" x2="50" y2="86" stroke="#C9A227"/>
+                <line x1="50" y1="50" x2="50" y2="28" stroke="#C9A227"/>
+                <line x1="42" y1="36" x2="58" y2="36" stroke="#C9A227"/>
+                <line x1="42" y1="36" x2="42" y2="30" stroke="#C9A227"/>
+                <line x1="58" y1="36" x2="58" y2="30" stroke="#C9A227"/>
+                <circle cx="50" cy="24" r="1.5" fill="#C9A227"/>
+                <circle cx="42" cy="26" r="1.5" fill="#C9A227"/>
+                <circle cx="58" cy="26" r="1.5" fill="#C9A227"/>
+                <ellipse cx="30" cy="54" rx="5" ry="2" stroke="#C9A227"/>
+                <ellipse cx="70" cy="54" rx="5" ry="2" stroke="#C9A227"/>
+              </svg>
+            </div>
+            <span class="setup-num">Format 02</span>
+            <h3 class="setup-title">The Imperial Long Table</h3>
+            <p class="setup-desc">
+              Imperial banqueting for up to 200 guests along continuous runner tables. Styled with gold-rimmed bone china, cut-crystal stemware, personalized menu cards, and hundreds of floating taper candles.
+            </p>
+          </div>
+
+          <!-- Setup 3: The Live Kitchen -->
+          <div class="setup-card">
+            <div class="setup-illustration" aria-hidden="true">
+              <svg viewBox="0 0 100 100" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 20 62 L 80 62 L 76 86 L 24 86 Z" stroke="#C9A227" fill="rgba(201, 162, 39, 0.08)"/>
+                <path d="M 32 54 A 18 18 0 0 1 68 54 Z" stroke="#C9A227"/>
+                <circle cx="50" cy="34" r="2.5" fill="#C9A227"/>
+                <path d="M 28 44 Q 32 38, 30 32 Q 36 38, 34 44" stroke="#C9A227"/>
+                <path d="M 68 44 Q 72 38, 70 32 Q 76 38, 74 44" stroke="#C9A227"/>
+                <path d="M 44 22 C 42 16, 58 16, 56 22 Z" stroke="#C9A227"/>
+              </svg>
+            </div>
+            <span class="setup-num">Format 03</span>
+            <h3 class="setup-title">The Live Culinary Ateliers</h3>
+            <p class="setup-desc">
+              Culinary theatre where master rotisseurs, copper tandoor artisans, and dim sum masters toss, sear, and flame fresh delicacies right in front of your guests, accompanied by aromatic smoke-extractors.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4.8 TESTIMONIALS SECTION
+         Three authoritative client quotes
+         ========================================================================== -->
+    <section class="testimonials-section" id="testimonials" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-marker" aria-hidden="true"></div>
+        <span class="section-eyebrow">Client Voices</span>
+        <h2 class="section-title" id="testimonials-title">Attributable Experiences</h2>
+        <p class="section-desc">
+          Reflections from hosts who entrusted their most cherished milestones to our care.
+        </p>
+
+        <div class="testimonials-grid">
+          <!-- Quote 1 -->
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "We hosted 2,500 guests at our daughter's wedding at a Chattarpur estate. The food temperature, taste, and warmth of service were talked about for months. We were truly guests at our own daughter’s wedding."
+            </p>
+            <div class="testimonial-author">
+              <h3 class="author-name">Sanjeev &amp; Madhu Kapoor</h3>
+              <p class="author-event">Wedding Celebration (2,500 Guests) • New Delhi</p>
+            </div>
+          </div>
+
+          <!-- Quote 2 -->
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "The perfection that Diwakar ji's team demonstrated in Jaipur was astonishing. From the live Rajasthani chaat atelier to the crystal mandap, not a single detail lagged. Our guests were mesmerized."
+            </p>
+            <div class="testimonial-author">
+              <h3 class="author-name">Dr. Ananya &amp; Vikramaditya Rathore</h3>
+              <p class="author-event">Grand Sangeet &amp; Reception (1,200 Guests) • Jaipur</p>
+            </div>
+          </div>
+
+          <!-- Quote 3 -->
+          <div class="testimonial-card">
+            <p class="testimonial-quote">
+              "Hosting 800 international delegates requires zero margin for error. AeroSky delivered an exceptional multi-cuisine banquet with seamless dietary labeling and five-star white-glove presentation."
+            </p>
+            <div class="testimonial-author">
+              <h3 class="author-name">Rajiv Mehta, VP Operations</h3>
+              <p class="author-event">Global Leadership Summit (800 Delegates) • Gurugram</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         4.9 ENQUIRY SECTION
+         Clean fields (no metadata clutter), dual mailto/WhatsApp dispatch
+         ========================================================================== -->
+    <section class="enquiry-section" id="enquiry" aria-labelledby="enquiry-title">
+      <div class="container">
+        <div class="section-marker" aria-hidden="true"></div>
+        <span class="section-eyebrow">Plan Your Event</span>
+        <h2 class="section-title" id="enquiry-title">Consult with Our Senior Concierge</h2>
+        <p class="section-desc">
+          Tell us about your upcoming date and vision. We verify availability and respond with a structured initial consultation within 4 business hours.
+        </p>
+
+        <div class="enquiry-layout">
+          <!-- Form -->
+          <div class="enquiry-form-card">
+            <form id="enquiry-form" novalidate>
+              <div class="form-grid">
+                <!-- Name (Required) -->
+                <div class="form-group">
+                  <label for="client-name" class="form-label">Full Name <span class="req">*</span></label>
+                  <input type="text" id="client-name" class="form-input" placeholder="Your full name" required autocomplete="name">
+                  <span class="form-hint" id="name-hint"></span>
+                </div>
+
+                <!-- Phone (Required) -->
+                <div class="form-group">
+                  <label for="client-phone" class="form-label">Phone / WhatsApp <span class="req">*</span></label>
+                  <input type="tel" id="client-phone" class="form-input" placeholder="e.g. 9811339509" required autocomplete="tel">
+                  <span class="form-hint" id="phone-hint"></span>
+                </div>
+
+                <!-- Event Date (Kept with date hint as requested) -->
+                <div class="form-group">
+                  <label for="event-date" class="form-label">Event Date</label>
+                  <input type="date" id="event-date" class="form-input">
+                  <span class="form-hint">Approximate or confirmed date.</span>
+                </div>
+
+                <!-- Event Type -->
+                <div class="form-group">
+                  <label for="event-type" class="form-label">Event Type</label>
+                  <select id="event-type" class="form-select">
+                    <option value="" selected disabled>Select celebration type</option>
+                    <option value="Destination Wedding">Destination Wedding</option>
+                    <option value="Grand Wedding Celebration">Grand Wedding Celebration</option>
+                    <option value="Sangeet / Cocktail Soirée">Sangeet / Cocktail Soirée</option>
+                    <option value="Corporate Gala / Summit">Corporate Gala / Summit</option>
+                    <option value="Milestone Anniversary">Milestone Anniversary</option>
+                    <option value="Private Farmhouse Soirée">Private Farmhouse Soirée</option>
+                    <option value="Other Bespoke Event">Other Bespoke Event</option>
+                  </select>
+                </div>
+
+                <!-- Guest Count -->
+                <div class="form-group">
+                  <label for="guest-count" class="form-label">Estimated Guest Count</label>
+                  <select id="guest-count" class="form-select">
+                    <option value="" selected disabled>Select expected scale</option>
+                    <option value="150 – 300 Guests">150 – 300 Guests</option>
+                    <option value="300 – 600 Guests">300 – 600 Guests</option>
+                    <option value="600 – 1,200 Guests">600 – 1,200 Guests</option>
+                    <option value="1,200 – 2,500 Guests">1,200 – 2,500 Guests</option>
+                    <option value="2,500+ Guests">2,500+ Guests (Grand Scale)</option>
+                  </select>
+                </div>
+
+                <!-- City / Venue -->
+                <div class="form-group">
+                  <label for="event-city" class="form-label">City / Planned Venue</label>
+                  <input type="text" id="event-city" class="form-input" placeholder="e.g. New Delhi, Jaipur, Udaipur, Goa">
+                </div>
+
+                <!-- Specific Requirements -->
+                <div class="form-group full-width">
+                  <label for="event-requirements" class="form-label">Services Required &amp; Notes</label>
+                  <textarea id="event-requirements" class="form-textarea" placeholder="Describe which services you require (Catering, Decor, Venue, Full Management) and any specific culinary or design preferences..."></textarea>
+                </div>
+              </div>
+
+              <!-- Form Actions: Dual Dispatch -->
+              <div class="form-actions">
+                <button type="submit" class="btn btn-gold" id="btn-email-submit">
+                  Send Detailed Brief via Email
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                </button>
+
+                <button type="button" class="btn btn-wa" id="btn-wa-submit">
+                  Direct WhatsApp Enquiry
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.768.46 3.486 1.332 5.002L2 22l5.12-1.312a10.024 10.024 0 0 0 4.911 1.282h.004c5.536 0 10.031-4.496 10.031-10.032 0-2.68-1.044-5.2-2.94-7.098A9.97 9.97 0 0 0 12.031 2zm5.856 14.18c-.244.685-1.42 1.31-1.956 1.393-.508.077-1.171.11-3.774-.967-3.328-1.378-5.46-4.764-5.626-4.985-.166-.222-1.348-1.795-1.348-3.424 0-1.63.856-2.43 1.16-2.76.304-.332.664-.415.885-.415.221 0 .442.002.636.012.204.01.477-.078.746.568.277.663.94 2.298 1.023 2.464.083.166.138.36.028.58-.11.222-.166.36-.332.553-.166.194-.35.432-.5.58-.166.166-.338.347-.145.679.193.332.86 1.417 1.848 2.296 1.272 1.13 2.344 1.48 2.676 1.646.332.166.526.138.72-.083.194-.221.83-1.01 1.051-1.356.222-.347.443-.29.748-.178.304.11 1.936.912 2.268 1.078.332.166.553.249.636.387.083.138.083.802-.161 1.487z"/>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Inline Success Confirmation -->
+              <div id="form-success-banner" style="display:none; margin-top:20px; padding:16px; background-color:rgba(37, 211, 102, 0.15); border:1px solid rgba(37, 211, 102, 0.4); border-radius:4px; color:#A7F3D0; font-size:0.9rem;">
+                ✓ <strong>Enquiry Prepared:</strong> Your message details have been formatted. Our senior concierge will verify date availability and connect with you shortly.
+              </div>
+            </form>
+          </div>
+
+          <!-- Contact Channels Alongside -->
+          <div class="enquiry-channels">
+            <!-- Phone -->
+            <a href="tel:+919811339509" class="channel-card">
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h4>Direct Phone</h4>
+                <div class="channel-value">+91 98113 39509</div>
+                <div class="channel-note">Available daily, 10:00 AM – 9:00 PM IST</div>
+              </div>
+            </a>
+
+            <!-- WhatsApp Desk -->
+            <a href="https://wa.me/919811339509" class="channel-card" target="_blank" rel="noopener noreferrer">
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12.031 2C6.495 2 2 6.495 2 12.031c0 1.768.46 3.486 1.332 5.002L2 22l5.12-1.312a10.024 10.024 0 0 0 4.911 1.282h.004c5.536 0 10.031-4.496 10.031-10.032 0-2.68-1.044-5.2-2.94-7.098A9.97 9.97 0 0 0 12.031 2zm5.856 14.18c-.244.685-1.42 1.31-1.956 1.393-.508.077-1.171.11-3.774-.967-3.328-1.378-5.46-4.764-5.626-4.985-.166-.222-1.348-1.795-1.348-3.424 0-1.63.856-2.43 1.16-2.76.304-.332.664-.415.885-.415.221 0 .442.002.636.012.204.01.477-.078.746.568.277.663.94 2.298 1.023 2.464.083.166.138.36.028.58-.11.222-.166.36-.332.553-.166.194-.35.432-.5.58-.166.166-.338.347-.145.679.193.332.86 1.417 1.848 2.296 1.272 1.13 2.344 1.48 2.676 1.646.332.166.526.138.72-.083.194-.221.83-1.01 1.051-1.356.222-.347.443-.29.748-.178.304.11 1.936.912 2.268 1.078.332.166.553.249.636.387.083.138.083.802-.161 1.487z"/>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h4>WhatsApp Desk</h4>
+                <div class="channel-value">+91 98113 39509</div>
+                <div class="channel-note">Instant sharing of decks, menus &amp; dates</div>
+              </div>
+            </a>
+
+            <!-- Email -->
+            <a href="mailto:info.aeroskyhospitality@gmail.com" class="channel-card">
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h4>Email Inquiries</h4>
+                <div class="channel-value">info.aeroskyhospitality@gmail.com</div>
+                <div class="channel-note">Official RFP &amp; detailed event briefs</div>
+              </div>
+            </a>
+
+            <!-- Service Areas -->
+            <div class="channel-card">
+              <div class="channel-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </div>
+              <div class="channel-info">
+                <h4>Primary Service Areas</h4>
+                <div class="channel-value">Delhi NCR • Rajasthan • Destination</div>
+                <div class="channel-note">New Delhi, Gurugram, Jaipur, Udaipur, Goa &amp; Worldwide</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       4.10 FOOTER
+       Wordmark, established year, contact info, copyright
+       ========================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-brand-title">AEROSKY HOSPITALITY</span>
+          <span class="footer-brand-tagline">Est. 2001 • Grand Celebrations Under One Sky</span>
+          <p class="footer-brand-desc">
+            A luxury catering, bespoke decor, and grand event management company founded by Mr. Diwakar Tiwari. Delivering royal hospitality across India for over two decades.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Core Services</h5>
+          <ul class="footer-links">
+            <li><a href="#service-catering" class="footer-link">Bespoke Catering</a></li>
+            <li><a href="#service-decor" class="footer-link">Decor &amp; Scenography</a></li>
+            <li><a href="#service-venues" class="footer-link">Curated Venues &amp; Palaces</a></li>
+            <li><a href="#service-management" class="footer-link">Destination Weddings &amp; Events</a></li>
           </ul>
-          Please choose the service you need.
+        </div>
+
+        <div class="footer-col">
+          <h5>Distinction</h5>
+          <ul class="footer-links">
+            <li><a href="#hero" class="footer-link">The 2001 Heritage</a></li>
+            <li><a href="#process" class="footer-link">The Delivery Journey</a></li>
+            <li><a href="#founder" class="founder-link footer-link">Founder's Standard</a></li>
+            <li><a href="#setups" class="footer-link">Signature Setups</a></li>
+            <li><a href="#testimonials" class="footer-link">Client Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Events Desk</h5>
+          <ul class="footer-links">
+            <li><a href="tel:+919811339509" class="footer-link">+91 98113 39509</a></li>
+            <li><a href="mailto:info.aeroskyhospitality@gmail.com" class="footer-link">info.aeroskyhospitality@gmail.com</a></li>
+            <li><span class="footer-link">Delhi NCR • Rajasthan • Destination</span></li>
+            <li><a href="#enquiry" class="footer-link">Reserve Your Date</a></li>
+          </ul>
         </div>
       </div>
-      
-      <!-- Chat Input Area -->
-      <div class="chat-input-row" id="chatbot-input-row">
-        <input type="text" id="chatbot-text-input" class="form-control" placeholder="Type your name here..." required>
-        <button type="button" class="btn btn-primary btn-icon" id="btn-chatbot-send" title="Send message">
-          <i class="ti ti-send"></i>
-        </button>
+
+      <div class="footer-bottom">
+        <div>&copy; 2001–2026 AeroSky Hospitality Pvt. Ltd. All rights reserved.</div>
+        <div>Founder &amp; Managing Director: <strong>MR DIWAKAR TIWARI</strong></div>
       </div>
     </div>
-  </div>
+  </footer>
 
-  <!-- jsPDF Library for invoice exports -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-  <!-- Firebase App & Auth SDKs (Compat Version) -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-
-  <!-- Supabase JS Library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- invisible reCAPTCHA container -->
-  <div id="recaptcha-container"></div>
-
+  <!-- Script Engine -->
   <script src="app.js"></script>
 </body>
 </html>
