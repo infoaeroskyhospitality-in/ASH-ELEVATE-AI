@@ -250,4 +250,226 @@ Sent via AeroSky Hospitality`;
       }
     });
   }
+
+  /* ==========================================================================
+     4. SHOWCASE GALLERY & FULL-SCREEN LIGHTBOX
+     - Category filtering with active pill status
+     - Fullscreen lightbox modal with keyboard navigation & swipe support
+     - Scroll lock and smooth transition
+     ========================================================================== */
+  const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+  const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+  const lightbox = document.getElementById('gallery-lightbox');
+  const lightboxBackdrop = document.getElementById('lightbox-backdrop');
+  const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCounter = document.getElementById('lightbox-counter');
+  const lightboxBadge = document.getElementById('lightbox-badge');
+  const lightboxLocation = document.getElementById('lightbox-location');
+  const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxDesc = document.getElementById('lightbox-desc');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
+  const lightboxEnquireBtn = document.getElementById('lightbox-enquire-btn');
+
+  // Extract card data objects
+  const allGalleryItems = galleryCards.map((card, idx) => {
+    const img = card.querySelector('.gallery-img');
+    const badge = card.querySelector('.gallery-badge');
+    const tag = card.querySelector('.gallery-item-tag');
+    const title = card.querySelector('.gallery-item-title');
+    const desc = card.querySelector('.gallery-item-desc');
+
+    return {
+      element: card,
+      index: idx,
+      category: card.dataset.category || 'all',
+      src: img ? img.getAttribute('src') : '',
+      alt: img ? img.getAttribute('alt') : '',
+      badge: badge ? badge.textContent.trim() : 'Showcase',
+      location: tag ? tag.textContent.trim() : 'AeroSky Showcase',
+      title: title ? title.textContent.trim() : 'Event Celebration',
+      desc: desc ? desc.textContent.trim() : ''
+    };
+  });
+
+  let currentFilteredItems = [...allGalleryItems];
+  let currentActiveIndex = 0;
+
+  // 4a. Category Filtering
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.dataset.filter;
+
+      // Update active filter pill
+      filterBtns.forEach(b => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+
+      // Filter cards
+      if (filter === 'all') {
+        currentFilteredItems = [...allGalleryItems];
+        galleryCards.forEach(card => card.classList.remove('is-hidden'));
+      } else {
+        currentFilteredItems = allGalleryItems.filter(item => item.category === filter);
+        galleryCards.forEach(card => {
+          if (card.dataset.category === filter) {
+            card.classList.remove('is-hidden');
+          } else {
+            card.classList.add('is-hidden');
+          }
+        });
+      }
+    });
+  });
+
+  // 4b. Lightbox Functions
+  function updateLightboxContent(index) {
+    if (!currentFilteredItems.length) return;
+    
+    // Normalize index
+    if (index < 0) index = currentFilteredItems.length - 1;
+    if (index >= currentFilteredItems.length) index = 0;
+    currentActiveIndex = index;
+
+    const item = currentFilteredItems[currentActiveIndex];
+    
+    // Smooth fade
+    if (lightboxImg) {
+      lightboxImg.style.opacity = '0';
+      setTimeout(() => {
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxImg.style.opacity = '1';
+      }, 150);
+    }
+
+    if (lightboxCounter) {
+      const currentNum = String(currentActiveIndex + 1).padStart(2, '0');
+      const totalNum = String(currentFilteredItems.length).padStart(2, '0');
+      lightboxCounter.textContent = `${currentNum} / ${totalNum}`;
+    }
+
+    if (lightboxBadge) lightboxBadge.textContent = item.badge;
+    if (lightboxLocation) lightboxLocation.textContent = item.location;
+    if (lightboxTitle) lightboxTitle.textContent = item.title;
+    if (lightboxDesc) lightboxDesc.textContent = item.desc;
+  }
+
+  function openLightbox(item) {
+    if (!lightbox) return;
+    const foundIndex = currentFilteredItems.findIndex(i => i.index === item.index);
+    currentActiveIndex = foundIndex !== -1 ? foundIndex : 0;
+
+    updateLightboxContent(currentActiveIndex);
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    
+    if (lightboxClose) {
+      lightboxClose.focus();
+    }
+  }
+
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+  }
+
+  function nextImage() {
+    updateLightboxContent(currentActiveIndex + 1);
+  }
+
+  function prevImage() {
+    updateLightboxContent(currentActiveIndex - 1);
+  }
+
+  // Bind card clicks
+  galleryCards.forEach((card, idx) => {
+    const item = allGalleryItems[idx];
+
+    card.addEventListener('click', () => {
+      openLightbox(item);
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(item);
+      }
+    });
+  });
+
+  // Lightbox controls
+  if (lightboxClose) {
+    lightboxClose.addEventListener('click', closeLightbox);
+  }
+
+  if (lightboxBackdrop) {
+    lightboxBackdrop.addEventListener('click', closeLightbox);
+  }
+
+  if (lightboxNext) {
+    lightboxNext.addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextImage();
+    });
+  }
+
+  if (lightboxPrev) {
+    lightboxPrev.addEventListener('click', (e) => {
+      e.stopPropagation();
+      prevImage();
+    });
+  }
+
+  if (lightboxEnquireBtn) {
+    lightboxEnquireBtn.addEventListener('click', () => {
+      closeLightbox();
+    });
+  }
+
+  // Global keyboard support for Lightbox
+  document.addEventListener('keydown', (e) => {
+    if (lightbox && !lightbox.hasAttribute('hidden')) {
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'ArrowRight') {
+        nextImage();
+      } else if (e.key === 'ArrowLeft') {
+        prevImage();
+      }
+    }
+  });
+
+  // Touch swipe support for mobile lightbox stage
+  const stage = document.querySelector('.lightbox-stage');
+  if (stage) {
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    stage.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    stage.addEventListener('touchend', (e) => {
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, { passive: true });
+
+    function handleSwipe() {
+      const diff = touchEndX - touchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) {
+          nextImage(); // Swipe left = next
+        } else {
+          prevImage(); // Swipe right = prev
+        }
+      }
+    }
+  }
 });
+
