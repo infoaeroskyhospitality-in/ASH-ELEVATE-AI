@@ -196,8 +196,8 @@
             .join('')}
         </div>
 
-        <div style="display:flex;gap:8px;margin-bottom:10px;">
-          <input id="c-custom-dish" class="input" placeholder="${esc(t.customPh)}">
+        <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <input id="c-custom-dish" class="input" style="flex:1 1 200px;" placeholder="${esc(t.customPh)}">
           <button type="button" class="btn btn-outline" id="c-add-custom">${esc(t.addCustom)}</button>
         </div>
         ${

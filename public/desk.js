@@ -422,8 +422,8 @@
     container.innerHTML = `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
         <h2>Events &amp; Calendar</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="ev-search" class="input" style="width:230px;" placeholder="Search name, city, ref..." value="${esc(state.eventSearch)}">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1 1 auto;justify-content:flex-end;">
+          <input id="ev-search" class="input" style="width:100%;max-width:260px;flex:1 1 180px;" placeholder="Search name, city, ref..." value="${esc(state.eventSearch)}">
           <button type="button" class="btn btn-outline btn-sm" id="toggle-ev-view">${state.eventViewMode === 'list' ? 'Month Calendar' : 'List View'}</button>
           ${canCreate ? `<button type="button" class="btn btn-primary btn-sm" id="btn-new-event">+ New Event</button>` : ''}
         </div>
@@ -542,9 +542,11 @@
           <h3>${esc(monthLabel)}</h3>
           <button type="button" class="btn btn-outline btn-sm" id="cal-next">Next →</button>
         </div>
-        <div class="cal-grid">
-          ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<div class="cal-head">${d}</div>`).join('')}
-          ${cells.join('')}
+        <div class="table-scroll">
+          <div class="cal-grid">
+            ${['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => `<div class="cal-head">${d}</div>`).join('')}
+            ${cells.join('')}
+          </div>
         </div>
       </div>`;
   }
@@ -1231,10 +1233,10 @@
         `Menu Card & Export · ${fn.name}`,
         `
         <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <select id="mc-theme" class="select" style="max-width:200px;">
+          <select id="mc-theme" class="select" style="flex:1 1 160px;">
             ${MENU_THEMES.map((t) => `<option value="${t.id}" ${t.id === theme ? 'selected' : ''}>${t.name}</option>`).join('')}
           </select>
-          <select id="mc-lang" class="select" style="max-width:170px;">
+          <select id="mc-lang" class="select" style="flex:1 1 140px;">
             <option value="en" ${lang === 'en' ? 'selected' : ''}>English</option>
             <option value="hi" ${lang === 'hi' ? 'selected' : ''}>Hindi</option>
             <option value="gu" ${lang === 'gu' ? 'selected' : ''}>Gujarati</option>
@@ -1258,7 +1260,7 @@
               ([cat, arr]) => `
               <div style="margin-bottom:14px;">
                 <h4 style="text-transform:uppercase;letter-spacing:0.06em;font-size:0.86rem;margin-bottom:6px;">${esc(cat)}</h4>
-                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;font-size:0.88rem;">
+                <div class="menu-card-grid">
                   ${arr.map((m) => `<div>${m.is_veg ? '•' : '▲'} ${esc(formatItem(m))}</div>`).join('')}
                 </div>
               </div>`
@@ -1613,7 +1615,7 @@
 
     body.innerHTML = `
       <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
-        <input id="lib-dish-search" class="input" style="max-width:320px;" placeholder="Search dishes in EN / HI / GU..." value="${esc(state.dishSearch)}">
+        <input id="lib-dish-search" class="input" style="width:100%;max-width:320px;flex:1 1 200px;" placeholder="Search dishes in EN / HI / GU..." value="${esc(state.dishSearch)}">
         ${canAdd ? `<button type="button" class="btn btn-primary btn-sm" id="btn-new-dish">+ Add Custom Dish</button>` : ''}
       </div>
 
