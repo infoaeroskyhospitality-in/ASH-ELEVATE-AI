@@ -354,6 +354,82 @@ test('End-to-end Catering Desk API, Security, RBAC, Menu Reader, and Customer Ap
     const tallyRes = await fetch(`${baseUrl}/api/desk/accounts/export?format=tally`, { headers: { Cookie: ownerCookie } });
     assert.equal(tallyRes.status, 200);
     assert.ok((await tallyRes.text()).includes('<TALLYMESSAGE'));
+
+    // Refresh token rotation keeps session alive & invalidates used refresh token
+    const setupRefreshRes = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: '9811339509', pin: '748291' })
+    });
+    assert.equal(setupRefreshRes.status, 200);
+    const loginSetCookies = setupRefreshRes.headers.getSetCookie
+      ? setupRefreshRes.headers.getSetCookie()
+      : [setupRefreshRes.headers.get('set-cookie') || ''];
+    const initialCookies = loginSetCookies.map((c) => c.split(';')[0]).join('; ');
+    assert.ok(initialCookies.includes('cd_refresh='), 'Login should set cd_refresh cookie');
+
+    const refreshRes1 = await fetch(`${baseUrl}/api/auth/refresh`, {
+      method: 'POST',
+      headers: { Cookie: initialCookies }
+    });
+    assert.equal(refreshRes1.status, 200);
+    const rotatedSetCookies = refreshRes1.headers.getSetCookie
+      ? refreshRes1.headers.getSetCookie()
+      : [refreshRes1.headers.get('set-cookie') || ''];
+    const rotatedCookies = rotatedSetCookies.map((c) => c.split(';')[0]).join('; ');
+    assert.ok(rotatedCookies.includes('cd_session='), 'Refresh should issue fresh cd_session');
+    assert.ok(rotatedCookies.includes('cd_refresh='), 'Refresh should rotate cd_refresh');
+
+    // Old refresh token must be rejected after rotation
+    const replayRefreshRes = await fetch(`${baseUrl}/api/auth/refresh`, {
+      method: 'POST',
+      headers: { Cookie: initialCookies }
+    });
+    assert.equal(replayRefreshRes.status, 401);
+
+    // Rotated cookies must still access authenticated endpoints
+    const meAfterRefresh = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Cookie: rotatedCookies }
+    });
+    assert.equal(meAfterRefresh.status, 200);
+
+    // Refresh token rotation keeps session alive & invalidates used refresh token
+    const setupRefreshRes = await fetch(`${baseUrl}/api/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mobile: '9876543210', pin: '482910' })
+    });
+    assert.equal(setupRefreshRes.status, 200);
+    const loginSetCookies = setupRefreshRes.headers.getSetCookie
+      ? setupRefreshRes.headers.getSetCookie()
+      : [setupRefreshRes.headers.get('set-cookie') || ''];
+    const initialCookies = loginSetCookies.map((c) => c.split(';')[0]).join('; ');
+    assert.ok(initialCookies.includes('cd_refresh='), 'Login should set cd_refresh cookie');
+
+    const refreshRes1 = await fetch(`${baseUrl}/api/auth/refresh`, {
+      method: 'POST',
+      headers: { Cookie: initialCookies }
+    });
+    assert.equal(refreshRes1.status, 200);
+    const rotatedSetCookies = refreshRes1.headers.getSetCookie
+      ? refreshRes1.headers.getSetCookie()
+      : [refreshRes1.headers.get('set-cookie') || ''];
+    const rotatedCookies = rotatedSetCookies.map((c) => c.split(';')[0]).join('; ');
+    assert.ok(rotatedCookies.includes('cd_session='), 'Refresh should issue fresh cd_session');
+    assert.ok(rotatedCookies.includes('cd_refresh='), 'Refresh should rotate cd_refresh');
+
+    // Old refresh token must be rejected after rotation
+    const replayRefreshRes = await fetch(`${baseUrl}/api/auth/refresh`, {
+      method: 'POST',
+      headers: { Cookie: initialCookies }
+    });
+    assert.equal(replayRefreshRes.status, 401);
+
+    // Rotated cookies must still access authenticated endpoints
+    const meAfterRefresh = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Cookie: rotatedCookies }
+    });
+    assert.equal(meAfterRefresh.status, 200);
   } finally {
     await new Promise((r) => srv.close(r));
   }

@@ -25,19 +25,29 @@ const loginLimiter = rateLimit({
   message: { error: 'Too many login attempts from this IP. Please try again later.' }
 });
 
-function setAuthCookie(res, token, role) {
+function setAuthCookies(res, accessToken, refreshToken, role) {
   const ttlMinutes =
     role === 'owner' || role === 'accounts'
       ? env.ACCOUNT_IDLE_MINUTES
       : env.SESSION_IDLE_MINUTES;
 
-  res.cookie('cd_session', token, {
+  res.cookie('cd_session', accessToken, {
     httpOnly: true,
     sameSite: 'lax',
     secure: env.IS_PROD,
     maxAge: ttlMinutes * 60 * 1000,
     path: '/'
   });
+
+  if (refreshToken) {
+    res.cookie('cd_refresh', refreshToken, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: env.IS_PROD,
+      maxAge: 12 * 60 * 60 * 1000,
+      path: '/api/auth'
+    });
+  }
 }
 
 /**
@@ -98,18 +108,19 @@ router.post('/setup', loginLimiter, async (req, res, next) => {
       must_change_pin: false
     });
 
-    const expiresAt = new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString();
+    const refreshToken = crypto.randomBytes(32).toString('hex');
+    const expiresAt = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
     const session = await store.createSession(
       tenant.id,
       owner.id,
-      sha256(crypto.randomBytes(24).toString('hex')),
+      sha256(refreshToken),
       sanitizeText(req.headers['user-agent'], 120),
       req.ip,
       expiresAt
     );
 
     const token = issueAccessToken(owner, session.id);
-    setAuthCookie(res, token, owner.role);
+    setAuthCookies(res, token, refreshToken, owner.role);
 
     await store.appendAuditLog(tenant.id, owner.id, 'owner', 'OWNER_WORKSPACE_INITIALIZED', 'staff_user', owner.id, { mobile_tail: mobile.slice(-4) }, req.ip);
 
@@ -180,18 +191,19 @@ router.post('/login', loginLimiter, async (req, res, next) => {
       last_login_at: new Date().toISOString()
     });
 
+    const refreshToken = crypto.randomBytes(32).toString('hex');
     const expiresAt = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
     const session = await store.createSession(
       tenant.id,
       user.id,
-      sha256(crypto.randomBytes(24).toString('hex')),
+      sha256(refreshToken),
       sanitizeText(req.headers['user-agent'], 120),
       req.ip,
       expiresAt
     );
 
     const token = issueAccessToken(user, session.id);
-    setAuthCookie(res, token, user.role);
+    setAuthCookies(res, token, refreshToken, user.role);
 
     await store.appendAuditLog(tenant.id, user.id, user.role, 'LOGIN_SUCCESS', 'staff_user', user.id, {}, req.ip);
 
@@ -211,10 +223,50 @@ router.post('/login', loginLimiter, async (req, res, next) => {
   }
 });
 
+router.post('/refresh', async (req, res, next) => {
+  try {
+    const refreshToken = req.cookies?.cd_refresh;
+    if (!refreshToken) return res.status(401).json({ error: 'Refresh token missing.' });
+
+    const session = await store.getSessionByTokenHash(sha256(refreshToken));
+    if (!session || session.revoked_at || new Date(session.expires_at) <= new Date()) {
+      res.clearCookie('cd_session', { path: '/' });
+      res.clearCookie('cd_refresh', { path: '/api/auth' });
+      return res.status(401).json({ error: 'Session expired. Please login again.' });
+    }
+
+    const user = await store.findStaffById(session.tenant_id, session.user_id);
+    if (!user || !user.is_active) {
+      return res.status(401).json({ error: 'User account disabled.' });
+    }
+
+    const idleLimitMs =
+      (['owner', 'accounts'].includes(user.role) ? env.ACCOUNT_IDLE_MINUTES : env.SESSION_IDLE_MINUTES) * 60 * 1000;
+    const idleMs = Date.now() - new Date(session.last_active_at).getTime();
+    if (idleMs > idleLimitMs) {
+      await store.revokeSession(session.id);
+      res.clearCookie('cd_session', { path: '/' });
+      res.clearCookie('cd_refresh', { path: '/api/auth' });
+      return res.status(401).json({ error: 'Session timed out due to inactivity.' });
+    }
+
+    const nextRefreshToken = crypto.randomBytes(32).toString('hex');
+    const nextExpiresAt = new Date(Date.now() + 12 * 60 * 60 * 1000).toISOString();
+    await store.rotateSessionToken(session.id, sha256(nextRefreshToken), nextExpiresAt);
+
+    const accessToken = issueAccessToken(user, session.id);
+    setAuthCookies(res, accessToken, nextRefreshToken, user.role);
+    res.json({ ok: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
 router.post('/logout', requireAuth, async (req, res, next) => {
   try {
     await store.revokeSession(req.user.sid);
     res.clearCookie('cd_session', { path: '/' });
+    res.clearCookie('cd_refresh', { path: '/api/auth' });
     await store.appendAuditLog(req.user.tenant_id, req.user.id, req.user.role, 'LOGOUT', 'staff_session', req.user.sid, {}, req.ip);
     res.json({ ok: true });
   } catch (err) {

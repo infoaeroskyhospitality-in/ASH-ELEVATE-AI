@@ -612,8 +612,31 @@
   let kitchenSubTab = 'cooking';
   const tickedFnIds = new Set();
 
-  async function renderKitchenHub(container, { api, esc, state, openModal, closeModal }) {
-    const data = await api('/api/desk/kitchen/overview');
+  function hasFocusedInput(container) {
+    const active = document.activeElement;
+    return Boolean(active && container.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/i.test(active.tagName));
+  }
+
+  async function renderKitchenHub(container, deps, options = {}) {
+    const { api, state } = deps;
+    const cached = state.tabCache?.kitchen;
+
+    if (cached && !options.force) {
+      paintKitchenHub(container, cached, deps);
+    } else {
+      container.innerHTML = `<div class="card"><h2>Kitchen Operations Hub</h2><p style="color:var(--muted);margin-top:8px;">Loading kitchen schedules, grocery &amp; utensils...</p></div>`;
+    }
+
+    const fresh = await api('/api/desk/kitchen/overview');
+    if (state.tabCache) state.tabCache.kitchen = fresh;
+    if (state.activeTab !== 'kitchen') return;
+    if (!cached || options.force || (!hasFocusedInput(container) && JSON.stringify(cached) !== JSON.stringify(fresh))) {
+      paintKitchenHub(container, fresh, deps);
+    }
+  }
+
+  function paintKitchenHub(container, data, deps) {
+    const { api, esc, state, openModal, closeModal } = deps;
     const clashes = [...(data.clashes?.cookClashes || []), ...(data.clashes?.utensilClashes || [])];
 
     container.innerHTML = `
@@ -643,7 +666,7 @@
     container.querySelectorAll('[data-kh-tab]').forEach((b) => {
       b.addEventListener('click', () => {
         kitchenSubTab = b.dataset.khTab;
-        renderKitchenHub(container, { api, esc, state, openModal, closeModal });
+        paintKitchenHub(container, data, deps);
       });
     });
 
@@ -733,7 +756,7 @@
         chk.addEventListener('change', () => {
           if (chk.checked) tickedFnIds.add(chk.dataset.tickFn);
           else tickedFnIds.delete(chk.dataset.tickFn);
-          renderKitchenHub(container, { api, esc, state, openModal, closeModal });
+          paintKitchenHub(container, data, deps);
         });
       });
 
@@ -774,7 +797,8 @@
             unit: document.getElementById('si-unit').value.trim()
           }
         });
-        renderKitchenHub(container, { api, esc, state, openModal, closeModal });
+        if (state.tabCache) state.tabCache.kitchen = null;
+        renderKitchenHub(container, deps, { force: true });
       });
       return;
     }
@@ -814,13 +838,30 @@
    * ======================================================================== */
   let acctSubTab = 'daybook';
 
-  async function renderAccountsHub(container, { api, esc, state, openModal, closeModal }) {
+  async function renderAccountsHub(container, deps, options = {}) {
+    const { api, state } = deps;
     if (state.user.role !== 'owner' && state.user.role !== 'accounts') {
       container.innerHTML = `<div class="alert alert-error">Accounts &amp; Books are restricted to Owner and Accounts roles.</div>`;
       return;
     }
 
-    const acct = await api('/api/desk/accounts/summary');
+    const cached = state.tabCache?.accounts;
+    if (cached && !options.force) {
+      paintAccountsHub(container, cached, deps);
+    } else {
+      container.innerHTML = `<div class="card"><h3>Accounts &amp; Books</h3><p style="color:var(--muted);margin-top:8px;">Loading Cash, Bank, Day Book &amp; GST registers...</p></div>`;
+    }
+
+    const fresh = await api('/api/desk/accounts/summary');
+    if (state.tabCache) state.tabCache.accounts = fresh;
+    if (state.activeTab !== 'accounts') return;
+    if (!cached || options.force || (!hasFocusedInput(container) && JSON.stringify(cached) !== JSON.stringify(fresh))) {
+      paintAccountsHub(container, fresh, deps);
+    }
+  }
+
+  function paintAccountsHub(container, acct, deps) {
+    const { api, esc, state, openModal, closeModal } = deps;
     const h = acct.header;
 
     container.innerHTML = `
@@ -864,7 +905,7 @@
     container.querySelectorAll('[data-acct-tab]').forEach((b) => {
       b.addEventListener('click', () => {
         acctSubTab = b.dataset.acctTab;
-        renderAccountsHub(container, { api, esc, state, openModal, closeModal });
+        paintAccountsHub(container, acct, deps);
       });
     });
 
@@ -904,7 +945,8 @@
             });
             closeModal();
             if (res.whatsappUrl) window.open(res.whatsappUrl, '_blank', 'noopener');
-            renderAccountsHub(container, { api, esc, state, openModal, closeModal });
+            if (state.tabCache) state.tabCache.accounts = null;
+            renderAccountsHub(container, deps, { force: true });
           } catch (err) {
             alert(err.message);
           }
@@ -918,7 +960,8 @@
       try {
         await api('/api/desk/accounts/period-lock', { method: 'POST', body: { period_ym: ym } });
         alert(`Period ${ym} locked.`);
-        renderAccountsHub(container, { api, esc, state, openModal, closeModal });
+        if (state.tabCache) state.tabCache.accounts = null;
+        renderAccountsHub(container, deps, { force: true });
       } catch (err) {
         alert(err.message);
       }
@@ -960,7 +1003,8 @@
         btn.addEventListener('click', async () => {
           if (!confirm('Reverse this voucher with an append-only reversal entry?')) return;
           await api(`/api/desk/accounts/ledger/${btn.dataset.rev}/reverse`, { method: 'POST', body: {} });
-          renderAccountsHub(container, { api, esc, state, openModal, closeModal });
+          if (state.tabCache) state.tabCache.accounts = null;
+          renderAccountsHub(container, deps, { force: true });
         });
       });
       return;

@@ -337,6 +337,39 @@ async function getSessionById(sessionId) {
   return db.staff_sessions.find((s) => s.id === sessionId) || null;
 }
 
+async function getSessionByTokenHash(tokenHash) {
+  if (getBackendMode() === 'supabase') {
+    const { data, error } = await supabase
+      .from('staff_sessions')
+      .select('*')
+      .eq('token_hash', tokenHash)
+      .maybeSingle();
+    if (error) return null;
+    return data;
+  }
+  const db = readLocalDb();
+  return db.staff_sessions.find((s) => s.token_hash === tokenHash) || null;
+}
+
+async function rotateSessionToken(sessionId, newTokenHash, newExpiresAt) {
+  const ts = nowIso();
+  if (getBackendMode() === 'supabase') {
+    await supabase
+      .from('staff_sessions')
+      .update({ token_hash: newTokenHash, last_active_at: ts, expires_at: newExpiresAt })
+      .eq('id', sessionId);
+    return;
+  }
+  const db = readLocalDb();
+  const s = db.staff_sessions.find((x) => x.id === sessionId);
+  if (s) {
+    s.token_hash = newTokenHash;
+    s.last_active_at = ts;
+    s.expires_at = newExpiresAt;
+    writeLocalDb(db);
+  }
+}
+
 async function touchSession(sessionId) {
   const ts = nowIso();
   if (getBackendMode() === 'supabase') {
@@ -1331,6 +1364,8 @@ module.exports = {
   updateStaffUser,
   createSession,
   getSessionById,
+  getSessionByTokenHash,
+  rotateSessionToken,
   touchSession,
   revokeSession,
   listActiveSessions,

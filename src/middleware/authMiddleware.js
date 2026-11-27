@@ -1,6 +1,6 @@
 const store = require('../db/store');
 const env = require('../config/env');
-const { verifyAccessToken, hasPermission } = require('../security/auth');
+const { verifyAccessToken, issueAccessToken, hasPermission } = require('../security/auth');
 
 function extractToken(req) {
   if (req.cookies && req.cookies.cd_session) {
@@ -27,7 +27,11 @@ async function requireAuth(req, res, next) {
       return res.status(401).json({ error: 'Session expired or invalid. Please sign in again.' });
     }
 
-    const session = await store.getSessionById(claims.sid);
+    const [session, user] = await Promise.all([
+      store.getSessionById(claims.sid),
+      store.findStaffById(claims.tenant_id, claims.sub)
+    ]);
+
     if (!session || session.revoked_at || new Date(session.expires_at) <= new Date()) {
       return res.status(401).json({ error: 'Session has been revoked or expired.' });
     }
@@ -37,18 +41,34 @@ async function requireAuth(req, res, next) {
       claims.role === 'owner' || claims.role === 'accounts'
         ? env.ACCOUNT_IDLE_MINUTES
         : env.SESSION_IDLE_MINUTES;
-    const idleMs = Date.now() - new Date(session.last_active_at).getTime();
+    const lastActiveMs = new Date(session.last_active_at).getTime();
+    const idleMs = Date.now() - lastActiveMs;
     if (idleMs > idleLimitMin * 60 * 1000) {
       await store.revokeSession(session.id);
       return res.status(401).json({ error: 'Session timed out due to inactivity.' });
     }
 
-    const user = await store.findStaffById(claims.tenant_id, claims.sub);
     if (!user || !user.is_active) {
       return res.status(401).json({ error: 'Account is disabled or unavailable.' });
     }
 
-    await store.touchSession(session.id);
+    // Debounce touchSession so we don't perform an extra UPDATE on every rapid tab switch
+    if (idleMs > 60 * 1000) {
+      store.touchSession(session.id).catch(() => {});
+    }
+
+    // Sliding access token renewal if JWT is past half its lifetime
+    if (claims.exp && claims.exp * 1000 - Date.now() < 15 * 60 * 1000 && req.cookies?.cd_session) {
+      const freshAccess = issueAccessToken(user, session.id);
+      res.cookie('cd_session', freshAccess, {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: env.IS_PROD,
+        maxAge: idleLimitMin * 60 * 1000,
+        path: '/'
+      });
+    }
+
     req.user = {
       id: user.id,
       tenant_id: user.tenant_id,

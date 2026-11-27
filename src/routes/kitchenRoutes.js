@@ -40,16 +40,16 @@ function stripKitchenFinancials(role, payload) {
  * ========================================================================== */
 router.get('/kitchen/overview', async (req, res, next) => {
   try {
-    const [events, cooks, assignments, groceryOrders, storeItems, utensils, movements, clashes] = await Promise.all([
+    const [events, cooks, assignments, groceryOrders, storeItems, utensils, movements] = await Promise.all([
       store.listEvents(req.user.tenant_id),
       ops.listCooks(req.user.tenant_id),
       ops.listCookAssignments(req.user.tenant_id),
       ops.listGroceryOrders(req.user.tenant_id),
       ops.listStoreItems(req.user.tenant_id),
       ops.listUtensilsMaster(req.user.tenant_id),
-      ops.listUtensilMovements(req.user.tenant_id),
-      ops.detectClashes(req.user.tenant_id)
+      ops.listUtensilMovements(req.user.tenant_id)
     ]);
+    const clashes = ops.detectClashesFromData({ events, cooks, assignments, movements, utensils });
 
     const cookMap = new Map(cooks.map((c) => [c.id, c]));
     const fnMap = new Map();

@@ -167,15 +167,7 @@ async function autoAssignCooksBySpeciality(tenantId, fnId) {
 /**
  * PRD F6.10 & F11.2: Detect cook & utensil clashes across overlapping function dates
  */
-async function detectClashes(tenantId) {
-  const [events, cooks, assignments, movements, utensils] = await Promise.all([
-    store.listEvents(tenantId),
-    listCooks(tenantId),
-    listCookAssignments(tenantId),
-    listUtensilMovements(tenantId),
-    listUtensilsMaster(tenantId)
-  ]);
-
+function detectClashesFromData({ events, cooks, assignments, movements, utensils }) {
   const fnInfo = new Map();
   for (const ev of events) {
     if (ev.status === 'cancelled' || ev.status === 'completed') continue;
@@ -211,7 +203,6 @@ async function detectClashes(tenantId) {
     }
   }
 
-  // Utensil stock clash: total sent on same date > total_stock
   const utensilStockMap = new Map(utensils.map((u) => [u.name.toLowerCase(), u.total_stock]));
   const sentByItemDate = new Map();
   for (const m of movements) {
@@ -244,6 +235,17 @@ async function detectClashes(tenantId) {
   }
 
   return { cookClashes, utensilClashes };
+}
+
+async function detectClashes(tenantId) {
+  const [events, cooks, assignments, movements, utensils] = await Promise.all([
+    store.listEvents(tenantId),
+    listCooks(tenantId),
+    listCookAssignments(tenantId),
+    listUtensilMovements(tenantId),
+    listUtensilsMaster(tenantId)
+  ]);
+  return detectClashesFromData({ events, cooks, assignments, movements, utensils });
 }
 
 /* ============================================================================
@@ -961,6 +963,7 @@ module.exports = {
   deleteCookAssignment,
   autoAssignCooksBySpeciality,
   detectClashes,
+  detectClashesFromData,
   listStoreItems,
   upsertStoreItem,
   listGroceryOrders,

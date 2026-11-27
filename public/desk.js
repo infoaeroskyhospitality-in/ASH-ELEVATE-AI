@@ -25,8 +25,48 @@
     librarySubTab: 'dishes',
     dishCategoryFilter: 'All',
     dishSearch: '',
-    readerResult: null
+    readerResult: null,
+    tabCache: { kitchen: null, accounts: null, settings: null }
   };
+
+  function resetTabCache() {
+    state.tabCache = { kitchen: null, accounts: null, settings: null };
+  }
+
+  let refreshPromise = null;
+  let lastKeepAliveAt = 0;
+
+  async function refreshSessionOnce() {
+    if (!refreshPromise) {
+      refreshPromise = fetch('/api/auth/refresh', {
+        method: 'POST',
+        credentials: 'same-origin'
+      })
+        .then((res) => {
+          if (res.ok) lastKeepAliveAt = Date.now();
+          return res.ok;
+        })
+        .catch(() => false)
+        .finally(() => {
+          refreshPromise = null;
+        });
+    }
+    return refreshPromise;
+  }
+
+  function triggerActivityKeepAlive() {
+    if (!state.user) return;
+    if (Date.now() - lastKeepAliveAt < 5 * 60 * 1000) return;
+    lastKeepAliveAt = Date.now();
+    refreshSessionOnce();
+  }
+
+  ['click', 'keydown', 'mousemove', 'touchstart'].forEach((evt) => {
+    window.addEventListener(evt, triggerActivityKeepAlive, { passive: true });
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') triggerActivityKeepAlive();
+  });
 
   const MENU_THEMES = [
     { id: 'letterhead', name: 'Letterhead Classic', cls: 'theme-letterhead' },
@@ -53,19 +93,33 @@
 
   async function api(url, opts = {}) {
     const isForm = opts.body instanceof FormData;
+    const { _retried, ...fetchOpts } = opts;
     const res = await fetch(url, {
       credentials: 'same-origin',
-      headers: isForm ? {} : { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-      ...opts,
-      body: isForm ? opts.body : opts.body ? JSON.stringify(opts.body) : undefined
+      headers: isForm ? {} : { 'Content-Type': 'application/json', ...(fetchOpts.headers || {}) },
+      ...fetchOpts,
+      body: isForm ? fetchOpts.body : fetchOpts.body ? JSON.stringify(fetchOpts.body) : undefined
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      if (res.status === 401 && state.user) {
+      if (res.status === 401 && state.user && url !== '/api/auth/refresh' && !_retried) {
+        const refreshed = await refreshSessionOnce();
+        if (refreshed) {
+          return api(url, { ...opts, _retried: true });
+        }
         state.user = null;
-        showAuthView('Session expired. Please sign in again.');
+        resetTabCache();
+        showAuthView('Session timed out. Please sign in again.');
       }
       throw new Error(data.error || `Request failed (${res.status})`);
+    }
+    const method = (fetchOpts.method || 'GET').toUpperCase();
+    if (method !== 'GET' && url !== '/api/auth/refresh') {
+      state.tabCache.kitchen = null;
+      state.tabCache.accounts = null;
+      if (url.includes('/staff') || url.includes('/settings') || url.includes('/sessions') || url.includes('/change-pin')) {
+        state.tabCache.settings = null;
+      }
     }
     return data;
   }
@@ -228,6 +282,7 @@
       // ignore
     }
     state.user = null;
+    resetTabCache();
     showAuthView();
   });
 
@@ -1822,15 +1877,36 @@
   /* ==========================================================================
    * 5. SETTINGS & SECURITY TAB (PRD S2-S5, S10, S37, F10.3)
    * ======================================================================== */
-  async function renderSettingsTab(container) {
+  function hasFocusedInput(container) {
+    const active = document.activeElement;
+    return Boolean(active && container.contains(active) && /^(INPUT|TEXTAREA|SELECT)$/i.test(active.tagName));
+  }
+
+  async function renderSettingsTab(container, options = {}) {
     const isOwner = state.user.role === 'owner';
     const canSeeAudit = isOwner || state.user.role === 'accounts';
+    const cached = state.tabCache.settings;
+
+    if (cached && !options.force) {
+      paintSettingsTab(container, cached, { isOwner, canSeeAudit });
+    } else {
+      container.innerHTML = `<div class="card"><h3>Security &amp; Settings</h3><p style="color:var(--muted);margin-top:8px;">Loading security controls &amp; sessions...</p></div>`;
+    }
 
     const [sessRes, staffRes, auditRes] = await Promise.all([
       api('/api/auth/sessions'),
       isOwner ? api('/api/desk/staff') : Promise.resolve({ staff: [] }),
       canSeeAudit ? api('/api/desk/audit-logs') : Promise.resolve({ logs: [] })
     ]);
+    const fresh = { sessRes, staffRes, auditRes };
+    state.tabCache.settings = fresh;
+    if (state.activeTab !== 'settings') return;
+    if (!cached || options.force || (!hasFocusedInput(container) && JSON.stringify(cached) !== JSON.stringify(fresh))) {
+      paintSettingsTab(container, fresh, { isOwner, canSeeAudit });
+    }
+  }
+
+  function paintSettingsTab(container, { sessRes, staffRes, auditRes }, { isOwner, canSeeAudit }) {
 
     container.innerHTML = `
       <div class="grid-2">
@@ -1937,7 +2013,7 @@
     container.querySelectorAll('[data-revoke-sess]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         await api(`/api/auth/sessions/${btn.dataset.revokeSess}`, { method: 'DELETE' });
-        renderSettingsTab(container);
+        renderSettingsTab(container, { force: true });
       });
     });
 
@@ -1974,7 +2050,7 @@
               }
             });
             closeModal();
-            renderSettingsTab(container);
+            renderSettingsTab(container, { force: true });
           } catch (err) {
             alert(err.message);
           }
@@ -1985,7 +2061,7 @@
     container.querySelectorAll('[data-unlock-staff]').forEach((btn) => {
       btn.addEventListener('click', async () => {
         await api(`/api/desk/staff/${btn.dataset.unlockStaff}`, { method: 'PATCH', body: { unlock: true } });
-        renderSettingsTab(container);
+        renderSettingsTab(container, { force: true });
       });
     });
 
@@ -1993,7 +2069,7 @@
       btn.addEventListener('click', async () => {
         const isActive = btn.dataset.active === 'true';
         await api(`/api/desk/staff/${btn.dataset.toggleStaff}`, { method: 'PATCH', body: { is_active: !isActive } });
-        renderSettingsTab(container);
+        renderSettingsTab(container, { force: true });
       });
     });
 
