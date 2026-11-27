@@ -1,9 +1,9 @@
-node_modules
-.git
-.env
-.env.local
-data
-dist_public
-tests
+/node_modules
+/.git
+/.env
+/.env.local
+/data
+/dist_public
+/tests
 *.pdf
 
