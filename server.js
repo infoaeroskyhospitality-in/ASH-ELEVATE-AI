@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
@@ -43,38 +44,40 @@ app.use('/api/desk', deskRoutes);
 app.use('/api/desk', kitchenRoutes);
 app.use('/api/desk/accounts', accountsRoutes);
 
+const ROOT_DIR = fs.existsSync(path.join(__dirname, 'public', 'desk.html')) ? __dirname : process.cwd();
+
 // Dedicated Portal Routes
 app.get('/desk', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'desk.html'));
+  res.sendFile(path.join(ROOT_DIR, 'public', 'desk.html'));
 });
 
 app.get('/approve/:token', (req, res) => {
   res.setHeader('Referrer-Policy', 'no-referrer');
-  res.sendFile(path.join(__dirname, 'public', 'approve.html'));
+  res.sendFile(path.join(ROOT_DIR, 'public', 'approve.html'));
 });
 
 // Serve static assets from public/ and existing root website files
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/Galary', express.static(path.join(__dirname, 'Galary')));
+app.use(express.static(path.join(ROOT_DIR, 'public')));
+app.use('/Galary', express.static(path.join(ROOT_DIR, 'Galary')));
 
 app.get('/', (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 
 app.get('/style.css', (req, res) => {
-  res.sendFile(path.join(__dirname, 'style.css'));
+  res.sendFile(path.join(ROOT_DIR, 'style.css'));
 });
 
 app.get('/app.js', (req, res) => {
-  res.sendFile(path.join(__dirname, 'app.js'));
+  res.sendFile(path.join(ROOT_DIR, 'app.js'));
 });
 
 app.get('/logo.png', (req, res) => {
-  res.sendFile(path.join(__dirname, 'logo.png'));
+  res.sendFile(path.join(ROOT_DIR, 'logo.png'));
 });
 
 app.get('/owner.jpg', (req, res) => {
-  res.sendFile(path.join(__dirname, 'owner.jpg'));
+  res.sendFile(path.join(ROOT_DIR, 'owner.jpg'));
 });
 
 // Central error handler (no stack traces leaked to client)

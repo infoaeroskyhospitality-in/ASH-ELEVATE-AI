@@ -11,9 +11,13 @@ const LOCAL_DB_PATH = path.join(__dirname, '..', '..', 'data', 'local-db.json');
 
 let supabase = null;
 if (env.HAS_VALID_SUPABASE) {
-  supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
-    auth: { autoRefreshToken: false, persistSession: false }
-  });
+  try {
+    supabase = createClient(env.SUPABASE_URL, env.SUPABASE_SERVICE_ROLE_KEY, {
+      auth: { autoRefreshToken: false, persistSession: false }
+    });
+  } catch (err) {
+    console.error('[AeroSky Config] Failed to initialize Supabase client:', err.message);
+  }
 }
 
 function getBackendMode() {

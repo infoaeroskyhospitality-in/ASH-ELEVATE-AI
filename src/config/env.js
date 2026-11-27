@@ -1,24 +1,30 @@
 const crypto = require('crypto');
 require('dotenv').config();
 
+function cleanEnv(val) {
+  return String(val || '')
+    .trim()
+    .replace(/^["']|["']$/g, '');
+}
+
 const NODE_ENV = process.env.NODE_ENV || 'development';
 const IS_PROD = NODE_ENV === 'production';
 
 // Use configured JWT_SECRET, or an ephemeral CSPRNG secret in development so no static weak key is hardcoded
-const rawJwtSecret = process.env.JWT_SECRET;
+const rawJwtSecret = cleanEnv(process.env.JWT_SECRET);
 const JWT_SECRET =
   rawJwtSecret && rawJwtSecret !== 'change-this-to-a-64-char-random-secret-in-production'
     ? rawJwtSecret
     : crypto.randomBytes(48).toString('hex');
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').trim();
-const SUPABASE_ANON_KEY = (process.env.SUPABASE_ANON_KEY || '').trim();
-const SUPABASE_SERVICE_ROLE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim();
+const SUPABASE_URL = cleanEnv(process.env.SUPABASE_URL);
+const SUPABASE_ANON_KEY = cleanEnv(process.env.SUPABASE_ANON_KEY);
+const SUPABASE_SERVICE_ROLE_KEY = cleanEnv(process.env.SUPABASE_SERVICE_ROLE_KEY);
 
 const HAS_PUBLISHABLE_AS_SERVICE_KEY = SUPABASE_SERVICE_ROLE_KEY.startsWith('sb_publishable_');
 
 const HAS_VALID_SUPABASE =
-  Boolean(SUPABASE_URL) &&
+  /^https?:\/\/.+/.test(SUPABASE_URL) &&
   !SUPABASE_URL.includes('your-project-ref') &&
   Boolean(SUPABASE_SERVICE_ROLE_KEY) &&
   !SUPABASE_SERVICE_ROLE_KEY.includes('your-supabase-service-role-key') &&
