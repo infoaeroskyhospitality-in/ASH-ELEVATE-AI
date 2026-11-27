@@ -1,6 +1,12 @@
 # Agent IDE internal configs
 .agents/
 
+# Node & Env
+node_modules/
+.env
+.env.local
+data/
+
 # System / OS
 Thumbs.db
 .DS_Store

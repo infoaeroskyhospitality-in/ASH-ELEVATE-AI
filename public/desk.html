@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroSky Catering Desk — Operations &amp; Menu Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/desk.css">
+</head>
+<body>
+  <!-- AUTH VIEW -->
+  <section id="auth-view" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <img src="/logo.png" alt="AeroSky Hospitality">
+        <h1 id="auth-company-title">AeroSky Catering Desk</h1>
+        <p class="auth-tagline" id="auth-tagline">Photo kheencho. Menu taiyaar. Baaki apne aap.</p>
+      </div>
+
+      <div id="auth-alert" class="alert alert-error hidden"></div>
+
+      <!-- First-Time Owner Setup (when staff_users is empty) -->
+      <form id="setup-form" class="hidden">
+        <div class="alert alert-warn">
+          <strong>First-Time Owner Setup:</strong> Create your Owner account and a secure 6+ digit PIN. No default PINs are pre-installed.
+        </div>
+        <div class="field">
+          <label for="setup-company">Company Name</label>
+          <input id="setup-company" class="input" type="text" value="AeroSky Hospitality" required>
+        </div>
+        <div class="field">
+          <label for="setup-name">Owner Full Name</label>
+          <input id="setup-name" class="input" type="text" placeholder="e.g. Mr. Diwakar Tiwari" required>
+        </div>
+        <div class="field">
+          <label for="setup-mobile">Owner Mobile (10 digits)</label>
+          <input id="setup-mobile" class="input" type="tel" placeholder="9811339509" required>
+        </div>
+        <div class="field">
+          <label for="setup-pin">Create 6+ Digit PIN (no 111111 / 123456)</label>
+          <input id="setup-pin" class="input" type="password" inputmode="numeric" minlength="6" maxlength="10" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Initialize Catering Desk</button>
+      </form>
+
+      <!-- Standard Login Form -->
+      <form id="login-form" class="hidden">
+        <div class="field">
+          <label for="login-mobile">Registered Mobile Number</label>
+          <input id="login-mobile" class="input" type="tel" placeholder="10-digit mobile" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="login-pin">Security PIN (6+ digits)</label>
+          <input id="login-pin" class="input" type="password" inputmode="numeric" minlength="6" maxlength="10" placeholder="Enter your PIN" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Catering Desk</button>
+      </form>
+
+      <div style="margin-top:16px;text-align:center;font-size:0.8rem;color:var(--muted);">
+        <span id="backend-mode-pill" class="badge-pill">Checking backend...</span>
+        <div style="margin-top:10px;">
+          <a href="/" style="color:var(--forest);font-weight:600;text-decoration:none;">← Back to AeroSky Public Website</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN PORTAL SHELL -->
+  <section id="app-view" class="app-shell hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <img src="/logo.png" alt="AeroSky">
+        <div>
+          <div class="topbar-title" id="top-company">AeroSky Catering Desk</div>
+          <div class="topbar-sub" id="top-user-meta">Loading...</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <span class="role-chip" id="top-role-chip">OWNER</span>
+        <span class="badge-pill" id="top-backend-chip">DB</span>
+        <a href="/" class="btn btn-outline btn-sm" style="color:#fff;border-color:rgba(255,255,255,0.35);background:transparent;">Public Site</a>
+        <button type="button" id="btn-logout" class="btn btn-gold btn-sm">Sign Out</button>
+      </div>
+    </header>
+
+    <nav class="desktop-nav" id="desktop-nav">
+      <button type="button" class="nav-tab is-active" data-tab="home">Home</button>
+      <button type="button" class="nav-tab" data-tab="events">Events &amp; Calendar</button>
+      <button type="button" class="nav-tab" data-tab="reader">Read a Menu</button>
+      <button type="button" class="nav-tab" data-tab="library">Menu &amp; Replies</button>
+      <button type="button" class="nav-tab" data-tab="kitchen">Kitchen</button>
+      <button type="button" class="nav-tab" data-tab="accounts" id="nav-tab-accounts">Accounts</button>
+      <button type="button" class="nav-tab" data-tab="settings" id="nav-tab-settings">Security</button>
+    </nav>
+
+    <main class="main-wrap" id="desk-content"></main>
+
+    <nav class="mobile-bottom-nav" id="mobile-nav">
+      <button type="button" class="is-active" data-tab="home">Home</button>
+      <button type="button" data-tab="events">Events</button>
+      <button type="button" data-tab="library">Menu</button>
+      <button type="button" data-tab="kitchen">Kitchen</button>
+      <button type="button" data-tab="accounts" id="mnav-tab-accounts">Accounts</button>
+    </nav>
+  </section>
+
+  <!-- REUSABLE MODAL -->
+  <div id="desk-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head no-print">
+        <h3 id="modal-title">Modal</h3>
+        <button type="button" class="btn btn-outline btn-sm" id="modal-close">Close</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/desk-ops.js"></script>
+  <script src="/desk.js"></script>
+</body>
+</html>
+

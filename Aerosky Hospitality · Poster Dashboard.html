@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aerosky Hospitality · Poster Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F5F8FB;--card:#fff;--ink:#0F2A43;--mute:#5E7288;--line:#D8E2EB;--sky:#2E7FB8;--brass:#B8841F;--good:#18794E;--bad:#B3362B;--soft:#EAF2F8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B1722;--card:#12253A;--ink:#E8F0F7;--mute:#93A8BC;--line:#243B52;--sky:#6DB4E4;--brass:#E0B04F;--good:#4CC38A;--bad:#F2877C;--soft:#17314B}}
+:root[data-theme="dark"]{--bg:#0B1722;--card:#12253A;--ink:#E8F0F7;--mute:#93A8BC;--line:#243B52;--sky:#6DB4E4;--brass:#E0B04F;--good:#4CC38A;--bad:#F2877C;--soft:#17314B}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Manrope,sans-serif;margin:0;letter-spacing:-.01em}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+header .brand{font:700 18px 'Bricolage Grotesque',sans-serif;display:flex;gap:10px;align-items:center;cursor:pointer}
+header .who{margin-left:auto;color:var(--mute);font-size:13px}
+main{max-width:1040px;margin:0 auto;padding:20px}
+.note{background:var(--soft);border-left:3px solid var(--brass);padding:8px 12px;font-size:13px;color:var(--mute);margin-bottom:18px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:14px 0}
+.m{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px}
+.m small{color:var(--mute);display:block}.m b{font:700 20px 'Bricolage Grotesque',sans-serif}
+.pos{color:var(--good)}.neg{color:var(--bad)}
+.scroll{overflow-x:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-weight:700;color:var(--mute);font-size:13px}td.r,th.r{text-align:right}
+tr.ev{cursor:pointer}tr.ev:hover{background:var(--soft)}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:16px 0;overflow-x:auto}
+.tabs button{background:none;border:0;padding:10px 14px;color:var(--mute);font:700 14px Manrope,sans-serif;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button.on{color:var(--ink);border-color:var(--sky)}
+button.b,a.b{background:var(--sky);color:#fff;border:0;border-radius:6px;padding:8px 14px;font:700 14px Manrope,sans-serif;cursor:pointer}
+button.g{background:none;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:7px 12px;font:500 13px Manrope,sans-serif;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+form.f{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:end}
+form.f label{font-size:12px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+input,select{font:inherit;padding:7px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);max-width:100%}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--sky)}
+.tag{font-size:12px;padding:2px 8px;border-radius:10px;background:var(--soft)}
+.paper{background:#fff;color:#14202e;border:1px solid var(--line);padding:28px;max-width:760px;margin:16px 0;border-radius:4px;overflow-x:auto}
+.paper h2{font-size:22px}.paper table{border:0;background:#fff;color:#14202e}.paper th,.paper td{border-color:#D8E2EB;padding:6px 8px;white-space:normal}.paper th{color:#5E7288}
+.inv-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:3px solid var(--acc,#2E7FB8);padding-bottom:12px;margin-bottom:12px}
+.tot{margin-left:auto;width:280px;max-width:100%}.tot div{display:flex;justify-content:space-between;padding:3px 0}
+.tot .gt{font-weight:700;border-top:2px solid #14202e;margin-top:4px;padding-top:6px;font-size:17px}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+@media print{header,.noprint,.tabs,.note{display:none!important}.paper{border:0;padding:0;margin:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand" onclick="go(null)"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="6" fill="#0F2A43"/><path d="M5 19 L14 7 L23 19 M9 19 L14 13 L19 19" stroke="#E0B04F" stroke-width="2.2" fill="none" stroke-linejoin="round"/></svg>Aerosky Hospitality</div>
+  <span class="who">Poster dashboard · Royal Banquets Pvt Ltd</span>
+</header>
+<main>
+  <div class="note">Accounting assistant, not a licensed Chartered Accountant. Review GST/TDS with your CA. Prototype data lives in this page only.</div>
+  <div id="app"></div>
+</main>
+<script>
+const R=p=>'₹'+(p/100).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=v=>Math.round(parseFloat(v||0)*100);
+function words(n){n=Math.round(n);if(!n)return 'Zero';const a=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine','Ten','Eleven','Twelve','Thirteen','Fourteen','Fifteen','Sixteen','Seventeen','Eighteen','Nineteen'],t=['','','Twenty','Thirty','Forty','Fifty','Sixty','Seventy','Eighty','Ninety'];
+ const two=x=>x<20?a[x]:t[Math.floor(x/10)]+(x%10?' '+a[x%10]:'');
+ const three=x=>(x>99?a[Math.floor(x/100)]+' Hundred'+(x%100?' ':''):'')+(x%100?two(x%100):'');
+ let o=[],c=Math.floor(n/1e7),l=Math.floor(n/1e5)%100,k=Math.floor(n/1e3)%100,h=n%1000;
+ if(c)o.push(three(c)+' Crore');if(l)o.push(two(l)+' Lakh');if(k)o.push(two(k)+' Thousand');if(h)o.push(three(h));return o.join(' ');}
+const ORG={name:'Royal Banquets Pvt Ltd',addr:'12 MG Road, Connaught Place, New Delhi 110001',gstin:'07AAAAA0000A1Z5',pan:'AAAAA0000A',phone:'+91 98100 00000',bank:'HDFC Bank · A/C 5020000000000 · IFSC HDFC0000123 · UPI royal@hdfcbank',color:'#2E7FB8'};
+let seq=0;
+let db=[
+ {id:1,name:'Mehta–Kapoor Wedding',client:'Rohit Mehta',venue:'The Leela Palace, Delhi',dates:'14–16 Nov 2026',budget:P(250000),
+  inc:[{d:'2026-09-20',amt:P(100000),mode:'UPI',ref:'UPI2209',who:'Rohit Mehta'}],
+  exp:[{d:'2026-10-01',amt:P(18000),cat:'Food and transport',vendor:'City Cabs',paid:true},{d:'2026-10-02',amt:P(22000),cat:'Uniforms',vendor:'Dress Hub',paid:false}],
+  wages:[{n:'AH-000101 Amit K.',role:'Service boy',gross:P(1200),bonus:0,ded:0,st:'Pending'},{n:'AH-000102 Sanjay R.',role:'Service boy',gross:P(1200),bonus:P(200),ded:0,st:'Paid'},{n:'AH-000103 Imran S.',role:'Service boy',gross:P(1200),bonus:0,ded:0,st:'Pending'},{n:'AH-000104 Pooja D.',role:'Housekeeping',gross:P(1000),bonus:0,ded:0,st:'Pending'}],
+  inv:null,draft:null},
+ {id:2,name:'TechNova Annual Dinner',client:'TechNova Ltd',venue:'Taj Vivanta, Gurugram',dates:'28 Oct 2026',budget:P(90000),
+  inc:[{d:'2026-09-30',amt:P(60000),mode:'Bank',ref:'NEFT771',who:'TechNova Ltd'}],
+  exp:[{d:'2026-10-02',amt:P(31000),cat:'Equipment/rental',vendor:'AV Rentals',paid:true}],
+  wages:[{n:'AH-000105 Rahul V.',role:'Banquet staff',gross:P(1500),bonus:0,ded:P(100),st:'Paid'},{n:'AH-000106 Neha T.',role:'Banquet staff',gross:P(1500),bonus:0,ded:0,st:'Paid'}],
+  inv:null,draft:null}];
+let cur=null,tab='sum';
+const wnet=w=>w.gross+w.bonus-w.ded;
+function calc(e){const inc=e.inc.reduce((s,x)=>s+x.amt,0),exp=e.exp.reduce((s,x)=>s+x.amt,0)+e.wages.reduce((s,w)=>s+wnet(w),0),
+ pay=e.exp.filter(x=>!x.paid).reduce((s,x)=>s+x.amt,0)+e.wages.filter(w=>w.st!='Paid').reduce((s,w)=>s+wnet(w),0),net=inc-exp;
+ return{inc,exp,net,pay,margin:inc?net/inc*100:0,rec:e.inv?Math.max(0,e.inv.grand-inc):0,used:e.budget?exp/e.budget*100:0,var:e.budget-exp};}
+function invCalc(i){const sub=i.items.reduce((s,x)=>s+Math.round(x.qty*x.rate),0),tax=Math.round(sub*i.rate/100),
+ half=Math.round(tax/2),cg=i.inter?0:half,sg=i.inter?0:tax-half,ig=i.inter?tax:0,raw=sub+tax,grand=Math.round(raw/100)*100;
+ return{sub,cg,sg,ig,tax,grand,ro:grand-raw};}
+const $=s=>document.getElementById(s);
+function go(id){cur=id;tab='sum';render();window.scrollTo(0,0)}
+function render(){$('app').innerHTML=cur?detail(db.find(e=>e.id==cur)):list()}
+function list(){let t=db.reduce((a,e)=>{const c=calc(e);a.i+=c.inc;a.x+=c.exp;a.p+=c.pay;return a},{i:0,x:0,p:0});
+ return `<h1>Events</h1><div class="grid"><div class="m"><small>Total income</small><b>${R(t.i)}</b></div><div class="m"><small>Total expenses</small><b>${R(t.x)}</b></div><div class="m"><small>Net profit</small><b class="${t.i-t.x<0?'neg':'pos'}">${R(t.i-t.x)}</b></div><div class="m"><small>Payables pending</small><b>${R(t.p)}</b></div></div>
+ <div class="scroll"><table><tr><th>Event</th><th>Client</th><th>Dates</th><th class="r">Income</th><th class="r">Expenses</th><th class="r">Net</th><th>Budget used</th></tr>
+ ${db.map(e=>{const c=calc(e);return `<tr class="ev" tabindex="0" onclick="go(${e.id})" onkeydown="if(event.key=='Enter')go(${e.id})"><td><b>${esc(e.name)}</b></td><td>${esc(e.client)}</td><td>${esc(e.dates)}</td><td class="r">${R(c.inc)}</td><td class="r">${R(c.exp)}</td><td class="r ${c.net<0?'neg':'pos'}">${R(c.net)}</td><td><div class="bar"><i style="width:${Math.min(100,c.used)}%;${c.used>90?'background:var(--bad)':''}"></i></div>${c.used.toFixed(0)}%${c.used>90?' ⚠':''}</td></tr>`}).join('')}</table></div>`}
+function detail(e){const c=calc(e);
+ const tabs=[['sum','Summary'],['inc','Income'],['exp','Expenses'],['wag','Staff wages'],['inv','Invoice']];
+ let body=tab=='sum'?`<div class="grid">${[['Total income',R(c.inc)],['Total expenses',R(c.exp)],['Net profit / loss',`<span class="${c.net<0?'neg':'pos'}">${R(c.net)}</span>`],['Profit margin',c.margin.toFixed(1)+'%'],['Receivable',R(c.rec)],['Payable',R(c.pay)],['Budget variance',`<span class="${c.var<0?'neg':'pos'}">${R(c.var)}</span>`],['Cost per worker',R(e.wages.length?Math.round(e.wages.reduce((s,w)=>s+wnet(w),0)/e.wages.length):0)]].map(m=>`<div class="m"><small>${m[0]}</small><b>${m[1]}</b></div>`).join('')}</div>${c.used>90?'<div class="note">Alert: expenses have crossed 90% of the budget.</div>':''}${c.net<0?'<div class="note">Alert: this event is running at a loss.</div>':''}`
+ :tab=='inc'?incTab(e):tab=='exp'?expTab(e):tab=='wag'?wagTab(e):invTab(e);
+ return `<button class="g noprint" onclick="go(null)">← All events</button><h1 style="margin-top:10px">${esc(e.name)}</h1><div style="color:var(--mute)">${esc(e.client)} · ${esc(e.venue)} · ${esc(e.dates)} · Budget ${R(e.budget)}</div>
+ <div class="tabs">${tabs.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('')}</div>${body}`}
+const today=()=>new Date().toISOString().slice(0,10);
+function incTab(e){return `<form class="f" onsubmit="addInc(event)"><label>Date<input type="date" name="d" value="${today()}" required></label><label>Amount (₹)<input name="amt" type="number" min="1" step="0.01" required></label><label>Mode<select name="mode"><option>UPI</option><option>Bank</option><option>Cash</option><option>Cheque</option></select></label><label>Reference<input name="ref"></label><label>Payer<input name="who" value="${esc(e.client)}"></label><button class="b">Add income</button></form>
+ <div class="scroll"><table><tr><th>Date</th><th>Payer</th><th>Mode</th><th>Reference</th><th class="r">Amount</th></tr>${e.inc.map(x=>`<tr><td>${x.d}</td><td>${esc(x.who)}</td><td>${x.mode}</td><td>${esc(x.ref||'-')}</td><td class="r">${R(x.amt)}</td></tr>`).join('')||'<tr><td colspan=5 class="empty">No income yet. Add the client advance to start.</td></tr>'}</table></div>`}
+function expTab(e){const cats=['Staff wages','Food and transport','Uniforms','Equipment/rental','Venue','Decor','Vendor payments','Commission','Misc'];
+ return `<form class="f" onsubmit="addExp(event)"><label>Date<input type="date" name="d" value="${today()}" required></label><label>Amount (₹)<input name="amt" type="number" min="1" step="0.01" required></label><label>Category<select name="cat">${cats.map(x=>`<option>${x}</option>`).join('')}</select></label><label>Vendor<input name="vendor" required></label><label>Status<select name="paid"><option value="1">Paid</option><option value="">Unpaid</option></select></label><button class="b">Add expense</button></form>
+ <div class="scroll"><table><tr><th>Date</th><th>Category</th><th>Vendor</th><th>Status</th><th class="r">Amount</th><th></th></tr>${e.exp.map((x,i)=>`<tr><td>${x.d}</td><td>${x.cat}</td><td>${esc(x.vendor)}</td><td><span class="tag">${x.paid?'Paid':'Unpaid'}</span></td><td class="r">${R(x.amt)}</td><td>${x.paid?'':`<button class="g" onclick="payExp(${i})">Mark paid</button>`}</td></tr>`).join('')||'<tr><td colspan=6 class="empty">No expenses yet.</td></tr>'}</table></div>`}
+function wagTab(e){return `<p style="color:var(--mute)">Wage entries are created from completed attendance. Adjust bonus or deduction, then mark paid.</p><div class="scroll"><table><tr><th>Worker</th><th>Role</th><th class="r">Gross</th><th class="r">Bonus</th><th class="r">Deduction</th><th class="r">Net</th><th>Status</th><th></th></tr>${e.wages.map((w,i)=>`<tr><td>${esc(w.n)}</td><td>${w.role}</td><td class="r">${R(w.gross)}</td><td class="r">${R(w.bonus)}</td><td class="r">${R(w.ded)}</td><td class="r"><b>${R(wnet(w))}</b></td><td><span class="tag">${w.st}</span></td><td>${w.st=='Paid'?'':`<button class="g" onclick="adj(${i})">Adjust</button> <button class="g" onclick="payW(${i})">Mark paid</button>`}</td></tr>`).join('')}</table></div>`}
+function invTab(e){
+ if(e.inv)return invoiceView(e,e.inv,true);
+ if(!e.draft)return `<div class="empty">No invoice yet for this event.<br><br><button class="b" onclick="mkDraft()">Generate invoice</button></div>`;
+ const d=e.draft,t=invCalc(d);
+ return `<form class="f" onsubmit="event.preventDefault()"><label>GST %<input type="number" value="${d.rate}" min="0" max="28" style="width:80px" onchange="db.find(x=>x.id==cur).draft.rate=+this.value;render()"></label><label>Place of supply<select onchange="db.find(x=>x.id==cur).draft.inter=this.value=='1';render()"><option value="">Delhi (CGST + SGST)</option><option value="1" ${d.inter?'selected':''}>Other state (IGST)</option></select></label><label>Client GSTIN<input value="${esc(d.cgstin)}" onchange="db.find(x=>x.id==cur).draft.cgstin=this.value"></label></form>
+ <div class="scroll"><table><tr><th>Description</th><th>SAC</th><th>Qty</th><th>Rate (₹)</th><th class="r">Amount</th><th></th></tr>${d.items.map((x,i)=>`<tr><td><input value="${esc(x.desc)}" onchange="itm(${i},'desc',this.value)"></td><td><input value="${x.sac}" style="width:80px" onchange="itm(${i},'sac',this.value)"></td><td><input type="number" value="${x.qty}" style="width:70px" onchange="itm(${i},'qty',+this.value)"></td><td><input type="number" value="${x.rate/100}" style="width:100px" onchange="itm(${i},'rate',P(this.value))"></td><td class="r">${R(Math.round(x.qty*x.rate))}</td><td><button class="g" onclick="db.find(x=>x.id==cur).draft.items.splice(${i},1);render()">Remove</button></td></tr>`).join('')}</table></div>
+ <p><button class="g" onclick="db.find(x=>x.id==cur).draft.items.push({desc:'Additional service',sac:'998519',qty:1,rate:0});render()">Add line</button> <button class="b" onclick="finalise()">Finalise invoice</button> <span style="color:var(--mute)">Total ${R(t.grand)}. Finalised invoices cannot be edited.</span></p>`}
+function invoiceView(e,i,fin){const t=invCalc(i),rec=e.inc.reduce((s,x)=>s+x.amt,0),bal=Math.max(0,t.grand-rec),st=bal==0?'Paid':rec>0?'Part-paid':'Finalised';
+ return `<p class="noprint"><button class="b" onclick="window.print()">Print or save as PDF</button> <span class="tag">${st}</span> ${fin?'<span class="tag">Locked</span>':''}</p>
+ <div class="paper" style="--acc:${ORG.color}"><div class="inv-top"><div><div style="display:flex;gap:10px;align-items:center"><svg width="44" height="44" viewBox="0 0 28 28"><rect width="28" height="28" rx="6" fill="${ORG.color}"/><path d="M5 19 L14 7 L23 19 M9 19 L14 13 L19 19" stroke="#fff" stroke-width="2.2" fill="none"/></svg><h2>${ORG.name}</h2></div><div style="font-size:13px;margin-top:6px">${ORG.addr}<br>GSTIN ${ORG.gstin} · PAN ${ORG.pan}<br>${ORG.phone}</div></div>
+ <div style="text-align:right"><h2>TAX INVOICE</h2><div style="font-size:13px">No. <b>${i.no}</b><br>Date ${i.date}<br>Due ${i.due}</div></div></div>
+ <div style="font-size:13px;margin-bottom:10px"><b>Bill to:</b> ${esc(e.client)}${i.cgstin?' · GSTIN '+esc(i.cgstin):''}<br>Event: ${esc(e.name)}, ${esc(e.dates)}, ${esc(e.venue)}<br>Place of supply: ${i.inter?'Other state':'Delhi'}</div>
+ <table><tr><th>Description</th><th>SAC</th><th class="r">Qty</th><th class="r">Rate</th><th class="r">Amount</th></tr>${i.items.map(x=>`<tr><td>${esc(x.desc)}</td><td>${esc(x.sac)}</td><td class="r">${x.qty}</td><td class="r">${R(x.rate)}</td><td class="r">${R(Math.round(x.qty*x.rate))}</td></tr>`).join('')}</table>
+ <div class="tot"><div><span>Subtotal</span><span>${R(t.sub)}</span></div>${i.inter?`<div><span>IGST ${i.rate}%</span><span>${R(t.ig)}</span></div>`:`<div><span>CGST ${i.rate/2}%</span><span>${R(t.cg)}</span></div><div><span>SGST ${i.rate/2}%</span><span>${R(t.sg)}</span></div>`}<div><span>Round-off</span><span>${R(t.ro)}</span></div><div class="gt"><span>Grand total</span><span>${R(t.grand)}</span></div><div><span>Advance received</span><span>${R(rec)}</span></div><div><b>Balance due</b><b>${R(bal)}</b></div></div>
+ <p style="font-size:13px"><b>Amount in words:</b> Rupees ${words(t.grand/100)} Only</p><div style="font-size:12px;border-top:1px solid #D8E2EB;padding-top:8px">Bank / UPI: ${ORG.bank}<br>Terms: Payment due within 7 days. Subject to Delhi jurisdiction.<br><span style="color:#5E7288">Generated via Aerosky Hospitality</span></div></div>`}
+function addInc(ev){ev.preventDefault();const f=new FormData(ev.target),e=db.find(x=>x.id==cur);e.inc.push({d:f.get('d'),amt:P(f.get('amt')),mode:f.get('mode'),ref:f.get('ref'),who:f.get('who')});render()}
+function addExp(ev){ev.preventDefault();const f=new FormData(ev.target),e=db.find(x=>x.id==cur);e.exp.push({d:f.get('d'),amt:P(f.get('amt')),cat:f.get('cat'),vendor:f.get('vendor'),paid:!!f.get('paid')});render()}
+function payExp(i){db.find(x=>x.id==cur).exp[i].paid=true;render()}
+function payW(i){db.find(x=>x.id==cur).wages[i].st='Paid';render()}
+function adj(i){const w=db.find(x=>x.id==cur).wages[i],b=prompt('Bonus (₹)',w.bonus/100);if(b===null)return;const d=prompt('Deduction (₹)',w.ded/100);if(d===null)return;if(!prompt('Reason for adjustment (required)'))return;w.bonus=P(b);w.ded=P(d);render()}
+function itm(i,k,v){db.find(x=>x.id==cur).draft.items[i][k]=v;render()}
+function mkDraft(){const e=db.find(x=>x.id==cur),g={};e.wages.forEach(w=>{(g[w.role]=g[w.role]||{n:0,s:0}).n++;g[w.role].s+=w.gross});
+ e.draft={rate:18,inter:false,cgstin:'',items:Object.entries(g).map(([r,v])=>({desc:'Staff services: '+r,sac:'998519',qty:v.n,rate:Math.round(v.s/v.n*1.25/5000)*5000}))};render()}
+function finalise(){const e=db.find(x=>x.id==cur),t=invCalc(e.draft);if(!e.draft.items.length||!t.sub){alert('Add at least one line item with a rate.');return}
+ if(!confirm('Finalise this invoice? It cannot be edited afterwards.'))return;seq++;const dt=new Date(),due=new Date(Date.now()+7*864e5);
+ e.inv={...e.draft,no:'AH/2026-27/'+String(seq).padStart(4,'0'),date:dt.toISOString().slice(0,10),due:due.toISOString().slice(0,10),grand:t.grand};render()}
+render();
+</script>
+</body>
+</html>

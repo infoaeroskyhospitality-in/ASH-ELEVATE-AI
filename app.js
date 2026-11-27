@@ -104,7 +104,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const nameHint = document.getElementById('name-hint');
   const phoneHint = document.getElementById('phone-hint');
   const formSuccess = document.getElementById('form-success-banner');
+  const formSuccessDetail = document.getElementById('form-success-detail');
   const waDirectBtn = document.getElementById('btn-wa-submit');
+  const emailSubmitBtn = document.getElementById('btn-email-submit');
 
   function validateForm() {
     let isValid = true;
@@ -199,9 +201,43 @@ Sent via AeroSky Hospitality`;
     return { name, phone, date, type, guests, city, notes, formattedText: text };
   }
 
-  // Handle Email Submission (mailto composition to info.aeroskyhospitality@gmail.com)
+  async function saveEnquiryToBackend(enquiry) {
+    if (window.location.protocol === 'file:') return null;
+    try {
+      const res = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: enquiry.name,
+          phone: enquiry.phone,
+          eventDate: dateInput.value || '',
+          eventType: typeSelect.value || 'Grand Wedding Celebration',
+          guestRange: guestSelect.value || '',
+          city: cityInput.value.trim(),
+          notes: reqInput.value.trim()
+        })
+      });
+      if (!res.ok) return null;
+      return await res.json();
+    } catch {
+      return null;
+    }
+  }
+
+  function showEnquirySuccess(refCode, channelLabel) {
+    if (!formSuccess) return;
+    if (formSuccessDetail) {
+      formSuccessDetail.textContent = refCode
+        ? `Reference ${refCode} saved to our Catering Desk (${channelLabel}). Our senior concierge will verify date availability and connect with you shortly.`
+        : `Your message details have been formatted (${channelLabel}). Our senior concierge will verify date availability and connect with you shortly.`;
+    }
+    formSuccess.style.display = 'block';
+    formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+
+  // Handle Email Submission (saves to backend DB + mailto composition to info.aeroskyhospitality@gmail.com)
   if (enquiryForm) {
-    enquiryForm.addEventListener('submit', (e) => {
+    enquiryForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       if (!validateForm()) {
@@ -210,25 +246,26 @@ Sent via AeroSky Hospitality`;
         return;
       }
 
+      if (emailSubmitBtn) emailSubmitBtn.disabled = true;
       const enquiry = buildEnquiryMessage();
+      const saved = await saveEnquiryToBackend(enquiry);
+      if (emailSubmitBtn) emailSubmitBtn.disabled = false;
+
       const emailRecipient = 'info.aeroskyhospitality@gmail.com';
-      const emailSubject = encodeURIComponent(`Event Enquiry: ${enquiry.type} in ${enquiry.city} — ${enquiry.name}`);
+      const refTag = saved?.referenceCode ? `[${saved.referenceCode}] ` : '';
+      const emailSubject = encodeURIComponent(`${refTag}Event Enquiry: ${enquiry.type} in ${enquiry.city} — ${enquiry.name}`);
       const emailBody = encodeURIComponent(enquiry.formattedText);
 
       // Trigger mail client
       window.location.href = `mailto:${emailRecipient}?subject=${emailSubject}&body=${emailBody}`;
 
-      // Display helpful success confirmation
-      if (formSuccess) {
-        formSuccess.style.display = 'block';
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      showEnquirySuccess(saved?.referenceCode, 'Email Brief');
     });
   }
 
-  // Handle WhatsApp Submission Button (9811339509)
+  // Handle WhatsApp Submission Button (saves to backend DB + WhatsApp 9811339509)
   if (waDirectBtn) {
-    waDirectBtn.addEventListener('click', (e) => {
+    waDirectBtn.addEventListener('click', async (e) => {
       e.preventDefault();
 
       if (!validateForm()) {
@@ -237,17 +274,21 @@ Sent via AeroSky Hospitality`;
         return;
       }
 
+      waDirectBtn.disabled = true;
       const enquiry = buildEnquiryMessage();
+      const saved = await saveEnquiryToBackend(enquiry);
+      waDirectBtn.disabled = false;
+
       const waNumber = '919811339509'; // Official desk number
-      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(enquiry.formattedText)}`;
+      const waText = saved?.referenceCode
+        ? `${enquiry.formattedText}\n• Ref Code: ${saved.referenceCode}`
+        : enquiry.formattedText;
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(waText)}`;
 
       // Open WhatsApp web or app
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-      if (formSuccess) {
-        formSuccess.style.display = 'block';
-        formSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+      showEnquirySuccess(saved?.referenceCode, 'WhatsApp Desk');
     });
   }
 
